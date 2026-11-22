@@ -1,0 +1,99 @@
+{
+  "time": "2026-11-20 20:37:41",
+  "port": "COM4",
+  "info": {
+    "model": "wide_qat",
+    "parse": 0,
+    "n_conv": 4,
+    "C": 6,
+    "T": 64,
+    "n_base": 14,
+    "n_pool": 560,
+    "blob": 228540,
+    "learner": 1,
+    "budget": 175104,
+    "split": 3,
+    "bits": 4,
+    "policy": 2,
+    "evict": 1,
+    "steps": 60,
+    "lr": 0.0003,
+    "imu_hz": 119.0,
+    "axis": [
+      1,
+      2,
+      3,
+      3,
+      1,
+      2
+    ],
+    "seg": [
+      1.2,
+      0.6,
+      3,
+      15
+    ],
+    "known": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "mem": {
+    "tag": "now",
+    "ram_total": 262144,
+    "data_bss": 241008,
+    "heap_peak": 4752,
+    "heap_in_use": 1144,
+    "main_stack_size": 32768,
+    "main_stack_peak": 5288,
+    "isr_stack": 1024,
+    "free_now": 15360
+  },
+  "plan": {
+    "rc": 0,
+    "budget": 175104,
+    "params_w": 22544,
+    "params_g": 22544,
+    "params_v": 22544,
+    "acts": 6176,
+    "new_raw": 3072,
+    "replay": 98122,
+    "used": 175002,
+    "entry_bytes": 131,
+    "capacity": 749,
+    "filled": 560,
+    "n_trainable": 5636,
+    "latent_n": 256,
+    "required_min": 76880
+  },
+  "profile": {
+    "cpu_hz": 64000000,
+    "conv1_us": 10382.1,
+    "conv2_us": 16582.5,
+    "conv3_us": 10831.2,
+    "conv4_us": 21318.5,
+    "int8_total_us": 59390.4,
+    "adapted_total_us": 52085.0,
+    "preprocess_us": 1119.3
+  },
+  "agreement": {
+    "n": 150,
+    "pred_agreement": 1.0,
+    "device_acc": 0.94,
+    "host_acc": 0.94,
+    "max_abs_logit_diff": 4.9988365173447846e-05,
+    "device_infer_us_mean": 57986.793999999994
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "name": "wide_val",
+  "arch": {
+    "widths": [
+      16,
+      24,
+      32,
+      48
+    ],
+    "kernels": [
+      5,
+      5,
+      3,
+      3
+    ],
+    "strides": [
+      2,
+      2,
+      2,
+      1
+    ]
+  },
+  "qat_epochs": 0,
+  "train_seconds": 40.1,
+  "float_acc_visitors_base": 0.8765306122448979,
+  "float_acc_train": 0.996443390634262,
+  "float_acc_val_users": 0.9642857142857143,
+  "int8_acc_visitors_base": 0.8479591836734693,
+  "layers": [
+    {
+      "layer": "conv1",
+      "cin": 6,
+      "cout": 16,
+      "k": 5,
+      "stride": 2,
+      "len_out": 32,
+      "params": 496,
+      "macs": 15360,
+      "act_out": 512
+    },
+    {
+      "layer": "conv2",
+      "cin": 16,
+      "cout": 24,
+      "k": 5,
+      "stride": 2,
+      "len_out": 16,
+      "params": 1944,
+      "macs": 30720,
+      "act_out": 384
+    },
+    {
+      "layer": "conv3",
+      "cin": 24,
+      "cout": 32,
+      "k": 3,
+      "stride": 2,
+      "len_out": 8,
+      "params": 2336,
+      "macs": 18432,
+      "act_out": 256
+    },
+    {
+      "layer": "conv4",
+      "cin": 32,
+      "cout": 48,
+      "k": 3,
+      "stride": 1,
+      "len_out": 8,
+      "params": 4656,
+      "macs": 36864,
+      "act_out": 384
+    },
+    {
+      "layer": "gap",
+      "cin": 48,
+      "cout": 48,
+      "k": 0,
+      "stride": 0,
+      "len_out": 1,
+      "params": 0,
+      "macs": 384,
+      "act_out": 48
+    },
+    {
+      "layer": "dense",
+      "cin": 48,
+      "cout": 20,
+      "k": 0,
+      "stride": 0,
+      "len_out": 1,
+      "params": 980,
+      "macs": 960,
+      "act_out": 20
+    }
+  ],
+  "total_params": 10412,
+  "total_macs": 102720,
+  "blob_bytes": 228540,
+  "full_training_bytes_sgd_momentum": 124944
+}

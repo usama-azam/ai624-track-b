@@ -1,0 +1,12 @@
+{
+ "link": "serial",
+ "delivered_bytes": 268000,
+ "delivered_Bps": 66920.56750171012,
+ "device": {
+  "link": "serial",
+  "bytes": 268000,
+  "ms": 4002,
+  "Bps": 66966.5
+ },
+ "mtu": null
+}

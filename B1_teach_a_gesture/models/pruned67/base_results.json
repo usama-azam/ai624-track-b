@@ -1,0 +1,100 @@
+{
+  "name": "pruned67",
+  "arch": {
+    "widths": [
+      11,
+      16,
+      21,
+      32
+    ],
+    "kernels": [
+      5,
+      5,
+      3,
+      3
+    ],
+    "strides": [
+      2,
+      2,
+      2,
+      1
+    ]
+  },
+  "qat_epochs": 40,
+  "train_seconds": 26.8,
+  "float_acc_visitors_base": 0.9122448979591836,
+  "float_acc_train": 0.9857651245551602,
+  "int8_acc_visitors_base": 0.9112244897959184,
+  "layers": [
+    {
+      "layer": "conv1",
+      "cin": 6,
+      "cout": 11,
+      "k": 5,
+      "stride": 2,
+      "len_out": 32,
+      "params": 341,
+      "macs": 10560,
+      "act_out": 352
+    },
+    {
+      "layer": "conv2",
+      "cin": 11,
+      "cout": 16,
+      "k": 5,
+      "stride": 2,
+      "len_out": 16,
+      "params": 896,
+      "macs": 14080,
+      "act_out": 256
+    },
+    {
+      "layer": "conv3",
+      "cin": 16,
+      "cout": 21,
+      "k": 3,
+      "stride": 2,
+      "len_out": 8,
+      "params": 1029,
+      "macs": 8064,
+      "act_out": 168
+    },
+    {
+      "layer": "conv4",
+      "cin": 21,
+      "cout": 32,
+      "k": 3,
+      "stride": 1,
+      "len_out": 8,
+      "params": 2048,
+      "macs": 16128,
+      "act_out": 256
+    },
+    {
+      "layer": "gap",
+      "cin": 32,
+      "cout": 32,
+      "k": 0,
+      "stride": 0,
+      "len_out": 1,
+      "params": 0,
+      "macs": 256,
+      "act_out": 32
+    },
+    {
+      "layer": "dense",
+      "cin": 32,
+      "cout": 20,
+      "k": 0,
+      "stride": 0,
+      "len_out": 1,
+      "params": 660,
+      "macs": 640,
+      "act_out": 20
+    }
+  ],
+  "total_params": 4974,
+  "total_macs": 49728,
+  "blob_bytes": 222504,
+  "full_training_bytes_sgd_momentum": 59688
+}

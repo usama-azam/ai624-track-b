@@ -1,0 +1,125 @@
+[t3_f32] wide {'split': 0, 'bits': 32} budget=175104
+    balanced 0.758±0.095 old 0.832 taught 0.683 cap 22 filled 22
+[t3_f32] wide {'split': 1, 'bits': 32} budget=175104
+    balanced 0.736±0.092 old 0.825 taught 0.647 cap 20 filled 20
+[t3_f32] wide {'split': 2, 'bits': 32} budget=175104
+    balanced 0.718±0.079 old 0.819 taught 0.618 cap 44 filled 44
+[t3_f32] wide {'split': 3, 'bits': 32} budget=175104
+    balanced 0.684±0.065 old 0.836 taught 0.531 cap 95 filled 95
+[t3_f32] wide {'split': 4, 'bits': 32} budget=175104
+    balanced 0.634±0.057 old 0.863 taught 0.405 cap 100 filled 100
+[t3_f32] wide {'split': 5, 'bits': 32} budget=175104
+    balanced 0.633±0.055 old 0.865 taught 0.401 cap 824 filled 590
+[t3_raw_int8] wide {'split': 0, 'bits': 8} budget=175104
+    balanced 0.772±0.090 old 0.871 taught 0.674 cap 90 filled 90
+[t3_policy] wide {'split': 3, 'bits': 8, 'policy': 1, 'evict': 0} budget=175104
+    balanced 0.652±0.060 old 0.853 taught 0.451 cap 382 filled 382
+[t3_policy] wide {'split': 3, 'bits': 8, 'policy': 1, 'evict': 1} budget=175104
+    balanced 0.655±0.062 old 0.855 taught 0.455 cap 382 filled 382
+[t3_policy] wide {'split': 3, 'bits': 8, 'policy': 2, 'evict': 0} budget=175104
+    balanced 0.685±0.063 old 0.839 taught 0.531 cap 382 filled 382
+[t3_policy] wide {'split': 3, 'bits': 8, 'policy': 2, 'evict': 1} budget=175104
+    balanced 0.684±0.063 old 0.840 taught 0.527 cap 382 filled 382
+[t3_policy] wide {'split': 4, 'bits': 8, 'policy': 1, 'evict': 0} budget=175104
+    balanced 0.604±0.053 old 0.870 taught 0.338 cap 402 filled 402
+[t3_policy] wide {'split': 4, 'bits': 8, 'policy': 1, 'evict': 1} budget=175104
+    balanced 0.608±0.055 old 0.870 taught 0.346 cap 402 filled 402
+[t3_policy] wide {'split': 4, 'bits': 8, 'policy': 2, 'evict': 0} budget=175104
+    balanced 0.633±0.058 old 0.864 taught 0.402 cap 402 filled 402
+[t3_policy] wide {'split': 4, 'bits': 8, 'policy': 2, 'evict': 1} budget=175104
+    balanced 0.633±0.055 old 0.865 taught 0.401 cap 402 filled 402
+[t3_policy] wide {'split': 5, 'bits': 8, 'policy': 1, 'evict': 0} budget=175104
+    balanced 0.603±0.052 old 0.871 taught 0.335 cap 3247 filled 590
+[t3_policy] wide {'split': 5, 'bits': 8, 'policy': 1, 'evict': 1} budget=175104
+    balanced 0.603±0.053 old 0.870 taught 0.335 cap 3247 filled 590
+[t3_policy] wide {'split': 5, 'bits': 8, 'policy': 2, 'evict': 0} budget=175104
+    balanced 0.636±0.060 old 0.863 taught 0.409 cap 3247 filled 590
+[t3_policy] wide {'split': 5, 'bits': 8, 'policy': 2, 'evict': 1} budget=175104
+    balanced 0.633±0.055 old 0.865 taught 0.401 cap 3247 filled 590
+[t4a_bits] wide {'split': 0, 'bits': 8} budget=175104
+    balanced 0.772±0.090 old 0.871 taught 0.674 cap 90 filled 90
+[t4a_bits] wide {'split': 0, 'bits': 4} budget=175104
+    balanced 0.773±0.080 old 0.878 taught 0.668 cap 178 filled 178
+[t4a_bits] wide {'split': 0, 'bits': 2} budget=175104
+    balanced 0.753±0.083 old 0.876 taught 0.630 cap 351 filled 351
+[t4a_bits] wide {'split': 1, 'bits': 8} budget=175104
+    balanced 0.760±0.083 old 0.866 taught 0.654 cap 82 filled 82
+[t4a_bits] wide {'split': 1, 'bits': 4} budget=175104
+    balanced 0.760±0.081 old 0.874 taught 0.647 cap 163 filled 163
+[t4a_bits] wide {'split': 1, 'bits': 2} budget=175104
+    balanced 0.753±0.084 old 0.869 taught 0.638 cap 322 filled 322
+[t4a_bits] wide {'split': 2, 'bits': 8} budget=175104
+    balanced 0.725±0.080 old 0.849 taught 0.601 cap 178 filled 178
+[t4a_bits] wide {'split': 2, 'bits': 4} budget=175104
+    balanced 0.725±0.080 old 0.847 taught 0.603 cap 352 filled 352
+[t4a_bits] wide {'split': 2, 'bits': 2} budget=175104
+    balanced 0.716±0.079 old 0.830 taught 0.601 cap 693 filled 590
+[t4a_bits] wide {'split': 3, 'bits': 8} budget=175104
+    balanced 0.684±0.063 old 0.840 taught 0.527 cap 382 filled 382
+[t4a_bits] wide {'split': 3, 'bits': 4} budget=175104
+    balanced 0.681±0.064 old 0.840 taught 0.521 cap 749 filled 590
+[t4a_bits] wide {'split': 3, 'bits': 2} budget=175104
+    balanced 0.650±0.059 old 0.871 taught 0.428 cap 1465 filled 590
+[t4a_bits] wide {'split': 4, 'bits': 8} budget=175104
+    balanced 0.633±0.055 old 0.865 taught 0.401 cap 402 filled 402
+[t4a_bits] wide {'split': 4, 'bits': 4} budget=175104
+    balanced 0.633±0.055 old 0.865 taught 0.401 cap 795 filled 590
+[t4a_bits] wide {'split': 4, 'bits': 2} budget=175104
+    balanced 0.641±0.057 old 0.859 taught 0.422 cap 1566 filled 590
+[t4a_bits] wide {'split': 5, 'bits': 8} budget=175104
+    balanced 0.633±0.055 old 0.865 taught 0.401 cap 3247 filled 590
+[t4a_bits] wide {'split': 5, 'bits': 4} budget=175104
+    balanced 0.633±0.055 old 0.865 taught 0.401 cap 4096 filled 590
+[t4a_bits] wide {'split': 5, 'bits': 2} budget=175104
+    balanced 0.635±0.057 old 0.864 taught 0.405 cap 4096 filled 590
+[t4b_pruned67] pruned67 {'split': 0, 'bits': 8} budget=175104
+    balanced 0.713±0.078 old 0.856 taught 0.570 cap 268 filled 268
+[t4b_pruned67] pruned67 {'split': 0, 'bits': 4} budget=175104
+    balanced 0.711±0.077 old 0.859 taught 0.563 cap 529 filled 529
+[t4b_pruned67] pruned67 {'split': 3, 'bits': 8} budget=175104
+    balanced 0.620±0.073 old 0.760 taught 0.479 cap 801 filled 590
+[t4b_pruned67] pruned67 {'split': 3, 'bits': 4} budget=175104
+    balanced 0.619±0.072 old 0.760 taught 0.478 cap 1556 filled 590
+[t4b_pruned67] pruned67 {'split': 5, 'bits': 8} budget=175104
+    balanced 0.603±0.067 old 0.784 taught 0.422 cap 4096 filled 590
+[t4b_pruned67] pruned67 {'split': 5, 'bits': 4} budget=175104
+    balanced 0.604±0.067 old 0.785 taught 0.422 cap 4096 filled 590
+[t4b_wide_qat] wide_qat {'split': 0, 'bits': 8} budget=175104
+    balanced 0.771±0.080 old 0.875 taught 0.668 cap 90 filled 90
+[t4b_wide_qat] wide_qat {'split': 0, 'bits': 4} budget=175104
+    balanced 0.762±0.084 old 0.876 taught 0.648 cap 178 filled 178
+[t4b_wide_qat] wide_qat {'split': 3, 'bits': 8} budget=175104
+    balanced 0.765±0.062 old 0.869 taught 0.662 cap 382 filled 382
+[t4b_wide_qat] wide_qat {'split': 3, 'bits': 4} budget=175104
+    balanced 0.766±0.062 old 0.872 taught 0.660 cap 749 filled 590
+[t4b_wide_qat] wide_qat {'split': 5, 'bits': 8} budget=175104
+    balanced 0.711±0.064 old 0.893 taught 0.528 cap 3247 filled 590
+[t4b_wide_qat] wide_qat {'split': 5, 'bits': 4} budget=175104
+    balanced 0.711±0.064 old 0.894 taught 0.528 cap 4096 filled 590
+[abl_lr] wide {'split': 3, 'bits': 4, 'lr': 0.001} budget=175104
+    balanced 0.670±0.066 old 0.816 taught 0.523 cap 749 filled 590
+[abl_lr] wide {'split': 3, 'bits': 4, 'lr': 0.0003} budget=175104
+    balanced 0.681±0.064 old 0.840 taught 0.521 cap 749 filled 590
+[abl_lr] wide {'split': 3, 'bits': 4, 'lr': 0.0001} budget=175104
+    balanced 0.604±0.059 old 0.869 taught 0.338 cap 749 filled 590
+[abl_steps] wide {'split': 3, 'bits': 4, 'steps': 30} budget=175104
+    balanced 0.635±0.064 old 0.863 taught 0.407 cap 749 filled 590
+[abl_steps] wide {'split': 3, 'bits': 4, 'steps': 60} budget=175104
+    balanced 0.681±0.064 old 0.840 taught 0.521 cap 749 filled 590
+[abl_steps] wide {'split': 3, 'bits': 4, 'steps': 120} budget=175104
+    balanced 0.695±0.071 old 0.825 taught 0.565 cap 749 filled 590
+[abl_aug] wide {'split': 3, 'bits': 4, 'aug': 0} budget=175104
+    balanced 0.685±0.066 old 0.839 taught 0.531 cap 749 filled 590
+[abl_aug] wide {'split': 3, 'bits': 4, 'aug': 1} budget=175104
+    balanced 0.681±0.064 old 0.840 taught 0.521 cap 749 filled 590
+[abl_imprint] wide {'split': 3, 'bits': 4, 'imprint': 0} budget=175104
+    balanced 0.537±0.013 old 0.899 taught 0.175 cap 749 filled 590
+[abl_imprint] wide {'split': 3, 'bits': 4, 'imprint': 1} budget=175104
+    balanced 0.681±0.064 old 0.840 taught 0.521 cap 749 filled 590
+[abl_b_rep] wide {'split': 3, 'bits': 4, 'b_rep': 4} budget=175104
+    balanced 0.646±0.057 old 0.744 taught 0.548 cap 749 filled 590
+[abl_b_rep] wide {'split': 3, 'bits': 4, 'b_rep': 12} budget=175104
+    balanced 0.681±0.064 old 0.840 taught 0.521 cap 749 filled 590
+[abl_b_rep] wide {'split': 3, 'bits': 4, 'b_rep': 24} budget=175104
+    balanced 0.656±0.062 old 0.866 taught 0.445 cap 749 filled 590
+wrote C:\Users\Usama Azam\Desktop\AI_Edge_B_Track_Project\B1_teach_a_gesture\results\b1_report.md

@@ -1,0 +1,12 @@
+{
+ "date": "2026-11-21", "host": "Windows 11 laptop, bleak (WinRT)", "att_mtu": 247, "notify_payload_bytes": 244,
+ "note": "device = successful g_data.writeValue() calls (notify_retries 0 in every run); host = notifications received. ArduinoBLE on the Nano 33 BLE returns success but drops a notification written before the previous one went out; gap 0 made Windows drop the link.",
+ "rows": [
+  {"gap_us": 0,     "test_s": 5,  "device_sent": 644, "host_received": 324, "loss_pct": 49.7, "delivered_Bps": 15810, "note": "unpaced firmware (before the fix)"},
+  {"gap_us": 15000, "test_s": 4,  "device_sent": 239, "host_received": 216, "loss_pct": 9.6,  "delivered_Bps": 13176},
+  {"gap_us": 20000, "test_s": 4,  "device_sent": 191, "host_received": 183, "loss_pct": 4.2,  "delivered_Bps": 11163},
+  {"gap_us": 25000, "test_s": 4,  "device_sent": 158, "host_received": 156, "loss_pct": 1.3,  "delivered_Bps": 9516},
+  {"gap_us": 30000, "test_s": 10, "device_sent": 323, "host_received": 323, "loss_pct": 0.0,  "delivered_Bps": 7881, "note": "2 runs, both lossless -> default"},
+  {"gap_us": 60000, "test_s": 4,  "device_sent": 67,  "host_received": 67,  "loss_pct": 0.0,  "delivered_Bps": 4087}
+ ]
+}
