@@ -1,0 +1,24 @@
+# Third-party datasets (6DMG, Kodak24, DIV2K) - download them, see PROJECT_HISTORY.md section "Data"
+data/
+
+# Course material (teammates already have it)
+*.pdf
+
+# Build products / caches (rebuilt automatically)
+__pycache__/
+*.pyc
+*.dll
+*.so
+*.pyd
+*.o
+build/
+
+# Model checkpoints of the collapsed stage-1 run (negative result; logs are kept)
+B2_learned_compression/runs/stage1_collapsed_clampSTE/**/model.pt
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

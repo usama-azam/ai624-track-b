@@ -1,0 +1,2001 @@
+{
+ "decab_s222_D1": {
+  "enc": "s222",
+  "dec": "D1",
+  "bits": 5,
+  "steps": 20000,
+  "dec_params": 74547,
+  "kodak": [
+   {
+    "mse": 692.9102870533825,
+    "psnr": 20.167864282069107,
+    "ms_ssim": 0.783733973900477,
+    "lpips": 0.7423116154968739,
+    "bpp": 0.078125,
+    "bytes": 3840.0,
+    "k": 1
+   },
+   {
+    "mse": 356.1214849127282,
+    "psnr": 23.061317346611077,
+    "ms_ssim": 0.8456437190373739,
+    "lpips": 0.6241468091805776,
+    "bpp": 0.15625,
+    "bytes": 7680.0,
+    "k": 2
+   },
+   {
+    "mse": 314.70401054175454,
+    "psnr": 23.600363587912636,
+    "ms_ssim": 0.8707107156515121,
+    "lpips": 0.5829327814280987,
+    "bpp": 0.234375,
+    "bytes": 11520.0,
+    "k": 3
+   },
+   {
+    "mse": 288.117704454271,
+    "psnr": 23.999306639172023,
+    "ms_ssim": 0.8844822297493616,
+    "lpips": 0.5504481631020705,
+    "bpp": 0.3125,
+    "bytes": 15360.0,
+    "k": 4
+   },
+   {
+    "mse": 277.7221590407862,
+    "psnr": 24.1564217531988,
+    "ms_ssim": 0.8909636264046034,
+    "lpips": 0.5354673018058141,
+    "bpp": 0.390625,
+    "bytes": 19200.0,
+    "k": 5
+   },
+   {
+    "mse": 275.36073654773645,
+    "psnr": 24.19736434551245,
+    "ms_ssim": 0.8941743224859238,
+    "lpips": 0.5317555678387483,
+    "bpp": 0.46875,
+    "bytes": 23040.0,
+    "k": 6
+   },
+   {
+    "mse": 274.6646883944777,
+    "psnr": 24.209244277247063,
+    "ms_ssim": 0.8947495321432749,
+    "lpips": 0.5316226705908775,
+    "bpp": 0.546875,
+    "bytes": 26880.0,
+    "k": 7
+   },
+   {
+    "mse": 273.9042607114243,
+    "psnr": 24.223192189905188,
+    "ms_ssim": 0.8953056956330935,
+    "lpips": 0.5316876967748007,
+    "bpp": 0.625,
+    "bytes": 30720.0,
+    "k": 8
+   },
+   {
+    "mse": 273.68862877629,
+    "psnr": 24.22688418195867,
+    "ms_ssim": 0.8953910544514656,
+    "lpips": 0.5308586036165556,
+    "bpp": 0.703125,
+    "bytes": 34560.0,
+    "k": 9
+   },
+   {
+    "mse": 273.6749562638579,
+    "psnr": 24.227133124794054,
+    "ms_ssim": 0.8953877389431,
+    "lpips": 0.5308727410932382,
+    "bpp": 0.78125,
+    "bytes": 38400.0,
+    "k": 10
+   },
+   {
+    "mse": 273.70661676613963,
+    "psnr": 24.226626487633997,
+    "ms_ssim": 0.8954150180021921,
+    "lpips": 0.5308565720915794,
+    "bpp": 0.859375,
+    "bytes": 42240.0,
+    "k": 11
+   },
+   {
+    "mse": 273.69212828089076,
+    "psnr": 24.22697782835468,
+    "ms_ssim": 0.8954538678129514,
+    "lpips": 0.5307177056868871,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 12
+   },
+   {
+    "mse": 273.6714949242014,
+    "psnr": 24.227328868593116,
+    "ms_ssim": 0.895465761423111,
+    "lpips": 0.5307003408670425,
+    "bpp": 1.015625,
+    "bytes": 49920.0,
+    "k": 13
+   },
+   {
+    "mse": 273.67078051429417,
+    "psnr": 24.227338321543332,
+    "ms_ssim": 0.8954658334453901,
+    "lpips": 0.530703225483497,
+    "bpp": 1.09375,
+    "bytes": 53760.0,
+    "k": 14
+   },
+   {
+    "mse": 273.670062004021,
+    "psnr": 24.22735286088692,
+    "ms_ssim": 0.8954663599530855,
+    "lpips": 0.5306979690988859,
+    "bpp": 1.171875,
+    "bytes": 57600.0,
+    "k": 15
+   },
+   {
+    "mse": 273.67003897888935,
+    "psnr": 24.227351501116548,
+    "ms_ssim": 0.8954663972059885,
+    "lpips": 0.5307011703650156,
+    "bpp": 1.25,
+    "bytes": 61440.0,
+    "k": 16
+   }
+  ],
+  "summary": {
+   "psnr_k1": 20.168,
+   "psnr_k3": 23.6,
+   "psnr_k6": 24.197,
+   "psnr_k12": 24.227,
+   "psnr_k16": 24.227,
+   "bpp_full": 1.25,
+   "lpips_full": 0.5307,
+   "ms_ssim_full": 0.8955
+  }
+ },
+ "decab_s222_D2": {
+  "enc": "s222",
+  "dec": "D2",
+  "bits": 5,
+  "steps": 20000,
+  "dec_params": 309971,
+  "kodak": [
+   {
+    "mse": 681.1679657315835,
+    "psnr": 20.250927508969315,
+    "ms_ssim": 0.7875479732950529,
+    "lpips": 0.7356241444746653,
+    "bpp": 0.078125,
+    "bytes": 3840.0,
+    "k": 1
+   },
+   {
+    "mse": 345.1989440705802,
+    "psnr": 23.214323416402156,
+    "ms_ssim": 0.8505992641051611,
+    "lpips": 0.6175913761059443,
+    "bpp": 0.15625,
+    "bytes": 7680.0,
+    "k": 2
+   },
+   {
+    "mse": 264.1931335518166,
+    "psnr": 24.603351923722098,
+    "ms_ssim": 0.8763815139730772,
+    "lpips": 0.5509639655550321,
+    "bpp": 0.234375,
+    "bytes": 11520.0,
+    "k": 3
+   },
+   {
+    "mse": 234.73272833580268,
+    "psnr": 25.155163544290215,
+    "ms_ssim": 0.8951802750428518,
+    "lpips": 0.5063889274994532,
+    "bpp": 0.3125,
+    "bytes": 15360.0,
+    "k": 4
+   },
+   {
+    "mse": 215.52285373072664,
+    "psnr": 25.534319780433947,
+    "ms_ssim": 0.9081976587573687,
+    "lpips": 0.4829822356502215,
+    "bpp": 0.390625,
+    "bytes": 19200.0,
+    "k": 5
+   },
+   {
+    "mse": 211.16284917807207,
+    "psnr": 25.64037752314481,
+    "ms_ssim": 0.9120647236704826,
+    "lpips": 0.47278785953919095,
+    "bpp": 0.46875,
+    "bytes": 23040.0,
+    "k": 6
+   },
+   {
+    "mse": 210.64792018005392,
+    "psnr": 25.65101467058625,
+    "ms_ssim": 0.9127561623851458,
+    "lpips": 0.4710675763587157,
+    "bpp": 0.546875,
+    "bytes": 26880.0,
+    "k": 7
+   },
+   {
+    "mse": 210.2068482345203,
+    "psnr": 25.663525930754812,
+    "ms_ssim": 0.9132747650146484,
+    "lpips": 0.4706692037483056,
+    "bpp": 0.625,
+    "bytes": 30720.0,
+    "k": 8
+   },
+   {
+    "mse": 209.95607868680963,
+    "psnr": 25.67005639894859,
+    "ms_ssim": 0.9134504695733389,
+    "lpips": 0.47032567237814266,
+    "bpp": 0.703125,
+    "bytes": 34560.0,
+    "k": 9
+   },
+   {
+    "mse": 209.97191587703128,
+    "psnr": 25.67018265526599,
+    "ms_ssim": 0.913440021375815,
+    "lpips": 0.47019755591948825,
+    "bpp": 0.78125,
+    "bytes": 38400.0,
+    "k": 10
+   },
+   {
+    "mse": 209.9282807292184,
+    "psnr": 25.67116483198936,
+    "ms_ssim": 0.9135002046823502,
+    "lpips": 0.4700779505074024,
+    "bpp": 0.859375,
+    "bytes": 42240.0,
+    "k": 11
+   },
+   {
+    "mse": 209.92862074417644,
+    "psnr": 25.671164977786475,
+    "ms_ssim": 0.913500559826692,
+    "lpips": 0.4700806885957718,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 12
+   },
+   {
+    "mse": 209.92753036225622,
+    "psnr": 25.671205097122705,
+    "ms_ssim": 0.9135007758935293,
+    "lpips": 0.47008541350563365,
+    "bpp": 1.015625,
+    "bytes": 49920.0,
+    "k": 13
+   },
+   {
+    "mse": 209.92715407483047,
+    "psnr": 25.671213104576584,
+    "ms_ssim": 0.91350074360768,
+    "lpips": 0.4700801136593024,
+    "bpp": 1.09375,
+    "bytes": 53760.0,
+    "k": 14
+   },
+   {
+    "mse": 209.92750670629903,
+    "psnr": 25.67120079421211,
+    "ms_ssim": 0.9135007684429487,
+    "lpips": 0.47007868190606433,
+    "bpp": 1.171875,
+    "bytes": 57600.0,
+    "k": 15
+   },
+   {
+    "mse": 209.92695694185386,
+    "psnr": 25.671218681620967,
+    "ms_ssim": 0.9135007585088412,
+    "lpips": 0.47007904822627705,
+    "bpp": 1.25,
+    "bytes": 61440.0,
+    "k": 16
+   }
+  ],
+  "summary": {
+   "psnr_k1": 20.251,
+   "psnr_k3": 24.603,
+   "psnr_k6": 25.64,
+   "psnr_k12": 25.671,
+   "psnr_k16": 25.671,
+   "bpp_full": 1.25,
+   "lpips_full": 0.4701,
+   "ms_ssim_full": 0.9135
+  }
+ },
+ "decab_s222_D3": {
+  "enc": "s222",
+  "dec": "D3",
+  "bits": 5,
+  "steps": 20000,
+  "dec_params": 1573715,
+  "kodak": [
+   {
+    "mse": 675.6952647519938,
+    "psnr": 20.34287178515196,
+    "ms_ssim": 0.7898359522223473,
+    "lpips": 0.7123276107013226,
+    "bpp": 0.078125,
+    "bytes": 3840.0,
+    "k": 1
+   },
+   {
+    "mse": 332.3137933635735,
+    "psnr": 23.387996153847343,
+    "ms_ssim": 0.858168808122476,
+    "lpips": 0.5842932102580866,
+    "bpp": 0.15625,
+    "bytes": 7680.0,
+    "k": 2
+   },
+   {
+    "mse": 251.42509024153696,
+    "psnr": 24.85688264121688,
+    "ms_ssim": 0.8874177783727646,
+    "lpips": 0.4988103409608205,
+    "bpp": 0.234375,
+    "bytes": 11520.0,
+    "k": 3
+   },
+   {
+    "mse": 220.51729402301135,
+    "psnr": 25.435993924578458,
+    "ms_ssim": 0.9050422037641207,
+    "lpips": 0.4596320291360219,
+    "bpp": 0.3125,
+    "bytes": 15360.0,
+    "k": 4
+   },
+   {
+    "mse": 197.668539910228,
+    "psnr": 25.91936488485152,
+    "ms_ssim": 0.9163559824228287,
+    "lpips": 0.4356293889383475,
+    "bpp": 0.390625,
+    "bytes": 19200.0,
+    "k": 5
+   },
+   {
+    "mse": 180.71103383554146,
+    "psnr": 26.309629131378923,
+    "ms_ssim": 0.9255729789535204,
+    "lpips": 0.41351983572045964,
+    "bpp": 0.46875,
+    "bytes": 23040.0,
+    "k": 6
+   },
+   {
+    "mse": 169.55880595014605,
+    "psnr": 26.58806658250729,
+    "ms_ssim": 0.9326130300760269,
+    "lpips": 0.3983846673121055,
+    "bpp": 0.546875,
+    "bytes": 26880.0,
+    "k": 7
+   },
+   {
+    "mse": 169.3511624740495,
+    "psnr": 26.594361918456855,
+    "ms_ssim": 0.9329234510660172,
+    "lpips": 0.3978361766785383,
+    "bpp": 0.625,
+    "bytes": 30720.0,
+    "k": 8
+   },
+   {
+    "mse": 169.20358715069597,
+    "psnr": 26.599967733270205,
+    "ms_ssim": 0.9331377297639847,
+    "lpips": 0.39768161935110885,
+    "bpp": 0.703125,
+    "bytes": 34560.0,
+    "k": 9
+   },
+   {
+    "mse": 168.41655692442146,
+    "psnr": 26.6205782138645,
+    "ms_ssim": 0.9337682276964188,
+    "lpips": 0.39665914078553516,
+    "bpp": 0.78125,
+    "bytes": 38400.0,
+    "k": 10
+   },
+   {
+    "mse": 167.45199851720827,
+    "psnr": 26.646054339209968,
+    "ms_ssim": 0.9342881888151169,
+    "lpips": 0.3962935296197732,
+    "bpp": 0.859375,
+    "bytes": 42240.0,
+    "k": 11
+   },
+   {
+    "mse": 166.99989374865254,
+    "psnr": 26.658327150276534,
+    "ms_ssim": 0.9345375920335451,
+    "lpips": 0.39586788167556125,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 12
+   },
+   {
+    "mse": 166.98170957206457,
+    "psnr": 26.659105452709497,
+    "ms_ssim": 0.934537465373675,
+    "lpips": 0.39583932670454186,
+    "bpp": 1.015625,
+    "bytes": 49920.0,
+    "k": 13
+   },
+   {
+    "mse": 166.98059805748926,
+    "psnr": 26.659153316028767,
+    "ms_ssim": 0.9345377410451571,
+    "lpips": 0.3958398085087538,
+    "bpp": 1.09375,
+    "bytes": 53760.0,
+    "k": 14
+   },
+   {
+    "mse": 166.98236279189587,
+    "psnr": 26.65908847042482,
+    "ms_ssim": 0.9345376988252004,
+    "lpips": 0.3958400208503008,
+    "bpp": 1.171875,
+    "bytes": 57600.0,
+    "k": 15
+   },
+   {
+    "mse": 166.9823514370364,
+    "psnr": 26.659088716391647,
+    "ms_ssim": 0.9345376988252004,
+    "lpips": 0.3958400779714187,
+    "bpp": 1.25,
+    "bytes": 61440.0,
+    "k": 16
+   }
+  ],
+  "summary": {
+   "psnr_k1": 20.343,
+   "psnr_k3": 24.857,
+   "psnr_k6": 26.31,
+   "psnr_k12": 26.658,
+   "psnr_k16": 26.659,
+   "bpp_full": 1.25,
+   "lpips_full": 0.3958,
+   "ms_ssim_full": 0.9345
+  }
+ },
+ "decab_s222_D4": {
+  "enc": "s222",
+  "dec": "D4",
+  "bits": 5,
+  "steps": 20000,
+  "dec_params": 4407243,
+  "kodak": [
+   {
+    "mse": 14716.933050518855,
+    "psnr": 6.777081859485673,
+    "ms_ssim": 0.1525862868875265,
+    "lpips": 1.026780034104983,
+    "bpp": 0.078125,
+    "bytes": 3840.0,
+    "k": 1
+   },
+   {
+    "mse": 14716.937996190973,
+    "psnr": 6.777080865360733,
+    "ms_ssim": 0.15258629092325768,
+    "lpips": 1.0267758841315906,
+    "bpp": 0.15625,
+    "bytes": 7680.0,
+    "k": 2
+   },
+   {
+    "mse": 14716.941690305248,
+    "psnr": 6.777079158435522,
+    "ms_ssim": 0.15258627819518247,
+    "lpips": 1.0267791127165158,
+    "bpp": 0.234375,
+    "bytes": 11520.0,
+    "k": 3
+   },
+   {
+    "mse": 14716.943648387678,
+    "psnr": 6.777078759080013,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.0267799322803814,
+    "bpp": 0.3125,
+    "bytes": 15360.0,
+    "k": 4
+   },
+   {
+    "mse": 14716.944153048098,
+    "psnr": 6.777078419688341,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.02678116162618,
+    "bpp": 0.390625,
+    "bytes": 19200.0,
+    "k": 5
+   },
+   {
+    "mse": 14716.943971370347,
+    "psnr": 6.777078527752373,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.026781032482783,
+    "bpp": 0.46875,
+    "bytes": 23040.0,
+    "k": 6
+   },
+   {
+    "mse": 14716.943991556764,
+    "psnr": 6.77707850539401,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.026781049867471,
+    "bpp": 0.546875,
+    "bytes": 26880.0,
+    "k": 7
+   },
+   {
+    "mse": 14716.944132861681,
+    "psnr": 6.777078433730218,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.0267811516920726,
+    "bpp": 0.625,
+    "bytes": 30720.0,
+    "k": 8
+   },
+   {
+    "mse": 14716.943991556764,
+    "psnr": 6.777078520367842,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.026780866086483,
+    "bpp": 0.703125,
+    "bytes": 34560.0,
+    "k": 9
+   },
+   {
+    "mse": 14716.944132861681,
+    "psnr": 6.777078433730218,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.02678116162618,
+    "bpp": 0.78125,
+    "bytes": 38400.0,
+    "k": 10
+   },
+   {
+    "mse": 14716.944153048098,
+    "psnr": 6.777078419688341,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.02678116162618,
+    "bpp": 0.859375,
+    "bytes": 42240.0,
+    "k": 11
+   },
+   {
+    "mse": 14716.944153048098,
+    "psnr": 6.777078419688341,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.0267811665932338,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 12
+   },
+   {
+    "mse": 14716.944153048098,
+    "psnr": 6.777078419688341,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.0267811665932338,
+    "bpp": 1.015625,
+    "bytes": 49920.0,
+    "k": 13
+   },
+   {
+    "mse": 14716.944153048098,
+    "psnr": 6.777078419688341,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.0267811665932338,
+    "bpp": 1.09375,
+    "bytes": 53760.0,
+    "k": 14
+   },
+   {
+    "mse": 14716.944153048098,
+    "psnr": 6.777078419688341,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.0267811665932338,
+    "bpp": 1.171875,
+    "bytes": 57600.0,
+    "k": 15
+   },
+   {
+    "mse": 14716.944132861681,
+    "psnr": 6.777078433730218,
+    "ms_ssim": 0.15258627757430077,
+    "lpips": 1.0267811516920726,
+    "bpp": 1.25,
+    "bytes": 61440.0,
+    "k": 16
+   }
+  ],
+  "summary": {
+   "psnr_k1": 6.777,
+   "psnr_k3": 6.777,
+   "psnr_k6": 6.777,
+   "psnr_k12": 6.777,
+   "psnr_k16": 6.777,
+   "bpp_full": 1.25,
+   "lpips_full": 1.0268,
+   "ms_ssim_full": 0.1526
+  }
+ },
+ "final_s222_D3": {
+  "enc": "s222",
+  "dec": "D3",
+  "bits": 5,
+  "steps": 60000,
+  "dec_params": 1573715,
+  "kodak": [
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.078125,
+    "bytes": 3840.0,
+    "k": 1
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.15625,
+    "bytes": 7680.0,
+    "k": 2
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.234375,
+    "bytes": 11520.0,
+    "k": 3
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.3125,
+    "bytes": 15360.0,
+    "k": 4
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.390625,
+    "bytes": 19200.0,
+    "k": 5
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.46875,
+    "bytes": 23040.0,
+    "k": 6
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.546875,
+    "bytes": 26880.0,
+    "k": 7
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.625,
+    "bytes": 30720.0,
+    "k": 8
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.703125,
+    "bytes": 34560.0,
+    "k": 9
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.78125,
+    "bytes": 38400.0,
+    "k": 10
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.859375,
+    "bytes": 42240.0,
+    "k": 11
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 12
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.015625,
+    "bytes": 49920.0,
+    "k": 13
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.09375,
+    "bytes": 53760.0,
+    "k": 14
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.171875,
+    "bytes": 57600.0,
+    "k": 15
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.25,
+    "bytes": 61440.0,
+    "k": 16
+   }
+  ],
+  "summary": {
+   "psnr_k1": NaN,
+   "psnr_k3": NaN,
+   "psnr_k6": NaN,
+   "psnr_k12": NaN,
+   "psnr_k16": NaN,
+   "bpp_full": 1.25,
+   "lpips_full": NaN,
+   "ms_ssim_full": NaN
+  }
+ },
+ "alt_s222_swin": {
+  "enc": "s222",
+  "dec": "swin",
+  "bits": 5,
+  "steps": 30000,
+  "encoder_frozen_from": "final_s222_D3",
+  "dec_params": 4208211,
+  "kodak": [
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.078125,
+    "bytes": 3840.0,
+    "k": 1
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.15625,
+    "bytes": 7680.0,
+    "k": 2
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.234375,
+    "bytes": 11520.0,
+    "k": 3
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.3125,
+    "bytes": 15360.0,
+    "k": 4
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.390625,
+    "bytes": 19200.0,
+    "k": 5
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.46875,
+    "bytes": 23040.0,
+    "k": 6
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.546875,
+    "bytes": 26880.0,
+    "k": 7
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.625,
+    "bytes": 30720.0,
+    "k": 8
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.703125,
+    "bytes": 34560.0,
+    "k": 9
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.78125,
+    "bytes": 38400.0,
+    "k": 10
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.859375,
+    "bytes": 42240.0,
+    "k": 11
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 12
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.015625,
+    "bytes": 49920.0,
+    "k": 13
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.09375,
+    "bytes": 53760.0,
+    "k": 14
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.171875,
+    "bytes": 57600.0,
+    "k": 15
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.25,
+    "bytes": 61440.0,
+    "k": 16
+   }
+  ],
+  "summary": {
+   "psnr_k1": NaN,
+   "psnr_k3": NaN,
+   "psnr_k6": NaN,
+   "psnr_k12": NaN,
+   "psnr_k16": NaN,
+   "bpp_full": 1.25,
+   "lpips_full": NaN,
+   "ms_ssim_full": NaN
+  }
+ },
+ "qat_s222_D3_b5": {
+  "enc": "s222",
+  "dec": "D3",
+  "bits": 5,
+  "steps": 8000,
+  "before_ptq": [
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.078125,
+    "bytes": 3840.0,
+    "k": 1
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.15625,
+    "bytes": 7680.0,
+    "k": 2
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.234375,
+    "bytes": 11520.0,
+    "k": 3
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.3125,
+    "bytes": 15360.0,
+    "k": 4
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.390625,
+    "bytes": 19200.0,
+    "k": 5
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.46875,
+    "bytes": 23040.0,
+    "k": 6
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.546875,
+    "bytes": 26880.0,
+    "k": 7
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.625,
+    "bytes": 30720.0,
+    "k": 8
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.703125,
+    "bytes": 34560.0,
+    "k": 9
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.78125,
+    "bytes": 38400.0,
+    "k": 10
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.859375,
+    "bytes": 42240.0,
+    "k": 11
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 12
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.015625,
+    "bytes": 49920.0,
+    "k": 13
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.09375,
+    "bytes": 53760.0,
+    "k": 14
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.171875,
+    "bytes": 57600.0,
+    "k": 15
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.25,
+    "bytes": 61440.0,
+    "k": 16
+   }
+  ],
+  "after_qat": [
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.078125,
+    "bytes": 3840.0,
+    "k": 1
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.15625,
+    "bytes": 7680.0,
+    "k": 2
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.234375,
+    "bytes": 11520.0,
+    "k": 3
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.3125,
+    "bytes": 15360.0,
+    "k": 4
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.390625,
+    "bytes": 19200.0,
+    "k": 5
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.46875,
+    "bytes": 23040.0,
+    "k": 6
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.546875,
+    "bytes": 26880.0,
+    "k": 7
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.625,
+    "bytes": 30720.0,
+    "k": 8
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.703125,
+    "bytes": 34560.0,
+    "k": 9
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.78125,
+    "bytes": 38400.0,
+    "k": 10
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.859375,
+    "bytes": 42240.0,
+    "k": 11
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 12
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.015625,
+    "bytes": 49920.0,
+    "k": 13
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.09375,
+    "bytes": 53760.0,
+    "k": 14
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.171875,
+    "bytes": 57600.0,
+    "k": 15
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.25,
+    "bytes": 61440.0,
+    "k": 16
+   }
+  ],
+  "act_ranges": [
+   [
+    0.0,
+    0.9999970197677612
+   ],
+   [
+    0.0,
+    NaN
+   ],
+   [
+    0.0,
+    NaN
+   ],
+   [
+    0.0,
+    NaN
+   ],
+   [
+    NaN,
+    NaN
+   ]
+  ],
+  "summary_before": {
+   "psnr_k1": NaN,
+   "psnr_k3": NaN,
+   "psnr_k6": NaN,
+   "psnr_k12": NaN,
+   "psnr_k16": NaN,
+   "bpp_full": 1.25,
+   "lpips_full": NaN,
+   "ms_ssim_full": NaN
+  },
+  "summary_after": {
+   "psnr_k1": NaN,
+   "psnr_k3": NaN,
+   "psnr_k6": NaN,
+   "psnr_k12": NaN,
+   "psnr_k16": NaN,
+   "bpp_full": 1.25,
+   "lpips_full": NaN,
+   "ms_ssim_full": NaN
+  }
+ },
+ "qat_s222_D3_b4": {
+  "enc": "s222",
+  "dec": "D3",
+  "bits": 4,
+  "steps": 8000,
+  "before_ptq": [
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.0625,
+    "bytes": 3072.0,
+    "k": 1
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.125,
+    "bytes": 6144.0,
+    "k": 2
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.1875,
+    "bytes": 9216.0,
+    "k": 3
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.25,
+    "bytes": 12288.0,
+    "k": 4
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.3125,
+    "bytes": 15360.0,
+    "k": 5
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.375,
+    "bytes": 18432.0,
+    "k": 6
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.4375,
+    "bytes": 21504.0,
+    "k": 7
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.5,
+    "bytes": 24576.0,
+    "k": 8
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.5625,
+    "bytes": 27648.0,
+    "k": 9
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.625,
+    "bytes": 30720.0,
+    "k": 10
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.6875,
+    "bytes": 33792.0,
+    "k": 11
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.75,
+    "bytes": 36864.0,
+    "k": 12
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.8125,
+    "bytes": 39936.0,
+    "k": 13
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.875,
+    "bytes": 43008.0,
+    "k": 14
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 15
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.0,
+    "bytes": 49152.0,
+    "k": 16
+   }
+  ],
+  "after_qat": [
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.0625,
+    "bytes": 3072.0,
+    "k": 1
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.125,
+    "bytes": 6144.0,
+    "k": 2
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.1875,
+    "bytes": 9216.0,
+    "k": 3
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.25,
+    "bytes": 12288.0,
+    "k": 4
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.3125,
+    "bytes": 15360.0,
+    "k": 5
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.375,
+    "bytes": 18432.0,
+    "k": 6
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.4375,
+    "bytes": 21504.0,
+    "k": 7
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.5,
+    "bytes": 24576.0,
+    "k": 8
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.5625,
+    "bytes": 27648.0,
+    "k": 9
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.625,
+    "bytes": 30720.0,
+    "k": 10
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.6875,
+    "bytes": 33792.0,
+    "k": 11
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.75,
+    "bytes": 36864.0,
+    "k": 12
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.8125,
+    "bytes": 39936.0,
+    "k": 13
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.875,
+    "bytes": 43008.0,
+    "k": 14
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 15
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.0,
+    "bytes": 49152.0,
+    "k": 16
+   }
+  ],
+  "act_ranges": [
+   [
+    0.0,
+    0.9998817443847656
+   ],
+   [
+    0.0,
+    NaN
+   ],
+   [
+    0.0,
+    NaN
+   ],
+   [
+    0.0,
+    NaN
+   ],
+   [
+    NaN,
+    NaN
+   ]
+  ],
+  "summary_before": {
+   "psnr_k1": NaN,
+   "psnr_k3": NaN,
+   "psnr_k6": NaN,
+   "psnr_k12": NaN,
+   "psnr_k16": NaN,
+   "bpp_full": 1.0,
+   "lpips_full": NaN,
+   "ms_ssim_full": NaN
+  },
+  "summary_after": {
+   "psnr_k1": NaN,
+   "psnr_k3": NaN,
+   "psnr_k6": NaN,
+   "psnr_k12": NaN,
+   "psnr_k16": NaN,
+   "bpp_full": 1.0,
+   "lpips_full": NaN,
+   "ms_ssim_full": NaN
+  }
+ },
+ "qat_s222_D3_b6": {
+  "enc": "s222",
+  "dec": "D3",
+  "bits": 6,
+  "steps": 8000,
+  "before_ptq": [
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.09375,
+    "bytes": 4608.0,
+    "k": 1
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.1875,
+    "bytes": 9216.0,
+    "k": 2
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.28125,
+    "bytes": 13824.0,
+    "k": 3
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.375,
+    "bytes": 18432.0,
+    "k": 4
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.46875,
+    "bytes": 23040.0,
+    "k": 5
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.5625,
+    "bytes": 27648.0,
+    "k": 6
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.65625,
+    "bytes": 32256.0,
+    "k": 7
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.75,
+    "bytes": 36864.0,
+    "k": 8
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.84375,
+    "bytes": 41472.0,
+    "k": 9
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 10
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.03125,
+    "bytes": 50688.0,
+    "k": 11
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.125,
+    "bytes": 55296.0,
+    "k": 12
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.21875,
+    "bytes": 59904.0,
+    "k": 13
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.3125,
+    "bytes": 64512.0,
+    "k": 14
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.40625,
+    "bytes": 69120.0,
+    "k": 15
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.5,
+    "bytes": 73728.0,
+    "k": 16
+   }
+  ],
+  "after_qat": [
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.09375,
+    "bytes": 4608.0,
+    "k": 1
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.1875,
+    "bytes": 9216.0,
+    "k": 2
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.28125,
+    "bytes": 13824.0,
+    "k": 3
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.375,
+    "bytes": 18432.0,
+    "k": 4
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.46875,
+    "bytes": 23040.0,
+    "k": 5
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.5625,
+    "bytes": 27648.0,
+    "k": 6
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.65625,
+    "bytes": 32256.0,
+    "k": 7
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.75,
+    "bytes": 36864.0,
+    "k": 8
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.84375,
+    "bytes": 41472.0,
+    "k": 9
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 0.9375,
+    "bytes": 46080.0,
+    "k": 10
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.03125,
+    "bytes": 50688.0,
+    "k": 11
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.125,
+    "bytes": 55296.0,
+    "k": 12
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.21875,
+    "bytes": 59904.0,
+    "k": 13
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.3125,
+    "bytes": 64512.0,
+    "k": 14
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.40625,
+    "bytes": 69120.0,
+    "k": 15
+   },
+   {
+    "mse": NaN,
+    "psnr": NaN,
+    "ms_ssim": NaN,
+    "lpips": NaN,
+    "bpp": 1.5,
+    "bytes": 73728.0,
+    "k": 16
+   }
+  ],
+  "act_ranges": [
+   [
+    0.0,
+    0.9999970197677612
+   ],
+   [
+    0.0,
+    NaN
+   ],
+   [
+    0.0,
+    NaN
+   ],
+   [
+    0.0,
+    NaN
+   ],
+   [
+    NaN,
+    NaN
+   ]
+  ],
+  "summary_before": {
+   "psnr_k1": NaN,
+   "psnr_k3": NaN,
+   "psnr_k6": NaN,
+   "psnr_k12": NaN,
+   "psnr_k16": NaN,
+   "bpp_full": 1.5,
+   "lpips_full": NaN,
+   "ms_ssim_full": NaN
+  },
+  "summary_after": {
+   "psnr_k1": NaN,
+   "psnr_k3": NaN,
+   "psnr_k6": NaN,
+   "psnr_k12": NaN,
+   "psnr_k16": NaN,
+   "bpp_full": 1.5,
+   "lpips_full": NaN,
+   "ms_ssim_full": NaN
+  }
+ }
+}
