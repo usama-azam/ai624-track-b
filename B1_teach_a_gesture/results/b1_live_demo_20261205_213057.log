@@ -1,0 +1,33 @@
+1796488258.483 OK
+1796488258.495 INFO {"model":"wide_qat","parse":0,"n_conv":4,"C":6,"T":64,"n_base":14,"n_pool":560,"blob":228540,"learner":1,"budget":175104,"split":3,"bits":4,"policy":2,"evict":1,"steps":60,"lr":0.000300,"imu_hz":119.00,"axis":[1,3,2,3,1,-2],"seg":[1.20,0.60,25,250,500,200,400],"known":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+1796488258.501 OK
+1796488279.974 CFGDONE us=21588757
+1796488279.988 PLAN {"rc":0,"budget":175104,"params_w":22544,"params_g":22544,"params_v":22544,"acts":6176,"new_raw":3072,"replay":98122,"used":175002,"entry_bytes":131,"capacity":749,"filled":560,"n_trainable":5636,"latent_n":256,"required_min":76880}
+1796488279.990 OK
+1796488416.027 G pred=0 name=swipe_right p=0.479 t_pre_us=1177 t_inf_us=50687 len=61 dur_ms=478 t_end_detect_ms=250 t_end_to_label_us=54723
+1796488520.775 G pred=0 name=swipe_right p=0.328 t_pre_us=1178 t_inf_us=50711 len=98 dur_ms=784 t_end_detect_ms=250 t_end_to_label_us=57174
+1796488566.790 TEACHMODE cls=0 name=swipe_right perform 5 times
+1796488575.938 TEACHING cls=0 example=1/5 len=76 dur_ms=602 rc=1
+1796488577.276 TEACHING cls=0 example=2/5 len=60 dur_ms=470 rc=2
+1796488578.992 TEACHING cls=0 example=3/5 len=60 dur_ms=470 rc=3
+1796488580.784 TEACHING cls=0 example=4/5 len=67 dur_ms=528 rc=4
+1796488581.964 TEACHING cls=0 example=5/5 len=54 dur_ms=421 rc=5
+1796488617.787 TRAINED cls=0 name=swipe_right rc=0 total_ms=36045.7 prefix_ms=9305.2 fwd_bwd_ms=25996.3 update_ms=156.3 insert_ms=185.9 loss=0.4419 buffer=525 cls_entries=5
+1796488617.859 MEM {"tag":"after_train","ram_total":262144,"data_bss":241056,"heap_peak":4704,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6688,"isr_stack":1024,"free_now":15360}
+1796488667.292 TEACHMODE cls=1 name=swipe_left perform 5 times
+1796488668.994 TEACHING cls=1 example=1/5 len=89 dur_ms=709 rc=1
+1796488670.825 TEACHING cls=1 example=2/5 len=134 dur_ms=1081 rc=2
+1796488673.024 TEACHING cls=1 example=3/5 len=157 dur_ms=1270 rc=3
+1796488674.356 TEACHING cls=1 example=4/5 len=66 dur_ms=520 rc=4
+1796488677.911 TEACHING cls=1 example=5/5 len=168 dur_ms=1354 rc=5
+1796488713.924 TRAINED cls=1 name=swipe_left rc=0 total_ms=36218.2 prefix_ms=9304.5 fwd_bwd_ms=26176.6 update_ms=156.8 insert_ms=185.9 loss=0.5973 buffer=490 cls_entries=5
+1796488713.935 MEM {"tag":"after_train","ram_total":262144,"data_bss":241056,"heap_peak":4704,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6688,"isr_stack":1024,"free_now":15360}
+1796488717.146 TEACHMODE cls=2 name=swipe_up perform 5 times
+1796488719.135 TEACHING cls=2 example=1/5 len=82 dur_ms=653 rc=1
+1796488720.409 TEACHING cls=2 example=2/5 len=67 dur_ms=528 rc=2
+1796488721.478 SEGREJECT len=40 dur_ms=305 (too short to teach)
+1796488723.524 TEACHING cls=2 example=3/5 len=161 dur_ms=1297 rc=3
+1796488725.119 TEACHING cls=2 example=4/5 len=77 dur_ms=612 rc=4
+1796488726.716 TEACHING cls=2 example=5/5 len=91 dur_ms=726 rc=5
+1796488763.268 TRAINED cls=2 name=swipe_up rc=0 total_ms=36777.9 prefix_ms=9304.2 fwd_bwd_ms=26744.9 update_ms=156.5 insert_ms=185.9 loss=0.4521 buffer=455 cls_entries=5
+1796488763.332 MEM {"tag":"after_train","ram_total":262144,"data_bss":241056,"heap_peak":4704,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6688,"isr_stack":1024,"free_now":15360}

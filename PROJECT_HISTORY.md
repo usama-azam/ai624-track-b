@@ -1,7 +1,7 @@
 # AI624 Track B: project history and handoff
 
 **Purpose of this file:** everything a teammate (or a teammate's Claude) needs to continue the project from where it
-stands on **2026-11-22**: what was built, every decision and why, all measured results, what broke and how it
+stands on **2026-12-12** (after the Week 2 progress presentation): what was built, every decision and why, all measured results, what broke and how it
 was fixed, how to run things, and what is left. The two detailed run guides are
 [`B1_teach_a_gesture/README_B1.md`](B1_teach_a_gesture/README_B1.md) and
 [`B2_learned_compression/README_B2.md`](B2_learned_compression/README_B2.md); this file is the story and the map.
@@ -11,6 +11,55 @@ continual learning under 256 KB SRAM) + **B2 Adaptive-bitrate learned image comp
 Group number: unknown at the time of writing (placeholder `AI624-GXX`).
 
 **Deadlines:** progress presentations 2026-11-29 and 2026-12-06 · final demo / viva 2026-12-20 · code + report 2026-12-24.
+
+---
+
+## 0. Start here: handoff for the final week (state on 2026-12-12)
+
+Weeks 1 and 2 are done and presented. What is left is the **final week**: final demo / viva on 2026-12-20,
+code + final report on 2026-12-24. All code, results, slides and reports up to now are in this repo.
+
+**Week 2 material (read these first, they are short):**
+- `Week2_in_brief_B1_B2.pdf` (repo root, 4 pages): what each Week 2 milestone asked for and how we met it.
+- `Week2_milestones_at_a_glance_B1_B2.pdf`: one-page summary.
+- B1: `B1_teach_a_gesture/presentation_week2/` – `B1_week2_slides.pdf`, `B1_week2_report.pdf` (14 pages),
+  `slides.html` + `make_charts.py` (the slide source; re-run `make_charts.py` to rebuild the SVG charts).
+- B2: `B2_learned_compression/presentation_week2/` – `B2_week2_slides.pdf`, `B2_week2_report.pdf`, `slides.html`,
+  `make_charts.py`. Week 1 B2 material: `B2_learned_compression/presentation_week1/` and `Presentation_1_B2/`.
+- 3D gesture guide: open `B1_teach_a_gesture/motion_guide/B1_motion_guide_3d.html` in a browser (or
+  `python -m http.server 8765 --directory B1_teach_a_gesture/hold_guide` for the board-holding guide).
+
+**B1 – what is left for the final week** (from the Week 3 plan slide):
+1. **Close the sensor gap (most important).** The 14 original gestures reach only 3–4 / 14 live, because the
+   frozen conv1–3 layers were trained on 6DMG Wii-remote data, not on the Nano's IMU. Teaching new gestures
+   works (16/18 live, twists 6/6). Plan:
+   - Record our own Nano dataset. The firmware already streams raw IMU samples: serial command `STREAM 1`
+     prints `I <micros> ax ay az gx gy gz` (board frame, before the axis map). A recording script
+     (e.g. `python/record_dataset.py` on top of `b1_serial.py`) still has to be written: prompt a gesture,
+     record it, cut it with the same segmentation as the firmware (`config.h`), apply the axis map
+     `AXIS 1 3 2 3 1 -2`, gyro bias and units exactly like `imu_tick` in `b1_gesture.ino`, save with the label.
+   - Target: 14 originals (ideally all 20), 10–20 repetitions each, 2–3 people; keep one person for testing.
+   - Recompute the normalisation mean/std with Nano data (quick win), then fine-tune / retrain the base model on
+     6DMG + Nano data (`train_base.py`), QAT, export (`export_b1.py`), flash, and re-run `live_demo.py --teach all`.
+   - Also possible: more augmentation (rotation, scale, noise, speed); up to 8 teaching examples (`B1_MAX_NEW`).
+   - Demo fallback: stream recorded visitor sequences for the originals.
+2. **Live test of margin 0.25** (on the board and checked offline, not yet run live).
+3. **Faster int8 conv** (37 cycles/MAC now; the B2 im2col + SIMD kernel reached 6–12): optional.
+4. **Further compression**: the pruned model (−52 %, 4,974 params) still needs its inference time on the board.
+5. **Final evaluation table** with teaching time and latency by stage; final README clean-up and report.
+
+**B2 – what is left for the final week:**
+1. Harden the full pipeline: clean disconnect and auto-recovery after a dropped BLE link.
+2. Re-record the three live demos in one session with logs (Demo 1 budget, Demo 2 progressive k, Demo 3
+   decoders D1–D4). Re-test the budget demo with `--fps-target 0.3`.
+3. Faster encoding (2.5 s bench / 3.07 s live): faster depthwise kernel or pause BLE during encode (1.8 s without).
+4. Channels 12–16 add < 0.01 dB but 31 % of the bytes: re-weight later channels or cap at 11.
+5. Final quality + device tables for the deployed model; README and report.
+6. Points the Week 2 B2 slides did not cover well and the final report should: the full JPEG comparison,
+   why 5 bits, the BLE reliability fixes (section 4.4), and Demo 3.
+
+**Final report:** not started (due 2026-12-24). Reuse the Week 2 reports, `b1_report.md`, `b2_report.md`,
+`results/b1_week2_*.md`, `results/b2_week2_full_eval.md` and the figures in `results/figs/`.
 
 ---
 
@@ -28,7 +77,7 @@ Group number: unknown at the time of writing (placeholder `AI624-GXX`).
 | B2 deployed encoder | `qat_s222_D3_b5` (5-bit, 16 channels); board == PC bit-exact |
 | B2 BLE link | Working, 7.9 KB/s lossless after 5 firmware fixes (section 4.4) |
 | B2 live demos 1-3 | Done over BLE (images in `B2_learned_compression/results/`) |
-| Written report + slides | **Not started** |
+| Written report + slides | Week 2 done (2026-12-05): `B1_teach_a_gesture/presentation_week2/B1_week2_slides.pdf` + `B1_week2_report.pdf`; `B2_learned_compression/presentation_week2/B2_week2_slides.pdf` + `B2_week2_report.pdf`. Final report (due 2026-12-24) not started |
 
 ---
 
@@ -97,7 +146,9 @@ Head-only upper bound on these features (offline logistic regression): 0.67. Ful
 - Int8 inference 58.7 ms (about 37 cycles/MAC); preprocessing 1.1 ms.
 - 150 visitor samples: **100 % identical predictions host vs board**, max |Δlogit| 5e-5, accuracy 94 %.
 - Full protocol on the board (visitor C1, split 3, 4-bit): 36-37 s per taught gesture, losses identical to the
-  host to 4 decimals, 100 % prediction agreement, balanced 0.776.
+  host to 4 decimals, 100 % prediction agreement, balanced 0.776 (that run used lr 0.001 by mistake).
+- 2026-12-05, lr 0.0003, visitor C1: raw 8-bit 76 s/gesture, balanced 0.884; conv3 8/4/2-bit 37 s, 0.862 / 0.847 /
+  0.817; gap 8-bit 16 s, 0.776; all 100 % equal to the host (`B1_teach_a_gesture/results/b1_week2_device.md`).
 
 ### 3.4 IMU axis calibration (2026-11-21)
 The firmware maps the LSM9DS1 axes into the 6DMG (Wii remote) convention. The placeholder map was wrong.
@@ -213,9 +264,35 @@ The board can carry only one firmware at a time (B1 or B2); upload the one you n
 
 ## 6. What is left (suggested order)
 
-1. **B1 labelled live test.** Write a short script that prompts "perform X now" for about 5 gestures × 5
-   repetitions, reads the board's `G` line and saves a confusion matrix: this gives a real live accuracy for
-   the report. Teach with the wrist *held* at the end of each twist so the return motion is not taken as an example.
+1. **B1 labelled live test.** `python live_demo.py --teach all` prompts every gesture, scores misses, false triggers,
+   live accuracy, teaching, forgetting and the twist pair. Do the gestures as in `motion_guide/B1_motion_guide_3d.html`:
+   big and fast, and each twist turns AND returns in one flick (the 6DMG twists include the return).
+   Done 2026-12-05 for Week 2: per-gesture curves, per-visitor spread and twist confusion (`results/b1_week2_curves.md`),
+   on-board cost of 5 configurations (`results/b1_week2_device.md`), segmentation in milliseconds (README_B1).
+   Live teaching demo done 2026-12-05 (`B1_teach_a_gesture/results/b1_live_teach_demo_20261205.md`):
+   - taught gestures 14/18 right after teaching, 36–37 s training each;
+   - original gestures 30 % live before teaching and 0/10 after (sensor gap: Wii-remote training data vs the Nano).
+   Fix added 2026-12-05:
+   - teaching examples under 400 ms are rejected;
+   - teaching an original gesture again replaces its Wii replay entries with the Nano examples, and moves its head
+     row halfway to the imprinted row;
+   - board and PC agree: `results/b1_device_reteach_20261205_210203.json`, 100/100 identical predictions.
+   Live run with the originals re-taught, 2026-12-05 (`B1_teach_a_gesture/results/b1_live_reteach_demo_20261205.md`):
+   - originals 4/10 right after re-teaching and 3/10 after the six new gestures (was 0/10);
+   - new gestures 15/18; twists at the end 4/6 (was 1/6); no junk teaching examples kept.
+   Teaching pause added: after each teaching example the board ignores movement for 2 s, so the return to the
+   start is not saved as an example (`SEG_TEACH_GAP_MS`).
+   Live run with all 14 originals re-taught, 2026-12-05 (`B1_teach_a_gesture/results/b1_live_reteach14_demo_20261205.md`):
+   - new gestures 16/18; twists 6/6 with 0/6 mirror confusion; teaching examples 2.9–7.4 s apart;
+   - originals still 3/14 → 4/14; the last-taught gesture (twist_ccw) took 6 of the 14 answers.
+   For the report: live teaching of new gestures works; the originals stay limited by the Wii-trained conv1–3.
+   Start-bias margin added (`margin=0.25`, C default 0): a new gesture's bias starts below the best old gesture
+   instead of tied with it. On recorded visitors (`B1_teach_a_gesture/results/b1_margin_sweep.md`):
+   - the last-taught gesture's grab falls from 2.6 % to 0.4 %; twist mirror confusion 0.159 → 0.074;
+   - balanced accuracy is unchanged (0.767); with all 14 re-taught first it rises 0.933 → 0.979.
+   - Board and PC agree (`b1_device_reteach_m0.25_20261205_223028.json`). Not yet tested live.
+   Options not done: up to 8 examples per gesture (`B1_MAX_NEW`); fine-tuning the full model on a few PC-recorded
+   Nano sessions.
 2. **Re-test the B2 budget demo** with the new `--fps-target 0.3` default.
 3. **Report and slides** (progress talks on 2026-11-29 and 2026-12-06). The material is in both READMEs,
    `b1_report.md`, `b2_report.md`, `results/figs/` and the demo images.

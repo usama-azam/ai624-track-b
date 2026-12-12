@@ -107,7 +107,8 @@ def run_protocol(model_name: str, cfg, budget: int, visitors=None, verbose=True)
 def cfg_from_args(a) -> b1sim.Cfg:
     return b1sim.Learner.default_cfg(split=a.split, bits=a.bits, policy=a.policy, evict=a.evict, steps=a.steps,
                                      b_new=a.b_new, b_rep=a.b_rep, aug=a.aug, imprint=a.imprint, lr=a.lr,
-                                     momentum=a.momentum, seed=a.seed, cap_limit=a.cap_limit)
+                                     momentum=a.momentum, seed=a.seed, cap_limit=a.cap_limit,
+                                     imprint_margin=a.imprint_margin)
 
 
 def add_cfg_args(ap):
@@ -126,6 +127,7 @@ def add_cfg_args(ap):
     ap.add_argument("--momentum", type=float, default=0.9)
     ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--cap-limit", dest="cap_limit", type=int, default=0)
+    ap.add_argument("--imprint-margin", dest="imprint_margin", type=float, default=0.0)
 
 
 def main():

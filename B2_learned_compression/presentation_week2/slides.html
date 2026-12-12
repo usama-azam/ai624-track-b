@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B2 Week 2 slides</title>
+<style>
+  @page { size: 1600px 900px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #191919; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1600px; height: 900px; padding: 46px 64px 0; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 17px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #257de0; }
+  h1 { font-size: 42px; font-weight: 700; line-height: 1.15; margin-top: 6px; }
+  .sub { font-size: 19px; color: #666; margin-top: 8px; }
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 22px; display: flex; justify-content: space-between; font-size: 14px; color: #9a9a9a; border-top: 1px solid #ececec; padding-top: 10px; }
+  .row { display: flex; gap: 28px; align-items: flex-start; }
+  img { display: block; }
+  .tiles { display: grid; gap: 16px; }
+  .tile { background: #f5f8fd; border-radius: 12px; padding: 20px 22px; }
+  .tile b { display: block; font-size: 34px; font-weight: 700; color: #1757ac; line-height: 1.1; }
+  .tile span { display: block; font-size: 16px; color: #444; margin-top: 6px; line-height: 1.3; }
+  .points { display: grid; gap: 14px; margin-top: 18px; }
+  .pt { border-left: 4px solid #257de0; padding: 6px 0 6px 14px; font-size: 18px; line-height: 1.35; }
+  .pt.warn { border-color: #f47230; }
+  .pt b { font-weight: 700; }
+  .pipe { display: flex; align-items: stretch; gap: 0; margin-top: 26px; }
+  .pipe .box { flex: 1; border: 2px solid #d6dbe3; border-radius: 10px; padding: 12px 14px; font-size: 16px; line-height: 1.3; color: #444; background: #fff; }
+  .pipe .box.nano { border-color: #f47230; }
+  .pipe .box b { display: block; font-size: 18px; color: #191919; }
+  .pipe .arr { width: 34px; display: flex; align-items: center; justify-content: center; color: #9a9a9a; font-size: 24px; }
+  .check { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; font-size: 18px; }
+  .check div::before { content: "✓"; color: #008a17; font-weight: 700; margin-right: 10px; }
+  .label { font-size: 15px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+  .strip { position: relative; }
+  .strip .cap { display: flex; }
+  .strip .cap div { flex: 1; text-align: center; font-size: 15px; color: #444; margin-top: 6px; }
+  table { border-collapse: collapse; font-size: 16px; width: 100%; }
+  th { text-align: right; font-weight: 600; color: #666; padding: 7px 12px; border-bottom: 2px solid #d6dbe3; }
+  td { text-align: right; padding: 7px 12px; border-bottom: 1px solid #ececec; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.hl td { background: #f5f8fd; font-weight: 600; }
+  .badge { display: inline-block; background: #e8f4ea; color: #006b12; font-weight: 700; border-radius: 6px; padding: 2px 10px; font-size: 16px; }
+  .chips { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip { background: #f4f4f4; border-radius: 8px; padding: 8px 14px; font-size: 16px; color: #333; }
+  .chip i { font-style: normal; color: #9a9a9a; margin: 0 6px; }
+  .cover { background: linear-gradient(135deg, #0e3d7e 0%, #1757ac 55%, #257de0 100%); color: #fff; padding: 70px 80px 0; }
+  .cover .kicker { color: #b6d5f8; font-size: 20px; }
+  .cover h1 { font-size: 58px; line-height: 1.12; margin-top: 18px; max-width: 1250px; }
+  .cover .sub { color: #dbe9fb; font-size: 24px; margin-top: 18px; }
+  .cover .who { position: absolute; left: 80px; bottom: 60px; font-size: 22px; color: #dbe9fb; line-height: 1.6; }
+  .cover .strip { position: absolute; right: 80px; bottom: 60px; width: 760px; }
+  .cover .strip .cap div { color: #dbe9fb; }
+  .ms { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin-top: 26px; }
+  .card { border: 2px solid #e3e7ee; border-radius: 12px; padding: 24px 28px; min-height: 140px; }
+  .card h3 { font-size: 25px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .card p { font-size: 20px; color: #444; margin-top: 12px; line-height: 1.4; }
+  .card p b { color: #191919; }
+  .st { font-size: 16px; font-weight: 700; border-radius: 6px; padding: 3px 10px; white-space: nowrap; }
+  .st.done { background: #e8f4ea; color: #006b12; }
+  .st.part { background: #fff2e0; color: #9a5a00; }
+  .st.todo { background: #eef1f6; color: #3d4a5c; }
+  .sect { font-size: 17px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #666; margin-top: 34px; }
+</style>
+</head>
+<body>
+
+<!-- ============ 0. COVER ============ -->
+<section class="slide cover">
+  <div class="kicker">AI624 · Track B · Project B2 · Progress presentation 2</div>
+  <h1>Adaptive-bitrate learned image compression on an Arduino Nano 33 BLE Sense</h1>
+  <div class="sub">Camera → int8 encoder on the Nano → 16 ordered channels → BLE → decoder on the laptop</div>
+  <div class="sub" style="font-weight:600; color:#fff; margin-top:26px">Week 2 results · Week 3 plan</div>
+  <div class="who">Usama Azam · Alber Abbas<br>Osama Atiq · Rafay Dil<br>December 2026</div>
+  <div class="strip">
+    <img src="progressive_strip.png" style="width:100%; border-radius:10px">
+    <div class="cap"><div>k = 1 · 248 B</div><div>k = 3 · 744 B</div><div>k = 6 · 1,488 B</div><div>k = 16 · 3,968 B</div></div>
+  </div>
+</section>
+
+<!-- ============ 1. WEEK 1 ============ -->
+<section class="slide">
+  <div class="kicker">AI624 Track B · B2 learned image compression · Arduino Nano 33 BLE Sense</div>
+  <h1>Week 1 recap: a working learned codec on the Nano</h1>
+
+  <div class="pipe">
+    <div class="box"><b>OV7675 camera</b>176×144 RGB565 · 50.7 KB</div><div class="arr">→</div>
+    <div class="box nano"><b>int8 CNN encoder (Nano)</b>s222 · 12 k params · 16 M MACs</div><div class="arr">→</div>
+    <div class="box"><b>16 ordered channels</b>248 B each · send first k</div><div class="arr">→</div>
+    <div class="box"><b>BLE link</b>7.9 KB/s · 0 % loss</div><div class="arr">→</div>
+    <div class="box"><b>CNN decoder D3 (laptop)</b>1.57 M params</div>
+  </div>
+
+  <div class="row" style="margin-top:36px; gap:40px">
+    <div class="tiles" style="grid-template-columns: repeat(2, 320px); gap: 20px;">
+      <div class="tile"><b>8 / 8</b><span>Week 1 milestones done</span></div>
+      <div class="tile"><b>25.06 dB</b><span>s222 encoder chosen<br>(Kodak, full payload)</span></div>
+      <div class="tile"><b>11 → 3.1 s</b><span>encode time per frame<br>on the Nano</span></div>
+      <div class="tile"><b>76.8 KB free</b><span>was 59 KB RAM overflow<br>(row-streamed conv)</span></div>
+      <div class="tile"><b>6,336 / 6,336</b><span>latent codes identical<br>board vs PC</span></div>
+      <div class="tile"><b>25.1 vs 23.9 dB</b><span>beats JPEG q5 at<br>0.23 bpp (k = 3)</span></div>
+    </div>
+    <div style="flex:1">
+      <div class="label">Milestones</div>
+      <div class="check">
+        <div>Baseline codec, ordered channels</div>
+        <div>Kodak pipeline + JPEG baseline</div>
+        <div>PSNR / MS-SSIM / LPIPS per k</div>
+        <div>Camera + BLE throughput</div>
+        <div>Memory wall found and fixed</div>
+        <div>Encoder exploration (+ GDN idea)</div>
+        <div>s222 encoder running on the Nano</div>
+        <div>Decoder-capacity ablation D1–D4</div>
+      </div>
+      <div class="strip" style="margin-top:34px">
+        <div class="label">One live frame, more channels = more detail</div>
+        <img src="progressive_strip.png" style="width:100%; border-radius:8px">
+        <div class="cap"><div>k = 1 · 248 B</div><div>k = 3 · 744 B</div><div>k = 6 · 1,488 B</div><div>k = 16 · 3,968 B</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>AI624 Track B · B2 · Week 2 progress</span><span>2</span></div>
+</section>
+
+<!-- ============ 2. MILESTONE 1 ============ -->
+<section class="slide">
+  <div class="kicker">Week 2 · Milestone 1</div>
+  <h1>Full evaluation of every Week 1 model</h1>
+  <div class="sub">15 models · Kodak 24 · k = 1, 3, 6, min(12, N), N · MSE, PSNR, MS-SSIM, LPIPS, bpp, bytes per frame</div>
+
+  <div class="row" style="margin-top:22px; gap:20px">
+    <img src="c_explore.svg" style="width:1010px">
+    <img src="c_decab.svg" style="width:450px">
+  </div>
+  <div class="label" style="margin-top:0; font-size:14px">Left: 6 encoders, same decoder D2, 15k steps · Right: s222 encoder with decoders D1–D4, 20k steps</div>
+
+  <div class="row" style="margin-top:14px; gap:20px">
+    <div class="pt" style="flex:1"><b>s222 wins:</b> 25.06 dB at 3,968 B, with 12 % fewer MACs than the baseline</div>
+    <div class="pt warn" style="flex:1"><b>48 small channels lose:</b> −1.6 dB at full payload</div>
+    <div class="pt" style="flex:1"><b>Bigger decoder:</b> +2.4 dB at k = 16, only +0.2 dB at k = 1</div>
+    <div class="pt warn" style="flex:1"><b>D4 (4.4 M) &lt; D3 (1.6 M):</b> capacity saturates, D3 kept</div>
+  </div>
+  <div class="foot"><span>Tables: results/b2_week2_full_eval.md</span><span>3</span></div>
+</section>
+
+<!-- ============ 3. MILESTONE 2 ============ -->
+<section class="slide">
+  <div class="kicker">Week 2 · Milestone 2</div>
+  <h1>Final configuration, alternative decoder, QAT</h1>
+  <div class="sub">s222 encoder + D3 decoder, 60k steps · Swin decoder trained on the same frozen latent</div>
+
+  <div class="row" style="margin-top:22px; gap:24px">
+    <img src="c_final.svg" style="width:730px">
+    <img src="c_qat.svg" style="width:560px">
+  </div>
+
+  <div class="row" style="margin-top:16px; gap:20px">
+    <div class="pt" style="flex:1"><b>Final:</b> 19.6 / 25.1 / 26.8 / 28.0 dB at k = 1 / 3 / 6 / 16</div>
+    <div class="pt warn" style="flex:1"><b>Swin:</b> −0.3 dB with 2.7× the parameters → CNN D3 kept</div>
+    <div class="pt" style="flex:1"><b>QAT:</b> 27.56 → 27.89 dB, within 0.08 dB of float</div>
+    <div class="pt warn" style="flex:1"><b>Channels 12–16 add nothing:</b> 1,240 B per frame unused</div>
+  </div>
+  <div class="foot"><span>runs/stage2/b2_out · deployed model qat_s222_D3_b5</span><span>4</span></div>
+</section>
+
+<!-- ============ 4. ON THE BOARD + LIVE ============ -->
+<section class="slide">
+  <div class="kicker">Week 2 · On the Nano and live over BLE</div>
+  <h1>Every encoder measured on the board; live bitrate control</h1>
+  <div class="sub">Full firmware (camera + encoder + BLE) built and run for each encoder · deployed model qat_s222_D3_b5</div>
+
+  <div class="row" style="margin-top:14px; gap:110px; justify-content:center">
+    <img src="c_encode.svg" style="width:560px">
+    <img src="c_budget.svg" style="width:530px">
+  </div>
+  <div class="row" style="margin-top:6px; gap:30px; align-items:center">
+    <img src="c_latency.svg" style="width:540px">
+    <div style="flex:1">
+      <div class="pt"><b>All 5 fit and are bit-exact</b> vs PC · 72–81 KB RAM free</div>
+      <div class="pt warn" style="margin-top:10px"><b>s222_dw:</b> 40 % fewer MACs, 34 % slower (depthwise 22 cycles/MAC)</div>
+      <div class="pt" style="margin-top:10px"><b>Demo 1 re-test:</b> 390 → 760 B/s gives k = 3 → 10, every frame complete</div>
+    </div>
+  </div>
+  <div class="foot"><span>results/b2_encoders_on_board_20261205_135334.json · b2_link_sweep_ble_20261121_165608.json · b2_live_20261205_140357.csv</span><span>5</span></div>
+</section>
+
+<!-- ============ 5. WEEK 3 ============ -->
+<section class="slide">
+  <div class="kicker">Week 3 · What is left</div>
+  <h1>Week 3 milestones and plan</h1>
+
+  <div class="sect">Course milestones</div>
+  <div class="ms" style="margin-top:12px">
+    <div class="card"><h3>Quantisation-aware training <span class="st done">Done early</span></h3>
+      <p>int8 board model within <b>0.08 dB</b> of float (27.89 vs 27.97 dB); 4/5/6-bit compared</p></div>
+    <div class="card"><h3>Full pipeline with bitrate control <span class="st part">Working · to harden</span></h3>
+      <p>Budget → k works live. To add: <b>clean disconnect</b> and <b>auto-recovery</b> after a dropped link</p></div>
+    <div class="card"><h3>Three live demos <span class="st part">Run · re-record</span></h3>
+      <p>Demo 1 budget · Demo 2 progressive k · Demo 3 decoders D1–D4, <b>in one session</b> with logs</p></div>
+    <div class="card"><h3>Final evaluation <span class="st todo">To do</span></h3>
+      <p>Final quality + device tables for the deployed model; README and report</p></div>
+  </div>
+
+  <div class="sect">Our own targets</div>
+  <div class="ms" style="margin-top:12px">
+    <div class="card"><h3>Faster encoding <span class="st todo">To do</span></h3>
+      <p>Now <b>2.5 s</b> bench / <b>3.07 s</b> live. Fast depthwise kernel or pause BLE during encode (1.8 s without BLE)</p></div>
+    <div class="card"><h3>Use channels 12–16 <span class="st todo">To do</span></h3>
+      <p>They add &lt; 0.01 dB = <b>31 % of bytes wasted</b>. Re-weight later channels, or cap at 11 channels</p></div>
+  </div>
+  <div class="foot"><span>AI624 Track B · B2 · Week 3 plan</span><span>6</span></div>
+</section>
+
+</body>
+</html>

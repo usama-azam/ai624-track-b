@@ -22,3 +22,11 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Our own deliverables (slides, reports, briefs) ARE kept, despite *.pdf above
+!Week2_in_brief_B1_B2.pdf
+!Week2_milestones_at_a_glance_B1_B2.pdf
+!B1_teach_a_gesture/presentation_week2/*.pdf
+!B2_learned_compression/presentation_week1/*.pdf
+!B2_learned_compression/presentation_week2/*.pdf
+!Presentation_1_B2/*.pdf

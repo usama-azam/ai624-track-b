@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1 motion guide: all 20 gestures</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:#15203a;background:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 24px}h1{margin:0;font-size:32px}h2{margin:24px 0 8px;font-size:22px}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:0;list-style:none}.rules li{background:#f1f5fb;border:1px solid #d9e0ee;border-radius:8px;padding:6px 10px;font-size:14px}
+.note{background:#fff4e5;border:1px solid #f2c48d;border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips button{font:600 14px inherit;padding:8px 10px;border-radius:8px;border:1px solid #c9d3e6;background:#fff;cursor:pointer}
+.chips button.on{background:#00979d;color:#fff;border-color:#00979d}.grp{font-size:13px;color:#5a6680;margin-top:8px}
+.views{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.view{background:#0f2c6e;border-radius:12px;position:relative}
+.view canvas{width:100%;aspect-ratio:1/1;display:block}.view b{position:absolute;left:10px;top:6px;color:#fff;font-size:14px}
+.status{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}.big{font-size:28px;font-weight:700;min-width:220px}
+.status button{font:600 15px inherit;padding:10px 14px;border-radius:10px;border:1px solid #00979d;background:#00979d;color:#fff;cursor:pointer}
+.status button.alt{background:#fff;color:#00979d}.bar{flex:1;height:8px;background:#e5eaf3;border-radius:4px;overflow:hidden;min-width:150px}.bar i{display:block;height:100%;width:0;background:#00979d}
+.info{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:14px}ol{margin:0;padding-left:22px}ol li{margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.facts div{background:#f1f5fb;border-radius:8px;padding:8px 10px}.facts small{display:block;color:#5a6680;font-size:13px}.facts span{font-weight:700;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e1e6ef;vertical-align:top}th{color:#5a6680}
+@media(max-width:900px){.views,.info{grid-template-columns:1fr}}
+@media print{.views,.status,.chips,.grp{display:none}}
+</style></head><body><div class="wrap">
+<h1>B1 motion guide: how to perform all 20 gestures</h1>
+<p><a href="B1_motion_guide_3d.html"><b>Open the 3D version</b></a> (drag to look from any side). Each animation replays a real recording from the 6DMG dataset (optical tracker), played at the dataset's typical speed. Copy the path, the size, the speed and the wrist turn.</p>
+<ul class="rules">
+<li><b>Hold:</b> chips and camera up, USB cable toward your wrist, far edge pointing at the screen (slightly nose-up)</li>
+<li><b>Still</b> for 1 s before and after every gesture</li>
+<li><b>Fast and big:</b> use the whole arm, about 40–55 cm, under 1 s for swipes</li>
+<li><b>No pauses inside a gesture:</b> the board ends a gesture after 0.25 s of stillness</li>
+<li><b>The nose follows the motion</b>, like a torch beam sweeping a wall</li>
+</ul>
+<div class="note"><b>Correction:</b> a twist is a sharp turn <b>and back</b> in one flick (under 1 s). Do not hold the wrist at the turned position.</div>
+<div class="grp">Base gestures (pre-trained, 14)</div><div class="chips" id="base"></div>
+<div class="grp">Taught on the board (in this order)</div><div class="chips" id="taught"></div>
+<div class="views">
+<div class="view"><b>What you see (front)</b><canvas id="cf" width="420" height="420"></canvas></div>
+<div class="view"><b>From above</b><canvas id="ct" width="420" height="420"></canvas></div>
+<div class="view"><b>From your right side</b><canvas id="cs" width="420" height="420"></canvas></div>
+</div>
+<div class="status"><div class="big" id="phase">hold still</div>
+<button id="practice">Practice (3-2-1, real speed)</button><button id="slow" class="alt">Slow motion: off</button>
+<div class="bar"><i id="prog"></i></div></div>
+<div class="info"><div><h2 id="gname"></h2><ol id="how"></ol></div>
+<div><h2>Targets (median of 14 dataset users)</h2><div class="facts" id="facts"></div></div></div>
+<h2>Cheat sheet (all 20)</h2><table id="sheet"><thead><tr><th>Gesture</th><th>Do this</th><th>Time</th><th>Size (W×H×D cm)</th><th>Peak wrist turn</th></tr></thead><tbody></tbody></table>
+<p style="font-size:13px;color:#5a6680">Green dot = start, red dot = end. The blue shape is the kit. Front view: the kit seen from behind, white end = its right edge, so you see the roll. From above and from the side: the white arrow is the nose (the far edge pointing at the screen). Times are for the whole recording; the first ~20 % is the slow start after the dataset user pressed the button. Grid squares are 10 cm. Source: 6DMG raw recordings, pre-training users only; built by build_motion_guide.py.</p>
+</div>
+<script>
+const G=/*__DATA__*/null;
+const S=40;let cur=0,t0=performance.now(),slow=false,countdown=0;
+const pretty=n=>n.replace(/_/g,' ').replace('hor','horizontal').replace('ver','vertical').replace(' cw',' clockwise').replace(' ccw',' anticlockwise');
+function turnText(g){const [p,y,r]=g.turn,a=[];if(Math.abs(y)>25)a.push(`nose ${y<0?'right':'left'} ${Math.abs(y)}°`);if(Math.abs(p)>25)a.push(`nose ${p>0?'up':'down'} ${Math.abs(p)}°`);if(Math.abs(r)>25)a.push(`roll ${r<0?'clockwise':'anticlockwise'} ${Math.abs(r)}°`);return a.join(', ')||'small'}
+function mk(id,list){const el=document.getElementById(id);list.forEach(i=>{const b=document.createElement('button');b.textContent=pretty(G[i].name);b.onclick=()=>pick(i);b.dataset.i=i;el.appendChild(b)})}
+mk('base',[...Array(14).keys()]);mk('taught',[14,15,16,17,18,19]);
+const tb=document.querySelector('#sheet tbody');G.forEach(g=>{tb.insertAdjacentHTML('beforeend',`<tr><td><b>${pretty(g.name)}</b></td><td>${g.how.join(' ')}</td><td>${g.dur} s</td><td>${g.span[0]}×${g.span[1]}×${g.span[2]}</td><td>${turnText(g)}</td></tr>`)});
+function pick(i){cur=i;t0=performance.now();countdown=0;document.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+const g=G[i];document.getElementById('gname').textContent=pretty(g.name);document.getElementById('how').innerHTML=g.how.map(s=>`<li>${s}</li>`).join('');
+document.getElementById('facts').innerHTML=[['Time (whole recording)',g.dur+' s'],['Size W×H×D',`${g.span[0]}×${g.span[1]}×${g.span[2]} cm`],['Peak wrist turn',turnText(g)],['Peak rotation speed',g.gyro+' °/s'],['Peak push',g.acc+' g'],['Start: nose tilt',(g.pitch0>0?'+':'')+g.pitch0+'° up']].map(([a,b])=>`<div><small>${a}</small><span>${b}</span></div>`).join('')}
+// views: [horizontal axis, vertical axis] from pos (x right, y up, z toward you), and the rotation that turns the kit icon
+const V={cf:{h:p=>p[0],v:p=>p[1],ang:r=>r[2],base:Math.PI/2*0,lbl:['left','right','down','up']},
+ct:{h:p=>p[0],v:p=>-p[2],ang:r=>r[1],base:0,lbl:['left','right','toward you','away (screen)']},
+cs:{h:p=>-p[2],v:p=>p[1],ang:(r,g)=>r[0]+g.pitch0,base:Math.PI/2,lbl:['toward you','away (screen)','down','up']}};
+function interp(g,tt){const t=g.t;let k=t.findIndex(x=>x>=tt);if(k<=0)k=tt<=0?0:t.length-1;const a=Math.max(0,k-1),f=t[k]>t[a]?(tt-t[a])/(t[k]-t[a]):0;
+const L=(A,B)=>A.map((v,j)=>v+(B[j]-v)*Math.min(1,Math.max(0,f)));return{p:L(g.pos[a],g.pos[k]),r:L(g.rot[a],g.rot[k]),k}}
+function draw(id,g,st){const c=document.getElementById(id),x=c.getContext('2d'),W=c.width,v=V[id],sc=W/(2*S+10),cx=W/2,cy=W/2;
+const P=p=>[cx+v.h(p)*sc,cy-v.v(p)*sc];
+// center the path in the view
+const hs=g.pos.map(v.h),vs=g.pos.map(v.v),oh=(Math.max(...hs)+Math.min(...hs))/2,ov=(Math.max(...vs)+Math.min(...vs))/2;
+const Q=p=>{const q=P(p);return[q[0]-oh*sc,q[1]+ov*sc]};
+x.clearRect(0,0,W,W);x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=1;for(let i=-S;i<=S;i+=10){x.beginPath();x.moveTo(cx+i*sc,0);x.lineTo(cx+i*sc,W);x.stroke();x.beginPath();x.moveTo(0,cy+i*sc);x.lineTo(W,cy+i*sc);x.stroke()}
+x.fillStyle='rgba(255,255,255,.65)';x.font='13px Segoe UI';x.textAlign='left';x.fillText('← '+v.lbl[0],8,W-10);x.textAlign='right';x.fillText(v.lbl[1]+' →',W-8,W-10);x.save();x.translate(W-10,W/2);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText(v.lbl[2]+'   ↔   '+v.lbl[3],0,0);x.restore();
+x.lineWidth=3;x.strokeStyle='rgba(255,255,255,.25)';x.beginPath();g.pos.forEach((p,i)=>{const q=Q(p);i?x.lineTo(...q):x.moveTo(...q)});x.stroke();
+x.strokeStyle='#2fd3c9';x.beginPath();for(let i=0;i<=st.k;i++){const q=Q(g.pos[i]);i?x.lineTo(...q):x.moveTo(...q)}x.stroke();
+const s=Q(g.pos[0]),e=Q(g.pos[g.pos.length-1]);x.fillStyle='#2fbf71';x.beginPath();x.arc(...s,7,0,7);x.fill();x.fillStyle='#ff6f59';x.beginPath();x.arc(...e,5,0,7);x.fill();
+const q=Q(st.p);x.save();x.translate(...q);x.rotate(v.base-v.ang(st.r,g)*Math.PI/180);x.fillStyle='#5ab8ff';x.strokeStyle='#fff';x.lineWidth=2;
+if(id==='cf'){x.fillRect(-26,-8,52,16);x.strokeRect(-26,-8,52,16);x.fillStyle='#fff';x.fillRect(16,-8,10,16)}else{x.fillRect(-8,-30,16,46);x.strokeRect(-8,-30,16,46);x.fillStyle='#fff';x.beginPath();x.moveTo(-8,-30);x.lineTo(0,-42);x.lineTo(8,-30);x.fill()}
+x.restore()}
+function frame(now){const g=G[cur],sp=slow?0.33:1,pre=1.0,post=1.0;let el=(now-t0)/1000,ph,tt;
+if(countdown){const c=3-Math.floor(el);if(c>0){ph=c+'…';tt=0}else{el-=3;if(el<pre){ph='hold still';tt=0}else if(el<pre+g.dur){ph='GO!';tt=el-pre}else if(el<pre+g.dur+post){ph='hold still';tt=g.dur}else{countdown=0;t0=now;ph='done';tt=g.dur}}}
+else{const L=pre+g.dur/sp+post,m=el%L;if(m<pre){ph='hold still';tt=0}else if(m<pre+g.dur/sp){ph=slow?'move (slow motion)':'move';tt=(m-pre)*sp}else{ph='hold still';tt=g.dur}}
+document.getElementById('phase').textContent=ph;document.getElementById('prog').style.width=(100*tt/g.dur)+'%';
+const st=interp(g,tt);['cf','ct','cs'].forEach(id=>draw(id,g,st));requestAnimationFrame(frame)}
+document.getElementById('practice').onclick=()=>{countdown=1;t0=performance.now()};
+document.getElementById('slow').onclick=e=>{slow=!slow;e.target.textContent='Slow motion: '+(slow?'on':'off');t0=performance.now()};
+pick(0);requestAnimationFrame(frame);
+</script></body></html>

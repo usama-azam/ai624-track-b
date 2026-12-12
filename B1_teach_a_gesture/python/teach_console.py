@@ -9,7 +9,7 @@ Commands at the prompt:
     list               gesture ids          info / mem      board status
     reset              forget everything taught (back to pre-trained)
     cfg k=v ...        e.g. 'cfg split=3 bits=4'
-    axis ax ay az gx gy gz | seg on off oncnt offcnt
+    axis ax ay az gx gy gz | seg on off on_ms off_ms [refract_ms min_ms]
     quit
 All board output is also logged to results/b1_live_<timestamp>.log
 """

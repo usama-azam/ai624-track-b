@@ -81,6 +81,13 @@ All host sweeps use the same budget: `python experiments.py --budget 175104` (th
 | device vs host after teaching all 6 gestures | identical losses (4 decimals), **100 % prediction agreement**, balanced 0.776 |
 | learner memory plan (device == host) | W/G/V 22,544 B each, acts 6,176 B, new raw 3,072 B, replay 98,122 B → 749 entries × 131 B |
 
+Re-check 2026-12-05 (same firmware re-uploaded): 150/150 identical predictions, max |Δlogit| 5e-5, int8 59.2 ms
+(results/b1_device_check_20261205_121538.json); protocol C1 / conv3 / 4-bit: teaching 36.6–38.1 s per gesture, losses
+equal to the host's, 200/200 agreement, balanced 0.776 (old 0.91, taught 0.642, twist mirror confusion 0.56)
+(results/b1_device_protocol_C1_s3_b4_20261205_122458.json). Both device scripts now default to `--model wide_qat`,
+the model compiled into the firmware; against the PTQ `wide` model agreement drops to 95 % / 75 % (the two
+`*_WRONG_host_model_wide.json` files are that mistake, kept for reference).
+
 ## IMU axis calibration (2026-11-21)
 The 6DMG convention was read off the dataset itself (static parts of pre-train gestures): gravity on +ay at rest,
 nose-up moves it to -az, a clockwise twist moves it to -ax; turning right gives negative yaw, nose-up positive pitch,
@@ -95,12 +102,30 @@ clockwise twist positive roll.
    before mapping (`GYRO_BIAS_DPS`, run time `GBIAS`). results/b1_axis_map_static.json, b1_axis_poses.npz.
 The on-device accuracy/agreement numbers above used injected 6DMG recordings, so they are unaffected by the map.
 
-Not yet done on the device (needs a person): the live `teach_console.py` demo. Optimisation opportunity for the lineage: the int8 1-D conv is
+Labelled live run (needs a person): `python live_demo.py --teach all` (prompts each gesture, scores misses, false triggers, accuracy, teaching, forgetting and the twist pair; cues match `motion_guide/`).
+With `--teach-base` it first re-teaches the 10 original gestures with the Nano (5 examples each), then teaches the new ones: `python live_demo.py --teach-only --teach-base --teach all` (about 25 min).
+Same run driven from the 3D guide: `python live_web.py`, then open http://127.0.0.1:8765 and press Start. The page shows each gesture, counts you in and plays it; you do it with the animation and the board's answer appears on the page and in the terminal (results/b1_live_web_<time>.json + .log). Optimisation opportunity for the lineage: the int8 1-D conv is
 plain C at -Os (37 cycles/MAC); the B2 im2col + SMLAD kernel reached 6–12 cycles/MAC.
 
+## Live segmentation (changed 2026-12-05)
+The board starts a gesture when the motion energy (|gyro| in rad/s + 2·| |acc| − 1 g |) stays above 1.2 for
+**25 ms**, and ends it when the energy stays below 0.6 for **250 ms**. A new start is ignored for **500 ms** after a
+gesture ends, and segments shorter than **200 ms** are rejected. The times are measured with `micros()`. They were
+sample counts (3 on, 15 off = "126 ms") written for the nominal 119 Hz rate, but the LSM9DS1 delivers about 99 Hz, so
+the end came after about 150 ms. That cut pokes, V and X at their turn-around points into two gestures. The 6DMG
+pokes take about 1.1 s and circles about 1.6 s (`motion_guide/B1_motion_guide_3d.html`); `SEG_MAX_LEN` 300 samples
+(about 3 s) covers them. Each detection now prints `dur_ms`.
+While teaching, segments shorter than **400 ms** are not kept as examples (`SEG_TEACH_MIN_MS`; the board prints
+`SEGREJECT ... (too short to teach)` and waits for another repetition). In the 2026-12-05 demo two 0.2 s bumps from
+picking the board up were kept as examples; real gestures there lasted 0.77–1.84 s.
+After each teaching example the board ignores all movement for **2 s**, and until it has been still for 0.3 s
+(`SEG_TEACH_GAP_MS`). Then it prints `TEACHREADY` and the demo shows GO. This keeps the return to the start position
+from being saved as the next example. In the evening run, 5 "examples" were often captured 1–2 s apart, which
+means some were return strokes. At run time use `SEG 1.2 0.6 25 250 500 200 400 2000`.
+
 ## Serial protocol (115200 baud, newline-terminated)
-`PING · INFO · MEM · PROFILE · RESET · CFG split=3 bits=4 policy=2 evict=1 steps=60 lr=0.0003 bnew=4 brep=12 aug=1 imprint=1 seed=1234 cap=0`
-`TEACH <cls>` (live, 5 repetitions) · `CANCEL` · `LIVE 0|1` · `STREAM 0|1` (raw IMU) · `SEG on off oncnt offcnt` ·
+`PING · INFO · MEM · PROFILE · RESET · CFG split=3 bits=4 policy=2 evict=1 steps=60 lr=0.0003 bnew=4 brep=12 aug=1 imprint=1 seed=1234 cap=0 [margin=0.25]`
+`TEACH <cls>` (live, 5 repetitions) · `CANCEL` · `LIVE 0|1` · `STREAM 0|1` (raw IMU) · `SEG on off on_ms off_ms [refract_ms min_ms teach_min_ms teach_gap_ms]` ·
 `AXIS ax ay az gx gy gz` · `X <hex>` / `XB <hex>` (inference on injected preprocessed input) · `TEACHX <cls> <hex>` + `TRAIN <cls>` (injected teaching).
 Gesture ids: 0–13 base (swipes, pokes, V, X), 14–17 circles, 18 twist_cw, 19 twist_ccw (`python teach_console.py` → `list`).
 
@@ -119,6 +144,87 @@ Gesture ids: 0–13 base (swipes, pokes, V, X), 14–17 circles, 18 twist_cw, 19
 Memory wall: full-network training = 140 KB (weights+grads+momentum 125 KB is the dominant term); at the
 earlier 96 KB estimate only splits ≥ conv3 fitted (results/b1_report_96k.md).
 Head-only upper bound on these features (offline logistic regression): 0.67 balanced.
+
+## Week 2 evaluation (2026-12-05)
+**Accuracy after every taught gesture, per visitor, twist confusion** (`results/b1_week2_curves.md`,
+`results/figs/b1_w2_curves.png`, `b1_w2_visitors.png`; `python week2_report_b1.py`, from `results/b1_runs.jsonl`):
+- Without replay the network forgets: training everything drops balanced accuracy from 0.77 after the first taught
+  gesture to 0.12 after the sixth (old gestures 0.05). Head-only training slows the drop (0.81 → 0.49).
+- With replay the curve is flat after the second gesture: deployed `wide_qat` conv3 4-bit 0.79 → 0.73 → 0.72 →
+  0.75 → 0.76 → 0.77; old gestures stay at 0.87–0.91 all the way.
+- Spread over the 7 visitors (deployed): 0.766 ± 0.062, from 0.622 (J5) to 0.814 (M3). J5 is the hardest visitor
+  in every configuration.
+- Twists: with the deployed model twist_ccw is recognised 91 % of the time, twist_cw 58 %; 16 % of twist
+  recordings get the other twist's label. Class-balanced replay raises twist_cw by about 6 points over uniform.
+
+**On-board cost per configuration** (`results/b1_week2_device.md`, `python week2_device_table_b1.py`; visitor C1,
+200 test recordings, lr 0.0003, firmware 355,856 B flash, log `results/b1_device_m5_20261205_184127.log`):
+| split, bits | replay slots | trained params | train s / gesture | inference ms | balanced (board = host) |
+|---|---|---|---|---|---|
+| raw, 8-bit | 90 | 10,412 | 76.3 | 37.5 | 0.884 |
+| conv3, 8-bit | 382 | 5,636 | 36.6 | 51.4 | 0.862 |
+| conv3, 4-bit (default) | 749 | 5,636 | 37.1 | 51.4 | 0.847 |
+| conv3, 2-bit | 1,465 | 5,636 | 37.1 | 51.4 | 0.817 |
+| gap, 8-bit | 3,247 | 980 | 16.4 | 59.2 | 0.776 |
+Every run: losses equal to the host's, 200/200 identical predictions, 15,360 B SRAM free (the learner always uses
+the same static 175,104 B arena). The earlier C1 run (`b1_device_protocol_C1_s3_b4_20261205_125844.json`, balanced
+0.776, twist mirror 0.56) used lr 0.001 by mistake; `device_protocol.py` now defaults to 0.0003.
+
+**Live teaching demo on the Nano** (`results/b1_live_teach_demo_20261205.md`; `python live_demo.py --teach-only`,
+run file `b1_live_demo_20261205_203232.json`):
+- **New gestures work.** The board learned all 6 from 5 live examples each, in 36–37 s per gesture, and recognised
+  them 14/18 times (78 %) right after teaching. Free SRAM stayed at 15,360 B.
+- **The original 14 do not transfer to the Nano.** They scored 30 % live before teaching (earlier session,
+  `b1_live_web_20261205_202132_progress.json`) and 0/10 after; most live movements got a newly taught label. On
+  recorded visitors they stay at 0.87, so this is the Wii-to-Nano sensor gap, not replay forgetting.
+- **Twists at the end** scored 1/6, with mirror confusion 1/6. They were done about twice as fast as when taught.
+- **Two junk teaching examples:** 2 of 30 examples were short bumps (206 ms and 231 ms) captured as gestures.
+
+**Fix after the demo (2026-12-05): teach the original gestures on the Nano, reject short examples.**
+- Teaching examples under 400 ms are not kept (see Live segmentation).
+- Teaching a gesture the model already knows now works as a re-teach (`b1_learner.c`, `b1_train_class`):
+  - its output row moves halfway to the row imprinted from the 5 new examples, instead of staying Wii-trained;
+  - its replay entries are replaced by the 5 new examples. Kept next to the 40 Wii entries, they would be the
+    farthest from the class mean and the first to be evicted.
+  - New classes are unchanged: the recorded C1 protocol gives the same 0.8467 balanced accuracy as before.
+- `python live_demo.py --teach-only --teach-base --teach all` re-teaches the 10 original gestures first, then the 6 new
+  ones.
+- Board check, `python device_reteach_check.py` → `results/b1_device_reteach_20261205_210203.json`:
+  - six new gestures (C1), then swipe_right, swipe_up and swipe_upleft re-taught with visitor C2's examples;
+  - board and PC losses identical, replay entries of each re-taught gesture 40 → 5 on both;
+  - 37.0–37.4 s per re-teach, 100/100 identical predictions, board balanced accuracy 0.807 on 100 recorded tests.
+- **Live run with the originals re-taught** (`results/b1_live_reteach_demo_20261205.md`, run file
+  `b1_live_demo_20261205_210409.json`):
+  - originals right after re-teaching: 4/10;
+  - originals after also teaching the six new gestures: 3/10, against 0/10 in the first demo;
+  - new gestures right after teaching: 15/18;
+  - twists at the end: 4/6 correct, against 1/6;
+  - no junk teaching examples kept; the 400 ms rule caught one 255 ms bump.
+  - The originals are still weak live. They were tested faster than taught (swipes 0.28–0.64 s), and the 4 diagonal
+    swipes were not re-taught. Next: `--all-base`, and teach and test at the same pace.
+- **Live run with all 14 originals re-taught and the 2 s teaching pause** (`results/b1_live_reteach14_demo_20261205.md`,
+  run file `b1_live_demo_20261205_214054.json`):
+  - new gestures 16/18 right after teaching; twists 6/6 at the end with no mirror confusion;
+  - teaching examples now 2.9–7.4 s apart, so no return strokes were saved; swipe examples took 0.48–0.87 s;
+  - originals still 3/14 right after re-teaching and 4/14 at the end; 6 of the 14 were called twist_ccw, the
+    gesture taught last;
+  - final losses 0.9–1.5: only the layers after conv3 learn, from 5 examples per gesture, with 100 replay entries.
+  - Conclusion: live learning of new gestures works. The originals need feature layers trained on Nano data.
+
+**Start-bias margin for new gestures (2026-12-05, `CFG ... margin=0.25`).**
+- With imprint, a new gesture's bias started tied with the best old gesture at its own examples, so the gesture
+  taught last won ambiguous inputs (6 of 14 originals in the last live run).
+- `imprint_margin` m now starts it m × (best − mean old logit) lower. The C default stays 0, so all recorded results
+  above are unchanged; the live demo sends `margin=0.25`.
+- Sweep on the recorded visitors, `python margin_sweep_b1.py` → `results/b1_margin_sweep.md`:
+  - the gesture taught last takes 2.6 % → 0.4 % of other gestures' test examples;
+  - twist mirror confusion 0.159 → 0.074;
+  - balanced accuracy unchanged, 0.766 → 0.767;
+  - with all 14 originals re-taught first (like the live run): balanced 0.933 → 0.979, mirror 0.157 → 0;
+  - margins of 0.5 and above cost taught-gesture accuracy.
+- Board check: `python device_reteach_check.py --margin 0.25` → `results/b1_device_reteach_m0.25_20261205_223028.json`.
+  Losses equal the PC's, 100/100 identical predictions, board balanced 0.814 (0.807 at margin 0).
+- Not yet tested live.
 
 ## Fallbacks (from the brief) supported
 - dense-only training on pooled latents = `CFG split=5`

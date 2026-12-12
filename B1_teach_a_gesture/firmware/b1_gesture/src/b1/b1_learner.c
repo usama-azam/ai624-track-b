@@ -78,6 +78,7 @@ void b1_cfg_default(b1_cfg_t* c) {
   c->split = 5; c->bits = 8; c->policy = 2; c->evict = 1;
   c->steps = 60; c->b_new = 4; c->b_rep = 12; c->aug = 1; c->imprint = 1;
   c->lr = 0.001f; c->momentum = 0.9f; c->wd = 0.0f; c->seed = 1234u; c->cap_limit = 0;
+  c->imprint_margin = 0.0f;
 }
 
 /* ------------------------------------------------------------------ */
@@ -532,11 +533,13 @@ int b1_train_class(int cls, b1_train_stats_t* st) {
   const int new_class = !S.known[cls];
   S.known[cls] = 1;
 
-  /* head row init for a brand-new class */
-  if (new_class) {
+  /* head row. A brand-new class starts from imprinting (or zero). A class the board already
+     knows (re-teaching, e.g. a base gesture taught again with this board's own sensor) keeps
+     its row and, with imprint, moves halfway to the imprinted row. The recorded-data sweeps
+     only teach new classes, so this branch does not change their results. */
+  if (new_class || S.cfg.imprint) {
     float* wrow = S.dw + (size_t)cls * m->d_in;
-    memset(wrow, 0, 4u * m->d_in);
-    S.db[cls] = 0.0f;
+    if (new_class) { memset(wrow, 0, 4u * m->d_in); S.db[cls] = 0.0f; }
     /* mean embedding of the new examples and the old-class logits it produces */
     float emb[64]; memset(emb, 0, sizeof(emb));
     for (int e = 0; e < S.n_new; e++) {
@@ -558,13 +561,20 @@ int b1_train_class(int cls, b1_train_stats_t* st) {
     avg = nk ? avg / (float)nk : 1.0f;
     if (S.cfg.imprint) {
       /* weight imprinting: row = mean embedding scaled to the average old-row norm,
-         bias so the mean new embedding ties with the best old class */
+         bias so the mean new embedding ties with the best old class, minus an optional margin
+         (a fraction of the best-to-mean old-logit gap) so the newest class does not win every
+         ambiguous input */
       float nrm = 0.0f;
       for (int i = 0; i < m->d_in && i < 64; i++) nrm += emb[i] * emb[i];
       nrm = sqrtf(nrm) + 1e-6f;
+      const float keep = new_class ? 0.0f : 0.5f;   /* share of the old row kept when re-teaching */
       float s = 0.0f;
-      for (int i = 0; i < m->d_in && i < 64; i++) { wrow[i] = emb[i] / nrm * avg; s += wrow[i] * emb[i]; }
-      S.db[cls] = lmax - s;
+      for (int i = 0; i < m->d_in && i < 64; i++) {
+        const float w = emb[i] / nrm * avg; s += w * emb[i];
+        wrow[i] = keep * wrow[i] + (1.0f - keep) * w;
+      }
+      const float b_imp = lmax - s - S.cfg.imprint_margin * (lmax - lmean);
+      S.db[cls] = keep * S.db[cls] + (1.0f - keep) * b_imp;
     } else {
       /* zero row; bias = mean old logit at the new embedding (neutral start) */
       S.db[cls] = lmean;
@@ -608,6 +618,11 @@ int b1_train_class(int cls, b1_train_stats_t* st) {
   /* remember the taught examples (un-augmented) in the replay buffer */
   uint32_t a = now_us();
   if (S.cfg.policy != 0) {
+    /* re-teaching a known class: the new examples replace what the buffer held for it.
+       Otherwise they would be the entries farthest from the old class mean and the first
+       to be evicted (evict=1). Walk down so remove_slot's swap-with-last stays correct. */
+    if (!new_class)
+      for (int i = S.count - 1; i >= 0; i--) if (S.buf_lab[i] == cls) remove_slot(i);
     for (int e = 0; e < S.n_new; e++) {
       const int8_t* lat = run_prefix(m, S.new_raw + (size_t)e * m->C * m->T, S.cfg.split);
       int8_t tmp[B1_I8_SCRATCH];

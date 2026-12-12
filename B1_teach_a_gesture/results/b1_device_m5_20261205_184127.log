@@ -1,0 +1,75 @@
+=== split 3 bits 4 18:41:28
+device plan {'rc': 0, 'budget': 175104, 'params_w': 22544, 'params_g': 22544, 'params_v': 22544, 'acts': 6176, 'new_raw': 3072, 'replay': 98122, 'used': 175002, 'entry_bytes': 131, 'capacity': 749, 'filled': 560, 'n_trainable': 5636, 'latent_n': 256, 'required_min': 76880}
+host plan   {'budget': 175104, 'params_w': 22544, 'params_g': 22544, 'params_v': 22544, 'acts': 6176, 'new_raw': 3072, 'replay': 98122, 'used': 175002, 'entry_bytes': 131, 'capacity': 749, 'filled': 560, 'n_trainable': 5636, 'latent_n': 256, 'required_min': 76880}
+taught circle_hor_cw   device  36425.9 ms  loss dev 0.3603 host 0.3603
+taught circle_hor_ccw  device  36621.6 ms  loss dev 0.3240 host 0.3240
+taught circle_ver_cw   device  37115.8 ms  loss dev 0.2895 host 0.2895
+taught circle_ver_ccw  device  37279.5 ms  loss dev 0.4549 host 0.4549
+taught twist_cw        device  37756.1 ms  loss dev 0.5128 host 0.5128
+taught twist_ccw       device  37309.7 ms  loss dev 0.4229 host 0.4229
+{
+ "pred_agreement": 1.0,
+ "device_infer_us_mean": 51405.348000000005
+}
+device balanced 0.8466502076085736 host balanced 0.8466502076085736
+saved C:\Users\Usama Azam\Desktop\AI_Edge_B_Track_Project\B1_teach_a_gesture\results\b1_device_protocol_C1_s3_b4_20261205_184602.json
+=== split 3 bits 8 18:46:02
+device plan {'rc': 0, 'budget': 175104, 'params_w': 22544, 'params_g': 22544, 'params_v': 22544, 'acts': 6176, 'new_raw': 3072, 'replay': 98176, 'used': 175056, 'entry_bytes': 257, 'capacity': 382, 'filled': 378, 'n_trainable': 5636, 'latent_n': 256, 'required_min': 76880}
+host plan   {'budget': 175104, 'params_w': 22544, 'params_g': 22544, 'params_v': 22544, 'acts': 6176, 'new_raw': 3072, 'replay': 98176, 'used': 175056, 'entry_bytes': 257, 'capacity': 382, 'filled': 378, 'n_trainable': 5636, 'latent_n': 256, 'required_min': 76880}
+taught circle_hor_cw   device  35962.0 ms  loss dev 0.3647 host 0.3647
+taught circle_hor_ccw  device  36152.0 ms  loss dev 0.3764 host 0.3764
+taught circle_ver_cw   device  36614.2 ms  loss dev 0.2995 host 0.2995
+taught circle_ver_ccw  device  36800.9 ms  loss dev 0.5359 host 0.5359
+taught twist_cw        device  37252.3 ms  loss dev 0.3974 host 0.3974
+taught twist_ccw       device  36876.8 ms  loss dev 0.4440 host 0.4440
+{
+ "pred_agreement": 1.0,
+ "device_infer_us_mean": 51407.5755
+}
+device balanced 0.861575580742902 host balanced 0.861575580742902
+saved C:\Users\Usama Azam\Desktop\AI_Edge_B_Track_Project\B1_teach_a_gesture\results\b1_device_protocol_C1_s3_b8_20261205_185024.json
+=== split 3 bits 2 18:50:25
+device plan {'rc': 0, 'budget': 175104, 'params_w': 22544, 'params_g': 22544, 'params_v': 22544, 'acts': 6176, 'new_raw': 3072, 'replay': 98158, 'used': 175038, 'entry_bytes': 67, 'capacity': 1465, 'filled': 560, 'n_trainable': 5636, 'latent_n': 256, 'required_min': 76880}
+host plan   {'budget': 175104, 'params_w': 22544, 'params_g': 22544, 'params_v': 22544, 'acts': 6176, 'new_raw': 3072, 'replay': 98158, 'used': 175038, 'entry_bytes': 67, 'capacity': 1465, 'filled': 560, 'n_trainable': 5636, 'latent_n': 256, 'required_min': 76880}
+taught circle_hor_cw   device  36520.1 ms  loss dev 0.3864 host 0.3864
+taught circle_hor_ccw  device  36688.8 ms  loss dev 0.3587 host 0.3587
+taught circle_ver_cw   device  37119.3 ms  loss dev 0.3038 host 0.3038
+taught circle_ver_ccw  device  37259.1 ms  loss dev 0.4451 host 0.4451
+taught twist_cw        device  37664.2 ms  loss dev 0.4900 host 0.4900
+taught twist_ccw       device  37198.7 ms  loss dev 0.4302 host 0.4302
+{
+ "pred_agreement": 1.0,
+ "device_infer_us_mean": 51396.546500000004
+}
+device balanced 0.8168555717652339 host balanced 0.8168555717652339
+saved C:\Users\Usama Azam\Desktop\AI_Edge_B_Track_Project\B1_teach_a_gesture\results\b1_device_protocol_C1_s3_b2_20261205_185456.json
+=== split 0 bits 8 18:54:56
+device plan {'rc': 0, 'budget': 175104, 'params_w': 41648, 'params_g': 41648, 'params_v': 41648, 'acts': 12320, 'new_raw': 3072, 'replay': 34652, 'used': 174988, 'entry_bytes': 385, 'capacity': 90, 'filled': 84, 'n_trainable': 10412, 'latent_n': 384, 'required_min': 140336}
+host plan   {'budget': 175104, 'params_w': 41648, 'params_g': 41648, 'params_v': 41648, 'acts': 12320, 'new_raw': 3072, 'replay': 34652, 'used': 174988, 'entry_bytes': 385, 'capacity': 90, 'filled': 84, 'n_trainable': 10412, 'latent_n': 384, 'required_min': 140336}
+taught circle_hor_cw   device  74956.1 ms  loss dev 0.0777 host 0.0777
+taught circle_hor_ccw  device  75608.6 ms  loss dev 0.1159 host 0.1159
+taught circle_ver_cw   device  77036.7 ms  loss dev 0.1411 host 0.1411
+taught circle_ver_ccw  device  77299.7 ms  loss dev 0.1866 host 0.1866
+taught twist_cw        device  77053.5 ms  loss dev 0.1961 host 0.1960
+taught twist_ccw       device  76127.3 ms  loss dev 0.1620 host 0.1620
+{
+ "pred_agreement": 1.0,
+ "device_infer_us_mean": 37513.6495
+}
+device balanced 0.8840197508697116 host balanced 0.8840197508697116
+saved C:\Users\Usama Azam\Desktop\AI_Edge_B_Track_Project\B1_teach_a_gesture\results\b1_device_protocol_C1_s0_b8_20261205_190258.json
+=== split 5 bits 8 19:02:58
+device plan {'rc': 0, 'budget': 175104, 'params_w': 3920, 'params_g': 3920, 'params_v': 3920, 'acts': 1120, 'new_raw': 3072, 'replay': 159104, 'used': 175056, 'entry_bytes': 49, 'capacity': 3247, 'filled': 560, 'n_trainable': 980, 'latent_n': 48, 'required_min': 15952}
+host plan   {'budget': 175104, 'params_w': 3920, 'params_g': 3920, 'params_v': 3920, 'acts': 1120, 'new_raw': 3072, 'replay': 159104, 'used': 175056, 'entry_bytes': 49, 'capacity': 3247, 'filled': 560, 'n_trainable': 980, 'latent_n': 48, 'required_min': 15952}
+taught circle_hor_cw   device  16274.9 ms  loss dev 0.4444 host 0.4444
+taught circle_hor_ccw  device  16310.8 ms  loss dev 0.4433 host 0.4433
+taught circle_ver_cw   device  16341.0 ms  loss dev 0.3630 host 0.3630
+taught circle_ver_ccw  device  16386.4 ms  loss dev 0.5650 host 0.5650
+taught twist_cw        device  16431.6 ms  loss dev 0.6489 host 0.6489
+taught twist_ccw       device  16456.1 ms  loss dev 0.6190 host 0.6190
+{
+ "pred_agreement": 1.0,
+ "device_infer_us_mean": 59155.67800000001
+}
+device balanced 0.7758388508584895 host balanced 0.7758388508584895
+saved C:\Users\Usama Azam\Desktop\AI_Edge_B_Track_Project\B1_teach_a_gesture\results\b1_device_protocol_C1_s5_b8_20261205_190535.json

@@ -1,0 +1,766 @@
+{
+ "time": "2026-12-05 13:53:34",
+ "port": "COM4",
+ "note": "stage-1 encoders, int8 PTQ export, full firmware (camera + encoder + BLE); fast kernel, I-cache on",
+ "encoders": [
+  {
+   "tag": "explore_mcucoder_D2",
+   "enc": "mcucoder",
+   "N": 12,
+   "bits": 5,
+   "latent": [
+    18,
+    22
+   ],
+   "macs": 18120960,
+   "ring_bytes": 11792,
+   "weight_bytes": 10480,
+   "build": {
+    "ok": true,
+    "build_s": 88.0,
+    "flash_bytes": 365424,
+    "static_ram_bytes": 149216
+   },
+   "check": {
+    "time": "2026-12-05 13:55:12",
+    "info": {
+     "model": "explore_mcucoder_D2",
+     "streaming": 1,
+     "N": 12,
+     "bits": 5,
+     "lat_h": 18,
+     "lat_w": 22,
+     "chan_bytes": 248,
+     "layers": 3,
+     "enc_macs": 18120960,
+     "ring_bytes": 11792,
+     "k": 12,
+     "budget": 0,
+     "bw": 0,
+     "mtu": 23,
+     "ble": 1,
+     "ble_connected": 0
+    },
+    "mem": {
+     "tag": "now",
+     "ram_total": 262144,
+     "data_bss": 149728,
+     "heap_peak": 30496,
+     "heap_in_use": 26144,
+     "main_stack_size": 32768,
+     "main_stack_peak": 4476,
+     "isr_stack": 1024,
+     "free_now": 80896
+    },
+    "profile": [
+     {
+      "kernel": "fast",
+      "icache": 1,
+      "cpu_hz": 64000000,
+      "capture_us": 309828,
+      "encode_us": 3555573,
+      "layer0_us": 3095105,
+      "layer1_us": 355157,
+      "layer2_us": 105133,
+      "codes_us": 995,
+      "pack_all_us": 8090,
+      "payload_all": 2976,
+      "macs": 18120960,
+      "cycles_per_mac": 12.558
+     },
+     {
+      "kernel": "fast",
+      "icache": 1,
+      "cpu_hz": 64000000,
+      "capture_us": 253717,
+      "encode_us": 3602982,
+      "layer0_us": 3130740,
+      "layer1_us": 359861,
+      "layer2_us": 112176,
+      "codes_us": 947,
+      "pack_all_us": 11992,
+      "payload_all": 2976,
+      "macs": 18120960,
+      "cycles_per_mac": 12.725
+     },
+     {
+      "kernel": "fast",
+      "icache": 0,
+      "cpu_hz": 64000000,
+      "capture_us": 614057,
+      "encode_us": 4320125,
+      "layer0_us": 3736976,
+      "layer1_us": 448331,
+      "layer2_us": 134594,
+      "codes_us": 5293,
+      "pack_all_us": 13402,
+      "payload_all": 2976,
+      "macs": 18120960,
+      "cycles_per_mac": 15.258
+     }
+    ],
+    "agreement": [
+     {
+      "frame": 0,
+      "codes": 4752,
+      "identical": 4752,
+      "max_abs_diff": 0,
+      "payload_bytes": 2976
+     }
+    ],
+    "file": "b2_device_check_20261205_135547.json"
+   },
+   "encode_ms": 3555.6,
+   "capture_ms": 253.7,
+   "cycles_per_mac": 12.56,
+   "encode_ms_icache_off": 4320.1,
+   "mem": {
+    "tag": "now",
+    "ram_total": 262144,
+    "data_bss": 149728,
+    "heap_peak": 30496,
+    "heap_in_use": 26144,
+    "main_stack_size": 32768,
+    "main_stack_peak": 4476,
+    "isr_stack": 1024,
+    "free_now": 80896
+   },
+   "agreement": "4752/4752"
+  },
+  {
+   "tag": "explore_mcu_n16_D2",
+   "enc": "mcu_n16",
+   "N": 16,
+   "bits": 5,
+   "latent": [
+    18,
+    22
+   ],
+   "macs": 18349056,
+   "ring_bytes": 11792,
+   "weight_bytes": 11056,
+   "build": {
+    "ok": true,
+    "build_s": 45.0,
+    "flash_bytes": 366032,
+    "static_ram_bytes": 153376
+   },
+   "check": {
+    "time": "2026-12-05 13:56:41",
+    "info": {
+     "model": "explore_mcu_n16_D2",
+     "streaming": 1,
+     "N": 16,
+     "bits": 5,
+     "lat_h": 18,
+     "lat_w": 22,
+     "chan_bytes": 248,
+     "layers": 3,
+     "enc_macs": 18349056,
+     "ring_bytes": 11792,
+     "k": 16,
+     "budget": 0,
+     "bw": 0,
+     "mtu": 23,
+     "ble": 1,
+     "ble_connected": 0
+    },
+    "mem": {
+     "tag": "now",
+     "ram_total": 262144,
+     "data_bss": 153888,
+     "heap_peak": 30432,
+     "heap_in_use": 26144,
+     "main_stack_size": 32768,
+     "main_stack_peak": 4480,
+     "isr_stack": 1024,
+     "free_now": 76800
+    },
+    "profile": [
+     {
+      "kernel": "fast",
+      "icache": 1,
+      "cpu_hz": 64000000,
+      "capture_us": 227519,
+      "encode_us": 3609290,
+      "layer0_us": 3105185,
+      "layer1_us": 352983,
+      "layer2_us": 150947,
+      "codes_us": 5353,
+      "pack_all_us": 9393,
+      "payload_all": 3968,
+      "macs": 18349056,
+      "cycles_per_mac": 12.589
+     },
+     {
+      "kernel": "fast",
+      "icache": 1,
+      "cpu_hz": 64000000,
+      "capture_us": 592996,
+      "encode_us": 3583271,
+      "layer0_us": 3088308,
+      "layer1_us": 351787,
+      "layer2_us": 142997,
+      "codes_us": 4331,
+      "pack_all_us": 9393,
+      "payload_all": 3968,
+      "macs": 18349056,
+      "cycles_per_mac": 12.498
+     },
+     {
+      "kernel": "fast",
+      "icache": 0,
+      "cpu_hz": 64000000,
+      "capture_us": 246584,
+      "encode_us": 4385547,
+      "layer0_us": 3741891,
+      "layer1_us": 449786,
+      "layer2_us": 193667,
+      "codes_us": 1550,
+      "pack_all_us": 19331,
+      "payload_all": 3968,
+      "macs": 18349056,
+      "cycles_per_mac": 15.296
+     }
+    ],
+    "agreement": [
+     {
+      "frame": 0,
+      "codes": 6336,
+      "identical": 6336,
+      "max_abs_diff": 0,
+      "payload_bytes": 3968
+     }
+    ],
+    "file": "b2_device_check_20261205_135704.json"
+   },
+   "encode_ms": 3583.3,
+   "capture_ms": 227.5,
+   "cycles_per_mac": 12.5,
+   "encode_ms_icache_off": 4385.5,
+   "mem": {
+    "tag": "now",
+    "ram_total": 262144,
+    "data_bss": 153888,
+    "heap_peak": 30432,
+    "heap_in_use": 26144,
+    "main_stack_size": 32768,
+    "main_stack_peak": 4480,
+    "isr_stack": 1024,
+    "free_now": 76800
+   },
+   "agreement": "6336/6336"
+  },
+  {
+   "tag": "explore_s222_D2",
+   "enc": "s222",
+   "N": 16,
+   "bits": 5,
+   "latent": [
+    18,
+    22
+   ],
+   "macs": 16017408,
+   "ring_bytes": 10736,
+   "weight_bytes": 12080,
+   "build": {
+    "ok": true,
+    "build_s": 43.8,
+    "flash_bytes": 367424,
+    "static_ram_bytes": 152320
+   },
+   "check": {
+    "time": "2026-12-05 13:57:56",
+    "info": {
+     "model": "explore_s222_D2",
+     "streaming": 1,
+     "N": 16,
+     "bits": 5,
+     "lat_h": 18,
+     "lat_w": 22,
+     "chan_bytes": 248,
+     "layers": 4,
+     "enc_macs": 16017408,
+     "ring_bytes": 10736,
+     "k": 16,
+     "budget": 0,
+     "bw": 0,
+     "mtu": 23,
+     "ble": 1,
+     "ble_connected": 0
+    },
+    "mem": {
+     "tag": "now",
+     "ram_total": 262144,
+     "data_bss": 152832,
+     "heap_peak": 31488,
+     "heap_in_use": 26144,
+     "main_stack_size": 32768,
+     "main_stack_peak": 4504,
+     "isr_stack": 1024,
+     "free_now": 76800
+    },
+    "profile": [
+     {
+      "kernel": "fast",
+      "icache": 1,
+      "cpu_hz": 64000000,
+      "capture_us": 499629,
+      "encode_us": 2504599,
+      "layer0_us": 1477282,
+      "layer1_us": 657101,
+      "layer2_us": 319816,
+      "layer3_us": 50222,
+      "codes_us": 1265,
+      "pack_all_us": 19384,
+      "payload_all": 3968,
+      "macs": 16017408,
+      "cycles_per_mac": 10.008
+     },
+     {
+      "kernel": "fast",
+      "icache": 1,
+      "cpu_hz": 64000000,
+      "capture_us": 489530,
+      "encode_us": 2802671,
+      "layer0_us": 1661202,
+      "layer1_us": 737266,
+      "layer2_us": 345462,
+      "layer3_us": 58508,
+      "codes_us": 6284,
+      "pack_all_us": 14323,
+      "payload_all": 3968,
+      "macs": 16017408,
+      "cycles_per_mac": 11.198
+     },
+     {
+      "kernel": "fast",
+      "icache": 0,
+      "cpu_hz": 64000000,
+      "capture_us": 606904,
+      "encode_us": 3405811,
+      "layer0_us": 1960807,
+      "layer1_us": 948002,
+      "layer2_us": 438931,
+      "layer3_us": 57837,
+      "codes_us": 1549,
+      "pack_all_us": 18558,
+      "payload_all": 3968,
+      "macs": 16017408,
+      "cycles_per_mac": 13.608
+     }
+    ],
+    "agreement": [
+     {
+      "frame": 0,
+      "codes": 6336,
+      "identical": 6336,
+      "max_abs_diff": 0,
+      "payload_bytes": 3968
+     }
+    ],
+    "file": "b2_device_check_20261205_135816.json"
+   },
+   "encode_ms": 2504.6,
+   "capture_ms": 489.5,
+   "cycles_per_mac": 10.01,
+   "encode_ms_icache_off": 3405.8,
+   "mem": {
+    "tag": "now",
+    "ram_total": 262144,
+    "data_bss": 152832,
+    "heap_peak": 31488,
+    "heap_in_use": 26144,
+    "main_stack_size": 32768,
+    "main_stack_peak": 4504,
+    "isr_stack": 1024,
+    "free_now": 76800
+   },
+   "agreement": "6336/6336"
+  },
+  {
+   "tag": "explore_s222_dw_D2",
+   "enc": "s222_dw",
+   "N": 16,
+   "bits": 5,
+   "latent": [
+    18,
+    22
+   ],
+   "macs": 9668736,
+   "ring_bytes": 13552,
+   "weight_bytes": 4448,
+   "build": {
+    "ok": true,
+    "build_s": 44.3,
+    "flash_bytes": 360464,
+    "static_ram_bytes": 155136
+   },
+   "check": {
+    "time": "2026-12-05 13:59:09",
+    "info": {
+     "model": "explore_s222_dw_D2",
+     "streaming": 1,
+     "N": 16,
+     "bits": 5,
+     "lat_h": 18,
+     "lat_w": 22,
+     "chan_bytes": 248,
+     "layers": 6,
+     "enc_macs": 9668736,
+     "ring_bytes": 13552,
+     "k": 16,
+     "budget": 0,
+     "bw": 0,
+     "mtu": 23,
+     "ble": 1,
+     "ble_connected": 0
+    },
+    "mem": {
+     "tag": "now",
+     "ram_total": 262144,
+     "data_bss": 155648,
+     "heap_peak": 32768,
+     "heap_in_use": 26144,
+     "main_stack_size": 32768,
+     "main_stack_peak": 4480,
+     "isr_stack": 1024,
+     "free_now": 72704
+    },
+    "profile": [
+     {
+      "kernel": "fast",
+      "icache": 1,
+      "cpu_hz": 64000000,
+      "capture_us": 424690,
+      "encode_us": 3351280,
+      "layer0_us": 1889753,
+      "layer1_us": 586401,
+      "layer2_us": 351188,
+      "layer3_us": 296027,
+      "layer4_us": 156613,
+      "layer5_us": 71103,
+      "codes_us": 6308,
+      "pack_all_us": 19394,
+      "payload_all": 3968,
+      "macs": 9668736,
+      "cycles_per_mac": 22.183
+     },
+     {
+      "kernel": "fast",
+      "icache": 1,
+      "cpu_hz": 64000000,
+      "capture_us": 420319,
+      "encode_us": 3353035,
+      "layer0_us": 1871713,
+      "layer1_us": 590165,
+      "layer2_us": 356537,
+      "layer3_us": 292813,
+      "layer4_us": 174430,
+      "layer5_us": 67198,
+      "codes_us": 1296,
+      "pack_all_us": 10492,
+      "payload_all": 3968,
+      "macs": 9668736,
+      "cycles_per_mac": 22.195
+     },
+     {
+      "kernel": "fast",
+      "icache": 0,
+      "cpu_hz": 64000000,
+      "capture_us": 448802,
+      "encode_us": 3906072,
+      "layer0_us": 2216080,
+      "layer1_us": 674598,
+      "layer2_us": 389159,
+      "layer3_us": 350656,
+      "layer4_us": 204230,
+      "layer5_us": 71139,
+      "codes_us": 1596,
+      "pack_all_us": 16488,
+      "payload_all": 3968,
+      "macs": 9668736,
+      "cycles_per_mac": 25.855
+     }
+    ],
+    "agreement": [
+     {
+      "frame": 0,
+      "codes": 6336,
+      "identical": 6336,
+      "max_abs_diff": 0,
+      "payload_bytes": 3968
+     }
+    ],
+    "file": "b2_device_check_20261205_135934.json"
+   },
+   "encode_ms": 3351.3,
+   "capture_ms": 420.3,
+   "cycles_per_mac": 22.18,
+   "encode_ms_icache_off": 3906.1,
+   "mem": {
+    "tag": "now",
+    "ram_total": 262144,
+    "data_bss": 155648,
+    "heap_peak": 32768,
+    "heap_in_use": 26144,
+    "main_stack_size": 32768,
+    "main_stack_peak": 4480,
+    "isr_stack": 1024,
+    "free_now": 72704
+   },
+   "agreement": "6336/6336"
+  },
+  {
+   "tag": "explore_mcu_s16_n48_D2",
+   "enc": "mcu_s16_n48",
+   "N": 48,
+   "bits": 5,
+   "latent": [
+    9,
+    11
+   ],
+   "macs": 18120960,
+   "ring_bytes": 11792,
+   "weight_bytes": 15664,
+   "build": {
+    "ok": true,
+    "build_s": 64.6,
+    "flash_bytes": 370904,
+    "static_ram_bytes": 149216
+   },
+   "check": {
+    "time": "2026-12-05 14:00:48",
+    "info": {
+     "model": "explore_mcu_s16_n48_D2",
+     "streaming": 1,
+     "N": 48,
+     "bits": 5,
+     "lat_h": 9,
+     "lat_w": 11,
+     "chan_bytes": 62,
+     "layers": 3,
+     "enc_macs": 18120960,
+     "ring_bytes": 11792,
+     "k": 48,
+     "budget": 0,
+     "bw": 0,
+     "mtu": 23,
+     "ble": 1,
+     "ble_connected": 0
+    },
+    "mem": {
+     "tag": "now",
+     "ram_total": 262144,
+     "data_bss": 149728,
+     "heap_peak": 30496,
+     "heap_in_use": 26144,
+     "main_stack_size": 32768,
+     "main_stack_peak": 4504,
+     "isr_stack": 1024,
+     "free_now": 80896
+    },
+    "profile": [
+     {
+      "kernel": "fast",
+      "icache": 1,
+      "cpu_hz": 64000000,
+      "capture_us": 528922,
+      "encode_us": 3448951,
+      "layer0_us": 2997221,
+      "layer1_us": 334962,
+      "layer2_us": 116672,
+      "codes_us": 929,
+      "pack_all_us": 11121,
+      "payload_all": 2976,
+      "macs": 18120960,
+      "cycles_per_mac": 12.181
+     },
+     {
+      "kernel": "fast",
+      "icache": 1,
+      "cpu_hz": 64000000,
+      "capture_us": 357404,
+      "encode_us": 3467925,
+      "layer0_us": 3023517,
+      "layer1_us": 344659,
+      "layer2_us": 99654,
+      "codes_us": 949,
+      "pack_all_us": 16100,
+      "payload_all": 2976,
+      "macs": 18120960,
+      "cycles_per_mac": 12.248
+     },
+     {
+      "kernel": "fast",
+      "icache": 0,
+      "cpu_hz": 64000000,
+      "capture_us": 359511,
+      "encode_us": 3839912,
+      "layer0_us": 3316551,
+      "layer1_us": 399416,
+      "layer2_us": 123834,
+      "codes_us": 3376,
+      "pack_all_us": 14123,
+      "payload_all": 2976,
+      "macs": 18120960,
+      "cycles_per_mac": 13.562
+     }
+    ],
+    "agreement": [
+     {
+      "frame": 0,
+      "codes": 4752,
+      "identical": 4752,
+      "max_abs_diff": 0,
+      "payload_bytes": 2976
+     }
+    ],
+    "file": "b2_device_check_20261205_140114.json"
+   },
+   "encode_ms": 3449.0,
+   "capture_ms": 357.4,
+   "cycles_per_mac": 12.18,
+   "encode_ms_icache_off": 3839.9,
+   "mem": {
+    "tag": "now",
+    "ram_total": 262144,
+    "data_bss": 149728,
+    "heap_peak": 30496,
+    "heap_in_use": 26144,
+    "main_stack_size": 32768,
+    "main_stack_peak": 4504,
+    "isr_stack": 1024,
+    "free_now": 80896
+   },
+   "agreement": "4752/4752"
+  }
+ ],
+ "restored": {
+  "tag": "qat_s222_D3_b5",
+  "enc": "s222",
+  "N": 16,
+  "bits": 5,
+  "latent": [
+   18,
+   22
+  ],
+  "macs": 16017408,
+  "ring_bytes": 10736,
+  "weight_bytes": 12080,
+  "build": {
+   "ok": true,
+   "build_s": 65.3,
+   "flash_bytes": 367424,
+   "static_ram_bytes": 152320
+  },
+  "check": {
+   "time": "2026-12-05 14:02:29",
+   "info": {
+    "model": "qat_s222_D3_b5",
+    "streaming": 1,
+    "N": 16,
+    "bits": 5,
+    "lat_h": 18,
+    "lat_w": 22,
+    "chan_bytes": 248,
+    "layers": 4,
+    "enc_macs": 16017408,
+    "ring_bytes": 10736,
+    "k": 16,
+    "budget": 0,
+    "bw": 0,
+    "mtu": 23,
+    "ble": 1,
+    "ble_connected": 0
+   },
+   "mem": {
+    "tag": "now",
+    "ram_total": 262144,
+    "data_bss": 152832,
+    "heap_peak": 31488,
+    "heap_in_use": 26144,
+    "main_stack_size": 32768,
+    "main_stack_peak": 4480,
+    "isr_stack": 1024,
+    "free_now": 76800
+   },
+   "profile": [
+    {
+     "kernel": "fast",
+     "icache": 1,
+     "cpu_hz": 64000000,
+     "capture_us": 312411,
+     "encode_us": 2508719,
+     "layer0_us": 1477892,
+     "layer1_us": 683202,
+     "layer2_us": 300979,
+     "layer3_us": 46463,
+     "codes_us": 1271,
+     "pack_all_us": 9512,
+     "payload_all": 3968,
+     "macs": 16017408,
+     "cycles_per_mac": 10.024
+    },
+    {
+     "kernel": "fast",
+     "icache": 1,
+     "cpu_hz": 64000000,
+     "capture_us": 530549,
+     "encode_us": 2817769,
+     "layer0_us": 1706715,
+     "layer1_us": 750954,
+     "layer2_us": 320546,
+     "layer3_us": 39374,
+     "codes_us": 1272,
+     "pack_all_us": 13711,
+     "payload_all": 3968,
+     "macs": 16017408,
+     "cycles_per_mac": 11.259
+    },
+    {
+     "kernel": "fast",
+     "icache": 0,
+     "cpu_hz": 64000000,
+     "capture_us": 612116,
+     "encode_us": 3399901,
+     "layer0_us": 1950980,
+     "layer1_us": 951390,
+     "layer2_us": 439254,
+     "layer3_us": 58026,
+     "codes_us": 1547,
+     "pack_all_us": 18637,
+     "payload_all": 3968,
+     "macs": 16017408,
+     "cycles_per_mac": 13.585
+    }
+   ],
+   "agreement": [
+    {
+     "frame": 0,
+     "codes": 6336,
+     "identical": 6336,
+     "max_abs_diff": 0,
+     "payload_bytes": 3968
+    }
+   ],
+   "file": "b2_device_check_20261205_140249.json"
+  },
+  "encode_ms": 2508.7,
+  "capture_ms": 312.4,
+  "cycles_per_mac": 10.02,
+  "encode_ms_icache_off": 3399.9,
+  "mem": {
+   "tag": "now",
+   "ram_total": 262144,
+   "data_bss": 152832,
+   "heap_peak": 31488,
+   "heap_in_use": 26144,
+   "main_stack_size": 32768,
+   "main_stack_peak": 4480,
+   "isr_stack": 1024,
+   "free_now": 76800
+  },
+  "agreement": "6336/6336"
+ }
+}

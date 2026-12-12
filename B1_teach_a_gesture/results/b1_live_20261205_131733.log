@@ -1,0 +1,68 @@
+1796458653.913 OK
+1796458653.926 INFO {"model":"wide_qat","parse":0,"n_conv":4,"C":6,"T":64,"n_base":14,"n_pool":560,"blob":228540,"learner":1,"budget":175104,"split":3,"bits":4,"policy":2,"evict":1,"steps":60,"lr":0.001000,"imu_hz":119.00,"axis":[1,3,2,3,1,-2],"seg":[1.20,0.60,3,15],"known":[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}
+1796458674.757 G pred=0 name=swipe_right p=0.842 t_pre_us=1128 t_inf_us=51413 len=76 t_end_detect_ms=126.1 t_end_to_label_us=57470
+1796458678.191 G pred=7 name=swipe_downleft p=0.482 t_pre_us=1146 t_inf_us=51472 len=49 t_end_detect_ms=126.1 t_end_to_label_us=57224
+1796458678.945 G pred=7 name=swipe_downleft p=0.564 t_pre_us=1130 t_inf_us=51493 len=65 t_end_detect_ms=126.1 t_end_to_label_us=56144
+1796458682.073 G pred=0 name=swipe_right p=0.370 t_pre_us=1142 t_inf_us=51541 len=83 t_end_detect_ms=126.1 t_end_to_label_us=55442
+1796458682.976 G pred=7 name=swipe_downleft p=0.484 t_pre_us=1130 t_inf_us=51607 len=66 t_end_detect_ms=126.1 t_end_to_label_us=56344
+1796458684.866 G pred=0 name=swipe_right p=0.777 t_pre_us=1139 t_inf_us=51408 len=42 t_end_detect_ms=126.1 t_end_to_label_us=55482
+1796458685.603 G pred=0 name=swipe_right p=0.431 t_pre_us=1137 t_inf_us=51490 len=60 t_end_detect_ms=126.1 t_end_to_label_us=55840
+1796458687.338 G pred=9 name=poke_left p=0.564 t_pre_us=1131 t_inf_us=51338 len=129 t_end_detect_ms=126.1 t_end_to_label_us=57617
+1796458688.399 G pred=1 name=swipe_left p=0.693 t_pre_us=1139 t_inf_us=51329 len=62 t_end_detect_ms=126.1 t_end_to_label_us=55088
+1796458699.539 G pred=0 name=swipe_right p=0.640 t_pre_us=1135 t_inf_us=51342 len=91 t_end_detect_ms=126.1 t_end_to_label_us=56313
+1796458702.518 SEGREJECT len=26
+1796458711.775 SEGREJECT len=34
+1796458721.076 G pred=0 name=swipe_right p=0.279 t_pre_us=1142 t_inf_us=51383 len=31 t_end_detect_ms=126.1 t_end_to_label_us=56559
+1796458728.862 G pred=1 name=swipe_left p=0.716 t_pre_us=1147 t_inf_us=51509 len=98 t_end_detect_ms=126.1 t_end_to_label_us=55511
+1796458732.576 G pred=7 name=swipe_downleft p=0.415 t_pre_us=1134 t_inf_us=51473 len=62 t_end_detect_ms=126.1 t_end_to_label_us=57196
+1796458735.387 G pred=0 name=swipe_right p=0.831 t_pre_us=1141 t_inf_us=51322 len=67 t_end_detect_ms=126.1 t_end_to_label_us=55827
+1796458738.175 G pred=3 name=swipe_down p=0.275 t_pre_us=1130 t_inf_us=51242 len=154 t_end_detect_ms=126.1 t_end_to_label_us=55575
+1796458739.615 G pred=0 name=swipe_right p=0.489 t_pre_us=1133 t_inf_us=51485 len=30 t_end_detect_ms=126.1 t_end_to_label_us=56086
+1796458741.109 G pred=7 name=swipe_downleft p=0.507 t_pre_us=1133 t_inf_us=51176 len=37 t_end_detect_ms=126.1 t_end_to_label_us=56230
+1796458745.227 G pred=2 name=swipe_up p=0.255 t_pre_us=1128 t_inf_us=51452 len=200 t_end_detect_ms=126.1 t_end_to_label_us=56340
+1796458747.093 G pred=3 name=swipe_down p=0.376 t_pre_us=1126 t_inf_us=51377 len=54 t_end_detect_ms=126.1 t_end_to_label_us=55380
+1796458748.620 G pred=1 name=swipe_left p=0.249 t_pre_us=1161 t_inf_us=51341 len=136 t_end_detect_ms=126.1 t_end_to_label_us=56126
+1796458749.847 G pred=3 name=swipe_down p=0.443 t_pre_us=1153 t_inf_us=51385 len=34 t_end_detect_ms=126.1 t_end_to_label_us=57046
+1796458751.127 G pred=3 name=swipe_down p=0.435 t_pre_us=1138 t_inf_us=51487 len=80 t_end_detect_ms=126.1 t_end_to_label_us=56836
+1796458753.293 G pred=3 name=swipe_down p=0.290 t_pre_us=1121 t_inf_us=51406 len=50 t_end_detect_ms=126.1 t_end_to_label_us=55542
+1796458755.596 G pred=0 name=swipe_right p=0.356 t_pre_us=1127 t_inf_us=51430 len=38 t_end_detect_ms=126.1 t_end_to_label_us=56395
+1796458757.393 G pred=3 name=swipe_down p=0.743 t_pre_us=1147 t_inf_us=51375 len=59 t_end_detect_ms=126.1 t_end_to_label_us=55538
+1796458759.209 G pred=2 name=swipe_up p=0.282 t_pre_us=1135 t_inf_us=51502 len=58 t_end_detect_ms=126.1 t_end_to_label_us=56217
+1796458771.660 SEGREJECT len=31
+1796458775.233 G pred=3 name=swipe_down p=0.748 t_pre_us=1143 t_inf_us=51489 len=87 t_end_detect_ms=126.1 t_end_to_label_us=56545
+1796458779.532 G pred=2 name=swipe_up p=0.474 t_pre_us=1120 t_inf_us=51318 len=36 t_end_detect_ms=126.1 t_end_to_label_us=55375
+1796458780.718 SEGREJECT len=32
+1796458786.343 G pred=0 name=swipe_right p=0.310 t_pre_us=1170 t_inf_us=51392 len=67 t_end_detect_ms=126.1 t_end_to_label_us=56410
+1796458789.485 G pred=0 name=swipe_right p=0.336 t_pre_us=1133 t_inf_us=51291 len=101 t_end_detect_ms=126.1 t_end_to_label_us=55841
+1796458791.242 G pred=7 name=swipe_downleft p=0.524 t_pre_us=1139 t_inf_us=51388 len=112 t_end_detect_ms=126.1 t_end_to_label_us=55562
+1796458793.785 G pred=0 name=swipe_right p=0.336 t_pre_us=1149 t_inf_us=51374 len=20 t_end_detect_ms=126.1 t_end_to_label_us=56056
+1796458797.399 G pred=1 name=swipe_left p=0.388 t_pre_us=1136 t_inf_us=51299 len=63 t_end_detect_ms=126.1 t_end_to_label_us=55275
+1796458798.912 G pred=3 name=swipe_down p=0.395 t_pre_us=1138 t_inf_us=51377 len=141 t_end_detect_ms=126.1 t_end_to_label_us=55458
+1796458800.740 G pred=5 name=swipe_upleft p=0.257 t_pre_us=1133 t_inf_us=51446 len=30 t_end_detect_ms=126.1 t_end_to_label_us=55566
+1796458804.709 G pred=3 name=swipe_down p=0.673 t_pre_us=1137 t_inf_us=51409 len=144 t_end_detect_ms=126.1 t_end_to_label_us=55420
+1796458807.894 G pred=6 name=swipe_downright p=0.380 t_pre_us=1144 t_inf_us=51500 len=108 t_end_detect_ms=126.1 t_end_to_label_us=55436
+1796458811.769 G pred=3 name=swipe_down p=0.807 t_pre_us=1130 t_inf_us=51499 len=106 t_end_detect_ms=126.1 t_end_to_label_us=57623
+1796458812.769 G pred=3 name=swipe_down p=0.279 t_pre_us=1129 t_inf_us=51440 len=75 t_end_detect_ms=126.1 t_end_to_label_us=55624
+1796458816.818 G pred=3 name=swipe_down p=0.883 t_pre_us=1132 t_inf_us=51333 len=91 t_end_detect_ms=126.1 t_end_to_label_us=55631
+1796458820.951 SEGREJECT len=300
+1796458823.789 G pred=1 name=swipe_left p=0.316 t_pre_us=1142 t_inf_us=51508 len=234 t_end_detect_ms=126.1 t_end_to_label_us=56115
+1796458825.758 G pred=3 name=swipe_down p=0.511 t_pre_us=1160 t_inf_us=51490 len=63 t_end_detect_ms=126.1 t_end_to_label_us=55489
+1796458828.507 G pred=7 name=swipe_downleft p=0.872 t_pre_us=1143 t_inf_us=51385 len=44 t_end_detect_ms=126.1 t_end_to_label_us=56923
+1796458831.517 G pred=0 name=swipe_right p=0.306 t_pre_us=1131 t_inf_us=51492 len=101 t_end_detect_ms=126.1 t_end_to_label_us=58060
+1796458833.790 G pred=1 name=swipe_left p=0.643 t_pre_us=1142 t_inf_us=51375 len=74 t_end_detect_ms=126.1 t_end_to_label_us=56263
+1796458835.239 SEGREJECT len=27
+1796458835.829 SEGREJECT len=26
+1796458908.732 G pred=1 name=swipe_left p=0.169 t_pre_us=1154 t_inf_us=51470 len=67 t_end_detect_ms=126.1 t_end_to_label_us=56598
+1796458910.606 G pred=0 name=swipe_right p=0.369 t_pre_us=1123 t_inf_us=51457 len=127 t_end_detect_ms=126.1 t_end_to_label_us=56483
+1796458913.391 G pred=3 name=swipe_down p=0.234 t_pre_us=1131 t_inf_us=51306 len=132 t_end_detect_ms=126.1 t_end_to_label_us=55937
+1796458916.295 G pred=2 name=swipe_up p=0.378 t_pre_us=1137 t_inf_us=51283 len=112 t_end_detect_ms=126.1 t_end_to_label_us=55443
+1796458921.239 G pred=0 name=swipe_right p=0.410 t_pre_us=1135 t_inf_us=51366 len=46 t_end_detect_ms=126.1 t_end_to_label_us=56413
+1796458923.616 G pred=1 name=swipe_left p=0.280 t_pre_us=1127 t_inf_us=51453 len=30 t_end_detect_ms=126.1 t_end_to_label_us=56880
+1796458924.720 G pred=3 name=swipe_down p=0.621 t_pre_us=1155 t_inf_us=51369 len=98 t_end_detect_ms=126.1 t_end_to_label_us=55617
+1796458926.465 G pred=2 name=swipe_up p=0.322 t_pre_us=1156 t_inf_us=51421 len=80 t_end_detect_ms=126.1 t_end_to_label_us=57359
+1796458931.580 G pred=2 name=swipe_up p=0.442 t_pre_us=1138 t_inf_us=51462 len=108 t_end_detect_ms=126.1 t_end_to_label_us=56041
+1796458935.373 G pred=3 name=swipe_down p=0.725 t_pre_us=1145 t_inf_us=51450 len=95 t_end_detect_ms=126.1 t_end_to_label_us=56409
+1796458937.628 G pred=0 name=swipe_right p=0.375 t_pre_us=1130 t_inf_us=51445 len=96 t_end_detect_ms=126.1 t_end_to_label_us=56343
+1796458940.660 G pred=3 name=swipe_down p=0.500 t_pre_us=1143 t_inf_us=51368 len=91 t_end_detect_ms=126.1 t_end_to_label_us=57718
+1796458942.827 G pred=2 name=swipe_up p=0.393 t_pre_us=1140 t_inf_us=51371 len=129 t_end_detect_ms=126.1 t_end_to_label_us=55979
+1796458945.215 G pred=1 name=swipe_left p=0.239 t_pre_us=1149 t_inf_us=51427 len=194 t_end_detect_ms=126.1 t_end_to_label_us=56236

@@ -14,7 +14,7 @@
  *   CANCEL                     abort teaching
  *   LIVE 0|1                   print a line per recognised live gesture (default 1)
  *   STREAM 0|1                 print raw IMU samples (calibration / logging)
- *   SEG on off oncnt offcnt    segmentation thresholds
+ *   SEG on off on_ms off_ms [refract_ms min_ms teach_min_ms teach_gap_ms]   segmentation thresholds (ms)
  *   AXIS ax ay az gx gy gz     signed 1-based axis map into the 6DMG convention
  *   GBIAS gx gy gz             gyro zero-rate offset in deg/s (board frame), subtracted before mapping
  *   X <hex>                    inference on an injected preprocessed int8 input (C*T bytes)
@@ -47,7 +47,11 @@ static int g_line_len = 0;
 static int g_axis[6] = { 0 };
 static float g_gbias[3] = GYRO_BIAS_DPS;   // deg/s, board frame
 static float g_on_thr = SEG_ON_THR, g_off_thr = SEG_OFF_THR;
-static int g_on_cnt = SEG_ON_COUNT, g_off_cnt = SEG_OFF_COUNT;
+static uint32_t g_on_ms = SEG_ON_MS, g_off_ms = SEG_OFF_MS, g_refract_ms = SEG_REFRACT_MS, g_min_ms = SEG_MIN_MS;
+static uint32_t g_teach_min_ms = SEG_TEACH_MIN_MS, g_teach_gap_ms = SEG_TEACH_GAP_MS;
+static bool g_teach_wait = false;          // between teaching examples: user returns to the start position
+static uint32_t g_teach_wait_t0 = 0, g_still_since = 0;
+static bool g_still = false;
 static bool g_live = true, g_stream = false;
 static int g_teach_cls = -1, g_teach_n = 0;
 static int g_model_ok = -99, g_cfg_rc = -99;
@@ -125,10 +129,13 @@ static void print_info() {
   Serial.print(",\"evict\":"); Serial.print(g_cfg.evict);
   Serial.print(",\"steps\":"); Serial.print(g_cfg.steps);
   Serial.print(",\"lr\":"); Serial.print(g_cfg.lr, 6);
+  Serial.print(",\"margin\":"); Serial.print(g_cfg.imprint_margin, 3);
   Serial.print(",\"imu_hz\":"); Serial.print(IMU.accelerationSampleRate());
   Serial.print(",\"axis\":["); for (int i = 0; i < 6; i++) { Serial.print(g_axis[i]); if (i < 5) Serial.print(","); }
   Serial.print("],\"seg\":["); Serial.print(g_on_thr); Serial.print(","); Serial.print(g_off_thr);
-  Serial.print(","); Serial.print(g_on_cnt); Serial.print(","); Serial.print(g_off_cnt);
+  Serial.print(","); Serial.print(g_on_ms); Serial.print(","); Serial.print(g_off_ms);
+  Serial.print(","); Serial.print(g_refract_ms); Serial.print(","); Serial.print(g_min_ms);
+  Serial.print(","); Serial.print(g_teach_min_ms); Serial.print(","); Serial.print(g_teach_gap_ms);
   Serial.print("],\"known\":[");
 #if B1_ENABLE_LEARNER
   const uint8_t* k = b1_known_mask(); bool first = true;
@@ -204,16 +211,25 @@ static void print_train_stats(int cls, const b1_train_stats_t& st, int rc) {
 }
 
 // ---------------------------------------------------------------- gesture handling
-static void on_gesture(int n, uint32_t seg_end_us) {
+static void on_gesture(int n, uint32_t seg_end_us, uint32_t dur_ms) {
   uint32_t t0 = micros();
   b1_preprocess(&g_model, &g_seq[0][0], n, g_resample_scratch, g_input);
   uint32_t t1 = micros();
 #if B1_ENABLE_LEARNER
   if (g_teach_cls >= 0) {
+    if (dur_ms < g_teach_min_ms) {   // a bump (e.g. picking the board up), not a gesture: not counted
+      Serial.print("SEGREJECT len="); Serial.print(n); Serial.print(" dur_ms="); Serial.print(dur_ms);
+      Serial.println(" (too short to teach)");
+      return;
+    }
     int k = b1_add_example(g_teach_cls, g_input);
     g_teach_n++;
     Serial.print("TEACHING cls="); Serial.print(g_teach_cls); Serial.print(" example="); Serial.print(g_teach_n);
-    Serial.print("/"); Serial.print(B1_N_TEACH); Serial.print(" len="); Serial.print(n); Serial.print(" rc="); Serial.println(k);
+    Serial.print("/"); Serial.print(B1_N_TEACH); Serial.print(" len="); Serial.print(n);
+    Serial.print(" dur_ms="); Serial.print(dur_ms); Serial.print(" rc="); Serial.println(k);
+    if (g_teach_n < B1_N_TEACH) {     // give the user time to return: the return stroke is not an example
+      g_teach_wait = true; g_teach_wait_t0 = micros();
+    }
     if (g_teach_n >= B1_N_TEACH) {
       b1_train_stats_t st; memset(&st, 0, sizeof(st));
       int rc = b1_train_class(g_teach_cls, &st);
@@ -233,13 +249,16 @@ static void on_gesture(int n, uint32_t seg_end_us) {
   if (g_live) {
     print_prediction("G", pred, logits, t1 - t0, t2 - t1);
     Serial.print(" len="); Serial.print(n);
-    Serial.print(" t_end_detect_ms="); Serial.print(1000.0f * g_off_cnt / IMU.accelerationSampleRate(), 1);
+    Serial.print(" dur_ms="); Serial.print(dur_ms);
+    Serial.print(" t_end_detect_ms="); Serial.print(g_off_ms);
     Serial.print(" t_end_to_label_us="); Serial.println(micros() - seg_end_us);
   }
 }
 
-// segmentation state machine
-static int g_seg_state = 0, g_seg_len = 0, g_run = 0, g_pre_n = 0, g_pre_head = 0;
+// segmentation state machine (times from micros(), independent of the IMU rate)
+static int g_seg_state = 0, g_seg_len = 0, g_pre_n = 0, g_pre_head = 0, g_quiet_n = 0;
+static uint32_t g_on_since = 0, g_quiet_since = 0, g_seg_t0 = 0, g_last_end = 0;
+static bool g_above = false, g_quiet = false, g_any_end = false;
 
 static void imu_tick() {
   if (!IMU.accelerationAvailable() || !IMU.gyroscopeAvailable()) return;
@@ -264,30 +283,51 @@ static void imu_tick() {
   const float accn = sqrtf(in[0] * in[0] + in[1] * in[1] + in[2] * in[2]);
   const float e = gyro + 2.0f * fabsf(accn - 1.0f);
 
+  if (e < g_off_thr) { if (!g_still) { g_still = true; g_still_since = t; } } else g_still = false;
+  if (g_teach_wait && g_seg_state == 0 && (t - g_teach_wait_t0) >= g_teach_gap_ms * 1000u &&
+      g_still && (t - g_still_since) >= 300000u) {
+    g_teach_wait = false;
+    Serial.print("TEACHREADY cls="); Serial.print(g_teach_cls); Serial.print(" next=");
+    Serial.print(g_teach_n + 1); Serial.print("/"); Serial.println(B1_N_TEACH);
+  }
+
   if (g_seg_state == 0) {
     memcpy(g_pre[g_pre_head], v, sizeof(v));
     g_pre_head = (g_pre_head + 1) % SEG_PREROLL;
     if (g_pre_n < SEG_PREROLL) g_pre_n++;
-    g_run = e > g_on_thr ? g_run + 1 : 0;
-    if (g_run >= g_on_cnt) {
+    const bool refractory = g_teach_wait || (g_any_end && (t - g_last_end) < g_refract_ms * 1000u);
+    if (e > g_on_thr && !refractory) {
+      if (!g_above) { g_above = true; g_on_since = t; }
+    } else g_above = false;
+    if (g_above && (t - g_on_since) >= g_on_ms * 1000u) {
       // start: copy pre-roll (oldest first)
       g_seg_len = 0;
       for (int i = 0; i < g_pre_n; i++) {
         int idx = (g_pre_head - g_pre_n + i + SEG_PREROLL) % SEG_PREROLL;
         memcpy(g_seq[g_seg_len++], g_pre[idx], sizeof(v));
       }
-      g_seg_state = 1; g_run = 0;
+      g_seg_state = 1; g_above = false; g_quiet = false; g_quiet_n = 0;
+      g_seg_t0 = g_on_since;
     }
   } else {
     if (g_seg_len < SEG_MAX_LEN) memcpy(g_seq[g_seg_len++], v, sizeof(v));
-    g_run = e < g_off_thr ? g_run + 1 : 0;
-    if (g_run >= g_off_cnt || g_seg_len >= SEG_MAX_LEN) {
-      int n = g_seg_len - (g_run >= g_off_cnt ? g_off_cnt : 0);   // drop the quiet tail
-      g_seg_state = 0; g_run = 0; g_pre_n = 0;
-      if (n >= SEG_MIN_LEN && g_seg_len < SEG_MAX_LEN) {
-        on_gesture(n, t);
+    if (e < g_off_thr) {
+      if (!g_quiet) { g_quiet = true; g_quiet_since = t; g_quiet_n = 0; }
+      g_quiet_n++;
+    } else g_quiet = false;
+    const bool ended = g_quiet && (t - g_quiet_since) >= g_off_ms * 1000u;
+    if (ended || g_seg_len >= SEG_MAX_LEN) {
+      int n = g_seg_len - (ended ? g_quiet_n : 0);   // drop the quiet tail
+      const uint32_t end_t = ended ? g_quiet_since : t;
+      const uint32_t dur_ms = (end_t - g_seg_t0) / 1000u;
+      g_seg_state = 0; g_quiet = false; g_pre_n = 0;
+      g_last_end = t; g_any_end = true;
+      if (ended && dur_ms >= g_min_ms && n >= 8) {
+        on_gesture(n, t, dur_ms);
       } else if (g_live) {
-        Serial.print("SEGREJECT len="); Serial.println(g_seg_len);
+        Serial.print("SEGREJECT len="); Serial.print(g_seg_len);
+        Serial.print(" dur_ms="); Serial.print(dur_ms);
+        Serial.println(ended ? " (too short)" : " (too long)");
       }
     }
   }
@@ -313,6 +353,7 @@ static void cmd_cfg(char* args) {
       else if (!strcmp(k, "mom")) g_cfg.momentum = atof(v);
       else if (!strcmp(k, "seed")) g_cfg.seed = (uint32_t)atol(v);
       else if (!strcmp(k, "cap")) g_cfg.cap_limit = atoi(v);
+      else if (!strcmp(k, "margin")) g_cfg.imprint_margin = (float)atof(v);
     }
     tok = strtok(0, " ");
   }
@@ -333,8 +374,13 @@ static void handle_line(char* line) {
   else if (!strcmp(line, "LIVE")) { g_live = atoi(args) != 0; Serial.println("OK"); }
   else if (!strcmp(line, "STREAM")) { g_stream = atoi(args) != 0; Serial.println("OK"); }
   else if (!strcmp(line, "SEG")) {
-    sscanf(args, "%f %f %d %d", &g_on_thr, &g_off_thr, &g_on_cnt, &g_off_cnt);
-    Serial.println("OK");
+    float on, off; unsigned long a = g_on_ms, b = g_off_ms, c = g_refract_ms, d = g_min_ms, e = g_teach_min_ms;
+    unsigned long f = g_teach_gap_ms;
+    if (sscanf(args, "%f %f %lu %lu %lu %lu %lu %lu", &on, &off, &a, &b, &c, &d, &e, &f) >= 4) {
+      g_on_thr = on; g_off_thr = off; g_on_ms = a; g_off_ms = b; g_refract_ms = c; g_min_ms = d;
+      g_teach_min_ms = e; g_teach_gap_ms = f;
+      Serial.println("OK");
+    } else Serial.println("ERR SEG on off on_ms off_ms [refract_ms min_ms teach_min_ms teach_gap_ms]");
   } else if (!strcmp(line, "GBIAS")) {
     float b[3]; char* p = args; char* e = nullptr; int n = 0;
     for (; n < 3; n++) { b[n] = strtof(p, &e); if (e == p) break; p = e; }
@@ -368,11 +414,11 @@ static void handle_line(char* line) {
     int rc = b1_train_class(cls, &st);
     print_train_stats(cls, st, rc);
   } else if (!strcmp(line, "TEACH")) {
-    g_teach_cls = atoi(args); g_teach_n = 0;
+    g_teach_cls = atoi(args); g_teach_n = 0; g_teach_wait = false;
     Serial.print("TEACHMODE cls="); Serial.print(g_teach_cls); Serial.print(" name="); Serial.print(gname(g_teach_cls));
     Serial.print(" perform "); Serial.print(B1_N_TEACH); Serial.println(" times");
   } else if (!strcmp(line, "CANCEL")) {
-    g_teach_cls = -1; g_teach_n = 0; Serial.println("OK");
+    g_teach_cls = -1; g_teach_n = 0; g_teach_wait = false; Serial.println("OK");
 #endif
   } else if (line[0]) {
     Serial.print("ERR unknown "); Serial.println(line);

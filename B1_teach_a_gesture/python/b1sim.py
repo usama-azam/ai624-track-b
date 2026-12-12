@@ -38,7 +38,8 @@ class Cfg(C.Structure):
     _fields_ = [("split", C.c_int), ("bits", C.c_int), ("policy", C.c_int), ("evict", C.c_int),
                 ("steps", C.c_int), ("b_new", C.c_int), ("b_rep", C.c_int), ("aug", C.c_int),
                 ("imprint", C.c_int), ("lr", C.c_float), ("momentum", C.c_float), ("wd", C.c_float),
-                ("seed", C.c_uint32), ("cap_limit", C.c_int)]
+                ("seed", C.c_uint32), ("cap_limit", C.c_int),
+                ("imprint_margin", C.c_float)]
 
     def as_dict(self):
         return {k: getattr(self, k) for k, _ in self._fields_}

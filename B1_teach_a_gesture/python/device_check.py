@@ -26,7 +26,8 @@ RESULTS = HERE.parent / "results"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", default=None)
-    ap.add_argument("--model", default="wide")
+    ap.add_argument("--model", default="wide_qat",
+                    help="host model to compare with; must be the one compiled into the firmware (wide_qat)")
     ap.add_argument("--n", type=int, default=150)
     a = ap.parse_args()
 

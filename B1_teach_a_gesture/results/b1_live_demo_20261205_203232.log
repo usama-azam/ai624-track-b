@@ -1,0 +1,105 @@
+1796484752.992 OK
+1796484753.002 INFO {"model":"wide_qat","parse":0,"n_conv":4,"C":6,"T":64,"n_base":14,"n_pool":560,"blob":228540,"learner":1,"budget":175104,"split":3,"bits":4,"policy":2,"evict":1,"steps":60,"lr":0.000300,"imu_hz":119.00,"axis":[1,3,2,3,1,-2],"seg":[1.20,0.60,25,250,500,200],"known":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]}
+1796484753.010 OK
+1796484774.955 CFGDONE us=22074186
+1796484774.994 PLAN {"rc":0,"budget":175104,"params_w":22544,"params_g":22544,"params_v":22544,"acts":6176,"new_raw":3072,"replay":98122,"used":175002,"entry_bytes":131,"capacity":749,"filled":560,"n_trainable":5636,"latent_n":256,"required_min":76880}
+1796484774.994 OK
+1796484936.845 SEGREJECT len=54 dur_ms=157 (too short)
+1796484941.169 TEACHMODE cls=14 name=circle_hor_cw perform 5 times
+1796484941.271 SEGREJECT len=300 dur_ms=2442 (too long)
+1796484973.049 SEGREJECT len=300 dur_ms=2444 (too long)
+1796484977.016 TEACHING cls=14 example=1/5 len=226 dur_ms=1841 rc=1
+1796484979.533 TEACHING cls=14 example=2/5 len=148 dur_ms=1197 rc=2
+1796484981.871 TEACHING cls=14 example=3/5 len=184 dur_ms=1493 rc=3
+1796484984.204 TEACHING cls=14 example=4/5 len=188 dur_ms=1527 rc=4
+1796484986.745 TEACHING cls=14 example=5/5 len=181 dur_ms=1469 rc=5
+1796485022.632 TRAINED cls=14 name=circle_hor_cw rc=0 total_ms=36069.5 prefix_ms=9489.4 fwd_bwd_ms=25836.0 update_ms=152.2 insert_ms=189.7 loss=0.2887 buffer=565 cls_entries=5
+1796485022.636 MEM {"tag":"after_train","ram_total":262144,"data_bss":241048,"heap_peak":4712,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6672,"isr_stack":1024,"free_now":15360}
+1796485047.907 SEGREJECT len=300 dur_ms=2442 (too long)
+1796485054.940 G pred=14 name=circle_hor_cw p=0.249 t_pre_us=1134 t_inf_us=51281 len=122 dur_ms=982 t_end_detect_ms=250 t_end_to_label_us=55321
+1796485061.299 G pred=14 name=circle_hor_cw p=0.446 t_pre_us=1125 t_inf_us=51382 len=136 dur_ms=1098 t_end_detect_ms=250 t_end_to_label_us=55815
+1796485073.066 TEACHMODE cls=15 name=circle_hor_ccw perform 5 times
+1796485095.270 TEACHING cls=15 example=1/5 len=31 dur_ms=231 rc=1
+1796485099.261 TEACHING cls=15 example=2/5 len=167 dur_ms=1353 rc=2
+1796485101.730 TEACHING cls=15 example=3/5 len=170 dur_ms=1378 rc=3
+1796485103.745 TEACHING cls=15 example=4/5 len=144 dur_ms=1163 rc=4
+1796485105.679 TEACHING cls=15 example=5/5 len=145 dur_ms=1172 rc=5
+1796485141.938 TRAINED cls=15 name=circle_hor_ccw rc=0 total_ms=36461.4 prefix_ms=9487.3 fwd_bwd_ms=26227.6 update_ms=151.9 insert_ms=189.5 loss=0.3701 buffer=570 cls_entries=5
+1796485141.938 MEM {"tag":"after_train","ram_total":262144,"data_bss":241048,"heap_peak":4712,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6672,"isr_stack":1024,"free_now":15360}
+1796485173.559 G pred=15 name=circle_hor_ccw p=0.317 t_pre_us=1141 t_inf_us=51380 len=155 dur_ms=1255 t_end_detect_ms=250 t_end_to_label_us=58228
+1796485177.334 G pred=15 name=circle_hor_ccw p=0.295 t_pre_us=1145 t_inf_us=51300 len=139 dur_ms=1123 t_end_detect_ms=250 t_end_to_label_us=56175
+1796485180.212 G pred=15 name=circle_hor_ccw p=0.397 t_pre_us=1127 t_inf_us=51369 len=154 dur_ms=1247 t_end_detect_ms=250 t_end_to_label_us=55269
+1796485183.456 G pred=15 name=circle_hor_ccw p=0.571 t_pre_us=1130 t_inf_us=51447 len=138 dur_ms=1114 t_end_detect_ms=250 t_end_to_label_us=56375
+1796485186.935 TEACHMODE cls=16 name=circle_ver_cw perform 5 times
+1796485195.044 TEACHING cls=16 example=1/5 len=160 dur_ms=1297 rc=1
+1796485197.463 TEACHING cls=16 example=2/5 len=169 dur_ms=1371 rc=2
+1796485199.586 TEACHING cls=16 example=3/5 len=164 dur_ms=1330 rc=3
+1796485201.387 TEACHING cls=16 example=4/5 len=130 dur_ms=1048 rc=4
+1796485203.247 TEACHING cls=16 example=5/5 len=138 dur_ms=1115 rc=5
+1796485239.441 TRAINED cls=16 name=circle_ver_cw rc=0 total_ms=36408.1 prefix_ms=9489.3 fwd_bwd_ms=26167.6 update_ms=151.7 insert_ms=189.4 loss=0.3531 buffer=575 cls_entries=5
+1796485239.451 MEM {"tag":"after_train","ram_total":262144,"data_bss":241048,"heap_peak":4712,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6672,"isr_stack":1024,"free_now":15360}
+1796485248.955 G pred=16 name=circle_ver_cw p=0.420 t_pre_us=1125 t_inf_us=51419 len=154 dur_ms=1247 t_end_detect_ms=250 t_end_to_label_us=57328
+1796485253.836 G pred=16 name=circle_ver_cw p=0.548 t_pre_us=1140 t_inf_us=51358 len=122 dur_ms=983 t_end_detect_ms=250 t_end_to_label_us=56168
+1796485259.873 G pred=16 name=circle_ver_cw p=0.446 t_pre_us=1131 t_inf_us=51414 len=159 dur_ms=1289 t_end_detect_ms=250 t_end_to_label_us=55616
+1796485289.335 TEACHMODE cls=17 name=circle_ver_ccw perform 5 times
+1796485297.802 TEACHING cls=17 example=1/5 len=132 dur_ms=1065 rc=1
+1796485304.987 TEACHING cls=17 example=2/5 len=140 dur_ms=1131 rc=2
+1796485306.991 TEACHING cls=17 example=3/5 len=155 dur_ms=1255 rc=3
+1796485310.224 TEACHING cls=17 example=4/5 len=145 dur_ms=1173 rc=4
+1796485312.187 TEACHING cls=17 example=5/5 len=138 dur_ms=1114 rc=5
+1796485349.145 TRAINED cls=17 name=circle_ver_ccw rc=0 total_ms=37188.4 prefix_ms=9486.0 fwd_bwd_ms=26949.8 update_ms=152.2 insert_ms=189.1 loss=0.3203 buffer=580 cls_entries=5
+1796485349.150 MEM {"tag":"after_train","ram_total":262144,"data_bss":241048,"heap_peak":4712,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6672,"isr_stack":1024,"free_now":15360}
+1796485375.086 G pred=17 name=circle_ver_ccw p=0.596 t_pre_us=1131 t_inf_us=51241 len=160 dur_ms=1298 t_end_detect_ms=250 t_end_to_label_us=57500
+1796485379.827 G pred=16 name=circle_ver_cw p=0.285 t_pre_us=1145 t_inf_us=51428 len=175 dur_ms=1421 t_end_detect_ms=250 t_end_to_label_us=56496
+1796485381.806 G pred=17 name=circle_ver_ccw p=0.770 t_pre_us=1143 t_inf_us=51519 len=79 dur_ms=627 t_end_detect_ms=250 t_end_to_label_us=56021
+1796485394.860 G pred=17 name=circle_ver_ccw p=0.776 t_pre_us=1136 t_inf_us=51337 len=221 dur_ms=1801 t_end_detect_ms=250 t_end_to_label_us=56898
+1796485397.167 TEACHMODE cls=18 name=twist_cw perform 5 times
+1796485400.662 TEACHING cls=18 example=1/5 len=28 dur_ms=206 rc=1
+1796485402.421 TEACHING cls=18 example=2/5 len=126 dur_ms=1015 rc=2
+1796485403.941 TEACHING cls=18 example=3/5 len=96 dur_ms=768 rc=3
+1796485405.524 TEACHING cls=18 example=4/5 len=104 dur_ms=834 rc=4
+1796485407.077 TEACHING cls=18 example=5/5 len=99 dur_ms=793 rc=5
+1796485443.992 TRAINED cls=18 name=twist_cw rc=0 total_ms=37140.1 prefix_ms=9493.5 fwd_bwd_ms=26889.5 update_ms=152.0 insert_ms=189.8 loss=0.6432 buffer=585 cls_entries=5
+1796485444.008 MEM {"tag":"after_train","ram_total":262144,"data_bss":241048,"heap_peak":4712,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6672,"isr_stack":1024,"free_now":15360}
+1796485449.212 SEGREJECT len=45 dur_ms=82 (too short)
+1796485450.559 G pred=3 name=swipe_down p=0.578 t_pre_us=1131 t_inf_us=51550 len=66 dur_ms=520 t_end_detect_ms=250 t_end_to_label_us=56503
+1796485453.035 G pred=10 name=poke_up p=0.363 t_pre_us=1136 t_inf_us=51431 len=101 dur_ms=809 t_end_detect_ms=250 t_end_to_label_us=55509
+1796485457.797 G pred=18 name=twist_cw p=0.687 t_pre_us=1114 t_inf_us=51308 len=127 dur_ms=1023 t_end_detect_ms=250 t_end_to_label_us=55837
+1796485463.694 G pred=18 name=twist_cw p=0.681 t_pre_us=1157 t_inf_us=51457 len=109 dur_ms=876 t_end_detect_ms=250 t_end_to_label_us=56026
+1796485470.073 TEACHMODE cls=19 name=twist_ccw perform 5 times
+1796485475.998 TEACHING cls=19 example=1/5 len=172 dur_ms=1394 rc=1
+1796485478.205 TEACHING cls=19 example=2/5 len=123 dur_ms=991 rc=2
+1796485480.267 TEACHING cls=19 example=3/5 len=128 dur_ms=1032 rc=3
+1796485482.344 TEACHING cls=19 example=4/5 len=140 dur_ms=1131 rc=4
+1796485484.095 TEACHING cls=19 example=5/5 len=126 dur_ms=1016 rc=5
+1796485521.139 TRAINED cls=19 name=twist_ccw rc=0 total_ms=37247.3 prefix_ms=9493.2 fwd_bwd_ms=26996.2 update_ms=152.6 insert_ms=189.2 loss=0.4502 buffer=590 cls_entries=5
+1796485521.147 MEM {"tag":"after_train","ram_total":262144,"data_bss":241048,"heap_peak":4712,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6672,"isr_stack":1024,"free_now":15360}
+1796485525.618 G pred=19 name=twist_ccw p=0.576 t_pre_us=1138 t_inf_us=51323 len=118 dur_ms=950 t_end_detect_ms=250 t_end_to_label_us=56333
+1796485528.624 G pred=19 name=twist_ccw p=0.623 t_pre_us=1124 t_inf_us=51386 len=142 dur_ms=1147 t_end_detect_ms=250 t_end_to_label_us=56357
+1796485532.440 G pred=19 name=twist_ccw p=0.555 t_pre_us=1125 t_inf_us=51468 len=135 dur_ms=1089 t_end_detect_ms=250 t_end_to_label_us=55803
+1796485538.734 G pred=19 name=twist_ccw p=0.680 t_pre_us=1126 t_inf_us=51446 len=112 dur_ms=900 t_end_detect_ms=250 t_end_to_label_us=56184
+1796485549.526 G pred=17 name=circle_ver_ccw p=0.234 t_pre_us=1145 t_inf_us=51291 len=60 dur_ms=470 t_end_detect_ms=250 t_end_to_label_us=55515
+1796485555.057 G pred=17 name=circle_ver_ccw p=0.247 t_pre_us=1156 t_inf_us=51416 len=53 dur_ms=413 t_end_detect_ms=250 t_end_to_label_us=56284
+1796485560.536 G pred=17 name=circle_ver_ccw p=0.401 t_pre_us=1134 t_inf_us=51446 len=70 dur_ms=553 t_end_detect_ms=250 t_end_to_label_us=56379
+1796485566.206 G pred=17 name=circle_ver_ccw p=0.305 t_pre_us=1160 t_inf_us=51410 len=77 dur_ms=611 t_end_detect_ms=250 t_end_to_label_us=56541
+1796485573.283 G pred=16 name=circle_ver_cw p=0.398 t_pre_us=1167 t_inf_us=51272 len=106 dur_ms=850 t_end_detect_ms=250 t_end_to_label_us=56716
+1796485579.207 G pred=14 name=circle_hor_cw p=0.334 t_pre_us=1132 t_inf_us=51410 len=102 dur_ms=817 t_end_detect_ms=250 t_end_to_label_us=55922
+1796485585.346 G pred=18 name=twist_cw p=0.426 t_pre_us=1131 t_inf_us=51399 len=138 dur_ms=1115 t_end_detect_ms=250 t_end_to_label_us=56369
+1796485588.405 G pred=17 name=circle_ver_ccw p=0.651 t_pre_us=1155 t_inf_us=51459 len=76 dur_ms=602 t_end_detect_ms=250 t_end_to_label_us=55592
+1796485591.365 G pred=17 name=circle_ver_ccw p=0.625 t_pre_us=1137 t_inf_us=51353 len=157 dur_ms=1271 t_end_detect_ms=250 t_end_to_label_us=58274
+1796485592.705 G pred=17 name=circle_ver_ccw p=0.292 t_pre_us=1126 t_inf_us=51474 len=36 dur_ms=272 t_end_detect_ms=250 t_end_to_label_us=56734
+1796485595.405 G pred=18 name=twist_cw p=0.345 t_pre_us=1127 t_inf_us=51193 len=140 dur_ms=1131 t_end_detect_ms=250 t_end_to_label_us=56064
+1796485596.978 G pred=7 name=swipe_downleft p=0.185 t_pre_us=1134 t_inf_us=51374 len=74 dur_ms=586 t_end_detect_ms=250 t_end_to_label_us=56335
+1796485599.738 G pred=19 name=twist_ccw p=0.314 t_pre_us=1149 t_inf_us=51412 len=166 dur_ms=1346 t_end_detect_ms=250 t_end_to_label_us=57261
+1796485600.971 G pred=18 name=twist_cw p=0.313 t_pre_us=1129 t_inf_us=51360 len=61 dur_ms=479 t_end_detect_ms=250 t_end_to_label_us=56422
+1796485607.308 G pred=18 name=twist_cw p=0.479 t_pre_us=1157 t_inf_us=51445 len=131 dur_ms=1056 t_end_detect_ms=250 t_end_to_label_us=56359
+1796485612.522 G pred=3 name=swipe_down p=0.312 t_pre_us=1128 t_inf_us=51476 len=54 dur_ms=421 t_end_detect_ms=250 t_end_to_label_us=55482
+1796485614.962 G pred=19 name=twist_ccw p=0.358 t_pre_us=1140 t_inf_us=51611 len=73 dur_ms=578 t_end_detect_ms=250 t_end_to_label_us=55789
+1796485617.640 G pred=2 name=swipe_up p=0.625 t_pre_us=1137 t_inf_us=51540 len=49 dur_ms=379 t_end_detect_ms=250 t_end_to_label_us=56256
+1796485619.251 G pred=3 name=swipe_down p=0.420 t_pre_us=1134 t_inf_us=51357 len=70 dur_ms=553 t_end_detect_ms=250 t_end_to_label_us=56350
+1796485621.728 G pred=19 name=twist_ccw p=0.427 t_pre_us=1136 t_inf_us=51325 len=84 dur_ms=669 t_end_detect_ms=250 t_end_to_label_us=55533
+1796485623.328 G pred=2 name=swipe_up p=0.221 t_pre_us=1130 t_inf_us=51242 len=106 dur_ms=850 t_end_detect_ms=250 t_end_to_label_us=56050
+1796485625.923 G pred=2 name=swipe_up p=0.413 t_pre_us=1149 t_inf_us=51322 len=53 dur_ms=412 t_end_detect_ms=250 t_end_to_label_us=56555
+1796485627.321 G pred=17 name=circle_ver_ccw p=0.285 t_pre_us=1125 t_inf_us=51437 len=64 dur_ms=503 t_end_detect_ms=250 t_end_to_label_us=57874
+1796485629.584 MEM {"tag":"now","ram_total":262144,"data_bss":241048,"heap_peak":4712,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6672,"isr_stack":1024,"free_now":15360}
+1796485629.606 PLAN {"rc":0,"budget":175104,"params_w":22544,"params_g":22544,"params_v":22544,"acts":6176,"new_raw":3072,"replay":98122,"used":175002,"entry_bytes":131,"capacity":749,"filled":560,"n_trainable":5636,"latent_n":256,"required_min":76880}

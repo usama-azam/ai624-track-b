@@ -1,0 +1,88 @@
+{
+ "time": "2026-12-05 13:55:12",
+ "info": {
+  "model": "explore_mcucoder_D2",
+  "streaming": 1,
+  "N": 12,
+  "bits": 5,
+  "lat_h": 18,
+  "lat_w": 22,
+  "chan_bytes": 248,
+  "layers": 3,
+  "enc_macs": 18120960,
+  "ring_bytes": 11792,
+  "k": 12,
+  "budget": 0,
+  "bw": 0,
+  "mtu": 23,
+  "ble": 1,
+  "ble_connected": 0
+ },
+ "mem": {
+  "tag": "now",
+  "ram_total": 262144,
+  "data_bss": 149728,
+  "heap_peak": 30496,
+  "heap_in_use": 26144,
+  "main_stack_size": 32768,
+  "main_stack_peak": 4476,
+  "isr_stack": 1024,
+  "free_now": 80896
+ },
+ "profile": [
+  {
+   "kernel": "fast",
+   "icache": 1,
+   "cpu_hz": 64000000,
+   "capture_us": 309828,
+   "encode_us": 3555573,
+   "layer0_us": 3095105,
+   "layer1_us": 355157,
+   "layer2_us": 105133,
+   "codes_us": 995,
+   "pack_all_us": 8090,
+   "payload_all": 2976,
+   "macs": 18120960,
+   "cycles_per_mac": 12.558
+  },
+  {
+   "kernel": "fast",
+   "icache": 1,
+   "cpu_hz": 64000000,
+   "capture_us": 253717,
+   "encode_us": 3602982,
+   "layer0_us": 3130740,
+   "layer1_us": 359861,
+   "layer2_us": 112176,
+   "codes_us": 947,
+   "pack_all_us": 11992,
+   "payload_all": 2976,
+   "macs": 18120960,
+   "cycles_per_mac": 12.725
+  },
+  {
+   "kernel": "fast",
+   "icache": 0,
+   "cpu_hz": 64000000,
+   "capture_us": 614057,
+   "encode_us": 4320125,
+   "layer0_us": 3736976,
+   "layer1_us": 448331,
+   "layer2_us": 134594,
+   "codes_us": 5293,
+   "pack_all_us": 13402,
+   "payload_all": 2976,
+   "macs": 18120960,
+   "cycles_per_mac": 15.258
+  }
+ ],
+ "agreement": [
+  {
+   "frame": 0,
+   "codes": 4752,
+   "identical": 4752,
+   "max_abs_diff": 0,
+   "payload_bytes": 2976
+  }
+ ]
+}
