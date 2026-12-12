@@ -1,0 +1,5 @@
+1796458550.544 OK
+1796458550.547 OK
+1796458550.563 INFO {"model":"wide_qat","parse":0,"n_conv":4,"C":6,"T":64,"n_base":14,"n_pool":560,"blob":228540,"learner":1,"budget":175104,"split":3,"bits":4,"policy":2,"evict":1,"steps":60,"lr":0.001000,"imu_hz":119.00,"axis":[1,3,2,3,1,-2],"seg":[1.20,0.60,3,15],"known":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+1796458573.488 CFGDONE us=22072987
+1796458573.500 PLAN {"rc":0,"budget":175104,"params_w":22544,"params_g":22544,"params_v":22544,"acts":6176,"new_raw":3072,"replay":98122,"used":175002,"entry_bytes":131,"capacity":749,"filled":560,"n_trainable":5636,"latent_n":256,"required_min":76880}

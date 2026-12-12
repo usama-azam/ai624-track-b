@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1 gesture hold guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday lab guide: calm, exact, for students about to perform gestures
+   IDEA the TinyML kit itself on a bench, replaying real 6DMG recordings
+   PICTURE a 3D stage: the kit in a hand, moving along a real recorded path, axes attached to the board
+   COLOUR shield blue stage #0f2c6e, Arduino teal #00979d, coral #ff6f59 for "right" and for mistakes, white page
+   TYPE Barlow 700 for titles, Inter for text
+   LAYOUT title across the top; stage left 2/3, gesture panel right 1/3; phone: title, stage, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1222);--ink:light-dark(#0d1730,#e8eefc);--mute:light-dark(#4a5672,#a6b3d1);--line:light-dark(#d9e0ee,#26324f);--card:light-dark(#f3f6fb,#121c33);--teal:#00979d;--coral:#ff6f59;--green:#2fbf71;--sky:#5ab8ff;--stage:#0f2c6e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Barlow,Inter,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:20px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:68ch;color:var(--mute);margin:10px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.rules b{color:var(--teal)}
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:20px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:radial-gradient(120% 90% at 50% 0%,#1d4aa8,var(--stage) 70%);border-radius:14px;overflow:hidden;min-height:clamp(360px,58vh,620px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;color:#fff}
+.hud .name{font:700 clamp(22px,3vw,30px) Barlow,sans-serif;letter-spacing:-.01em}
+.phase{font-size:14px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);align-self:start;white-space:nowrap}
+.phase.move{background:var(--teal)}
+.warn{position:absolute;left:12px;right:12px;bottom:66px;background:var(--coral);color:#1a0d0a;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:600;display:none}
+.wrong .warn{display:block}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:rgba(5,16,45,.72);color:#fff}
+.bar button,.chips button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;cursor:pointer}
+.bar button[aria-pressed=true]{background:#fff;color:var(--stage)}
+.bar button.bad[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#1a0d0a}
+.bar button:focus-visible,.chips button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.prog{flex:1 1 120px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}
+.panel{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border-color:var(--line);color:var(--ink);font-size:14px;min-height:40px;padding:0 10px}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grp{font-size:13px;color:var(--mute);margin-top:10px}
+.how{font-size:16px;margin:6px 0 8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.facts div{border-top:1px solid var(--line);padding-top:6px}
+.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:0;font-weight:600;white-space:nowrap}
+.fig{position:relative;height:210px;margin-top:6px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle;background:var(--c)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.ok{color:var(--green);font-weight:600}td.no{color:var(--coral);font-weight:600}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Hold the kit like a TV remote, USB cable toward your wrist</h1>
+      <p class="lead">Our IMU map (<code>AXIS 1 3 2 3 1 -2</code>) was measured in this hold. Turn the kit around and the board's right becomes your left, which is exactly the "I swiped right, it said left" problem. Every motion below is a real 6DMG recording replayed on the kit.</p>
+    </div>
+    <ul class="rules">
+      <li><b>1</b> chips and camera facing the ceiling</li>
+      <li><b>2</b> USB cable toward your wrist</li>
+      <li><b>3</b> far edge points at the screen</li>
+      <li><b>4</b> hold still 1 s before and after</li>
+    </ul>
+  </div>
+  <div class="main">
+    <div class="stage" id="stage">
+      <div class="load" id="load">Loading 3D view and recordings...</div>
+      <div class="hud"><div class="name" id="hname">swipe right</div><div class="phase" id="phase">hold still</div></div>
+      <div class="warn" id="warn">Wrong hold: USB points forward. The board's RIGHT arrow now points to your LEFT, so a right swipe reads as a left swipe.</div>
+      <div class="bar">
+        <button id="play" aria-pressed="true">Pause</button>
+        <button id="slow" aria-pressed="false">Slow 0.4x</button>
+        <button id="bad" class="bad" aria-pressed="false">Wrong hold</button>
+        <button id="view">Reset view</button>
+        <div class="prog"><i id="prog"></i></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="box">
+        <h3>Pick a gesture</h3>
+        <div class="grp">Pre-trained (Week 1 tests, base 14)</div>
+        <div class="chips" id="base"></div>
+        <div class="grp">Taught on the device (Week 2, in this order)</div>
+        <div class="chips" id="taught"></div>
+      </div>
+      <div class="box">
+        <h3 id="gname">swipe right</h3>
+        <p class="how" id="how"></p>
+        <dl class="facts" id="facts"></dl>
+      </div>
+      <div class="box">
+        <h3>What the sensor should see</h3>
+        <div class="fig"><svg id="sig" aria-label="acceleration and rotation of the recording"></svg></div>
+        <div class="key"><span style="--c:var(--coral)">right (acc x)</span><span style="--c:var(--green)">up (acc y)</span><span style="--c:var(--sky)">back (acc z)</span></div>
+        <div class="key"><span style="--c:var(--coral)">yaw</span><span style="--c:var(--green)">pitch</span><span style="--c:var(--sky)">roll</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap cols">
+  <div>
+    <h2>The hold, step by step</h2>
+    <ol class="steps">
+      <li>Pick up the assembled kit (Nano on the TinyML shield) with the <b>Nano's components and the camera facing up</b>.</li>
+      <li>Turn it so the <b>Micro-USB socket is at your end</b> and the cable runs back along your wrist. In this hold the camera is on your <b>left</b>, the Nano and push button on your <b>right</b>.</li>
+      <li>Point the far edge at the screen, level or tipped up a little. The dataset users started about 12° nose-up, as if pointing at a TV.</li>
+      <li>Keep the same hold for every gesture, including teaching. Only the horizontal circles start with the kit tipped up steeply (about 75°), because that is how the 6DMG users drew them.</li>
+      <li>Hold still for about 1 s before and after each gesture. The board ends a gesture after 0.13 s of stillness and rejects anything over 2.5 s.</li>
+    </ol>
+    <p class="small">Check your own hold in about two minutes: <code>python check_axis_live.py --apply</code> (in <code>B1_teach_a_gesture/python</code>). It measures right and up from your swipes and corrects the map if your hold differs.</p>
+  </div>
+  <div>
+    <h2>Why the hold changes the answer</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Hold</th><th>Board's "right"</th><th>Board's "forward"</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>USB to wrist, chips up</td><td>your right</td><td>away from you</td><td class="ok">matches the map</td></tr>
+        <tr><td>USB forward, chips up</td><td>your left</td><td>toward you</td><td class="no">right and left swap, pokes reverse</td></tr>
+        <tr><td>USB to wrist, chips down</td><td>your left</td><td>away from you</td><td class="no">right/left and up/down swap</td></tr>
+        <tr><td>USB to your side</td><td>forward or back</td><td>sideways</td><td class="no">swipes read as pokes</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Checked 2026-12-05 against the dataset's tracked position: swipe_right moves +0.49 m along x with acc.x positive first and yaw −2.6 rad/s; swipe_up moves +0.43 m along y with pitch +2.4 rad/s. The 2026-11-21 pose calibration in this hold put gravity on board +z, nose-up on −y and a clockwise twist on −x, all consistent with the map.</p>
+  </div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const TIPS={
+ swipe_right:"One smooth sweep about 50 cm to the right. The far edge turns a little toward the right as you go, like moving a TV pointer.",
+ swipe_left:"One smooth sweep about 45 cm to the left, the far edge turning a little left.",
+ swipe_up:"Sweep about 35 cm straight up; the far edge tips up as you rise.",
+ swipe_down:"Sweep about 40 cm straight down; the far edge tips down.",
+ swipe_upright:"Diagonal sweep up and to the right, about 30 cm each way.",
+ swipe_upleft:"Diagonal sweep up and to the left.",
+ swipe_downright:"Diagonal sweep down and to the right.",
+ swipe_downleft:"Diagonal sweep down and to the left.",
+ poke_right:"Jab about 40 cm to the right and come straight back to the start.",
+ poke_left:"Jab about 40 cm to the left and straight back.",
+ poke_up:"Jab about 45 cm up and straight back down.",
+ poke_down:"Jab about 45 cm down and straight back up.",
+ v_shape:"Draw a V facing the screen: down to the right, then up to the right.",
+ x_shape:"Draw an X: one diagonal stroke, lift back, then the other diagonal.",
+ circle_hor_cw:"Tip the kit up steeply (far edge toward the ceiling) and stir a flat circle, clockwise seen from above, about 50 cm wide.",
+ circle_hor_ccw:"Same upright stir, anticlockwise seen from above.",
+ circle_ver_cw:"Draw a circle on an imaginary wall in front of you, clockwise as you see it, about 50 cm wide.",
+ circle_ver_ccw:"Circle on the wall in front of you, anticlockwise.",
+ twist_cw:"Without moving your arm, turn your wrist sharply about 90° clockwise (as seen from behind the kit) and back.",
+ twist_ccw:"The mirror: a sharp ~90° anticlockwise wrist turn and back."};
+const PAD=40, $=id=>document.getElementById(id);
+let G=[], cur=0, f=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, speed=1, wrong=false;
+if(!playing){$('play').textContent='Play';$('play').setAttribute('aria-pressed','false')}
+const nice=s=>s.replace(/_/g,' ').replace('hor ','horizontal ').replace('ver ','vertical ').replace(' cw',' clockwise').replace(' ccw',' anticlockwise');
+
+// ---------- 3D scene
+const stage=$('stage'), R3=new THREE.WebGLRenderer({antialias:true,alpha:true});R3.setClearColor(0x000000,0);
+R3.setPixelRatio(Math.min(devicePixelRatio,2)); stage.prepend(R3.domElement);
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,1,0.01,20);
+const ctl=new THREE.OrbitControls(cam,R3.domElement); ctl.enableDamping=true;ctl.enableZoom=false;ctl.enablePan=false;
+const home=()=>{cam.position.set(0.30,0.34,0.95);ctl.target.set(0.03,-0.02,-0.12);ctl.update()}; home();
+scene.add(new THREE.HemisphereLight(0xdfe9ff,0x1a2a55,0.9));
+const sun=new THREE.DirectionalLight(0xffffff,0.9); sun.position.set(0.6,1.5,0.8); scene.add(sun);
+const grid=new THREE.GridHelper(4,32,0x4f74c8,0x2a4a95); grid.position.y=-0.55; scene.add(grid);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.05},o));
+const box=(w,h,d,m,x,y,z,p)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);p.add(b);return b};
+function label(text,color){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');
+ g.font='700 34px Barlow, Inter, sans-serif';g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,32);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(0.16,0.04,1);return s}
+// the screen the 6DMG users pointed at
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.9,0.5),M(0x081230,{emissive:0x061028,transparent:true,opacity:.85}));scr.position.set(0,0.12,-2.2);scene.add(scr);
+const sl=label('screen',"#9fb6ea");sl.position.set(0,0.44,-2.2);sl.scale.set(0.24,0.06,1);scene.add(sl);
+// body = Wii-remote frame (x right, y up, z back); kit = TinyML kit placed in it, S = display scale
+const body=new THREE.Group(), kit=new THREE.Group(), S=2.0; scene.add(body); body.add(kit); kit.scale.setScalar(S);
+box(0.075,0.003,0.055,M(0x1c46b0),0,0,0,kit);                               // shield
+box(0.018,0.004,0.045,M(0x0b7f86),0.022,0.0045,0,kit);                      // Nano
+box(0.008,0.003,0.006,M(0xc9ced8,{metalness:.8,roughness:.3}),0.022,0.008,0.024,kit);  // Micro-USB at your end
+box(0.010,0.002,0.012,M(0xd6dbe3,{metalness:.7,roughness:.35}),0.022,0.0075,-0.012,kit); // u-blox module
+for(const x of [0.0145,0.0295])for(let i=0;i<15;i++)box(0.0018,0.002,0.0018,M(0x222222),x,0.0075,-0.02+i*0.00285,kit);
+box(0.03,0.003,0.03,M(0x1f8a3a),-0.018,0.006,0,kit);                        // camera board
+const lens=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,0.006,20),M(0x111111));lens.position.set(-0.018,0.01,0);kit.add(lens);
+for(const z of [0.024,-0.024])for(const x of [-0.03,-0.015,0])box(0.009,0.005,0.006,M(0xf2f2f2),x,0.004,z,kit); // Grove sockets
+box(0.007,0.006,0.007,M(0x111111),0.034,0.004,0.002,kit);                   // push button
+box(0.007,0.007,0.010,M(0x23a34a),0.033,0.004,-0.02,kit);                   // terminal block
+const cable=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.022,0.008,0.027),new THREE.Vector3(0.024,0.004,0.06),new THREE.Vector3(0.02,-0.02,0.12),new THREE.Vector3(0.012,-0.05,0.2)]),24,0.002,8),M(0x2a2a2a));kit.add(cable);
+// your hand under the kit: it stays put, only the kit turns in "wrong hold"
+const skin=M(0xc99a78,{roughness:.8});
+const palm=box(0.06*S,0.012*S,0.035*S,skin,0.008*S,-0.011*S,0.035*S,body);
+
+// axes fixed to the BOARD: what the firmware calls right / up / forward
+const ax=new THREE.Group();kit.add(ax);
+const arrow=(d,c,t)=>{const a=new THREE.ArrowHelper(new THREE.Vector3(...d),new THREE.Vector3(0,0.012,0),0.07,c,0.016,0.01);ax.add(a);const l=label(t,'#'+c.toString(16).padStart(6,'0'));l.position.set(d[0]*0.085,0.012+d[1]*0.085,d[2]*0.085);l.scale.set(0.07,0.0175,1);ax.add(l);return l};
+const lr=arrow([1,0,0],0xff6f59,'RIGHT');arrow([0,1,0],0x2fbf71,'UP');arrow([0,0,-1],0x5ab8ff,'FORWARD');
+// path of the recording
+let trail=null; const dot=new THREE.Mesh(new THREE.SphereGeometry(0.012,16,12),M(0xffffff,{emissive:0x00979d}));scene.add(dot);
+function setTrail(g){if(trail)scene.remove(trail);const pts=g.pos.map(p=>new THREE.Vector3(...p));
+ trail=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x00d1d8}));scene.add(trail);dot.position.copy(pts[0])}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro3=new ResizeObserver(size);ro3.observe(stage);
+
+// ---------- panel
+function chips(el,ids){el.innerHTML='';for(const i of ids){const b=document.createElement('button');b.textContent=nice(G[i].name);b.dataset.i=i;
+ b.onclick=()=>pick(i);el.appendChild(b)}}
+function pick(i){cur=i;f=0;const g=G[i];
+ document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+ $('hname').textContent=$('gname').textContent=nice(g.name);$('how').textContent=TIPS[g.name]||'';
+ const span=Math.max(...[0,1,2].map(k=>Math.max(...g.pos.map(p=>p[k]))-Math.min(...g.pos.map(p=>p[k]))));
+ const q=g.quat[0],fy=2*(q[0]*q[1]-q[2]*q[3]),pitch=Math.round(Math.asin(Math.max(-1,Math.min(1,fy)))*180/Math.PI);
+ const facts=[['duration',g.dur.toFixed(2)+' s'],['largest reach',Math.round(span*100)+' cm'],['start tilt',(pitch>0?'+':'')+pitch+'°'],['recording',g.user+' trial '+g.trial],['samples',g.n+' at 60 Hz'],['class id',String(g.id)]];
+ const dl=$('facts');dl.innerHTML='';for(const [k,v] of facts){const d=document.createElement('div');const t=document.createElement('dt');t.textContent=k;const dd=document.createElement('dd');dd.textContent=v;d.append(t,dd);dl.appendChild(d)}
+ setTrail(g);drawSig()}
+const sig=$('sig');
+function drawSig(){if(!G.length)return;const g=G[cur],W=sig.clientWidth,H=sig.clientHeight,ml=34,mr=6,h2=(H-24)/2;
+ const n=g.n+2*PAD,X=i=>ml+(W-ml-mr)*(i+PAD)/(n-1);
+ const path=(arr,k,y0,lim)=>arr.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+(y0+h2/2-Math.max(-1,Math.min(1,v[k]/lim))*h2/2).toFixed(1)).join('');
+ const cols=['var(--coral)','var(--green)','var(--sky)'];let s='';
+ [[g.acc,2.5,'acc g',4],[g.gyro,6,'rad/s',h2+20]].forEach(([a,lim,u,y0])=>{
+  s+=`<line x1="${ml}" x2="${W-mr}" y1="${y0+h2/2}" y2="${y0+h2/2}" stroke="var(--line)"/><text x="0" y="${y0+12}">${u}</text><text x="0" y="${y0+h2/2+4}">0</text>`;
+  for(let k=0;k<3;k++)s+=`<path d="${path(a,k,y0,lim)}" fill="none" stroke="${cols[k]}" stroke-width="1.8"/>`});
+ s+=`<line id="cur" x1="0" x2="0" y1="2" y2="${H-2}" stroke="var(--ink)" stroke-width="1.5" opacity=".6"/>`;sig.innerHTML=s}
+const roS=new ResizeObserver(drawSig);roS.observe(sig);
+
+// ---------- controls
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';$('play').setAttribute('aria-pressed',String(playing))};
+$('slow').onclick=()=>{speed=speed===1?0.4:1;$('slow').setAttribute('aria-pressed',String(speed!==1))};
+$('bad').onclick=()=>{wrong=!wrong;kit.rotation.y=wrong?Math.PI:0;stage.classList.toggle('wrong',wrong);$('bad').setAttribute('aria-pressed',String(wrong))};
+$('view').onclick=home;
+
+// ---------- loop
+let last=performance.now();
+function tick(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+ if(G.length){const g=G[cur],n=g.n+2*PAD;if(playing)f=(f+dt*60*speed)%n;
+  const i=Math.max(0,Math.min(g.n-1,Math.floor(f)-PAD)),p=g.pos[i],q=g.quat[i];
+  body.position.set(p[0],p[1],p[2]);body.quaternion.set(q[1],q[2],q[3],q[0]);dot.position.set(p[0],p[1],p[2]);
+  const moving=f>=PAD&&f<PAD+g.n;$('phase').textContent=moving?'move':'hold still';$('phase').className='phase'+(moving?' move':'');
+  $('prog').style.width=(100*f/n).toFixed(1)+'%';const c=document.getElementById('cur');
+  if(c){const W=sig.clientWidth,x=34+(W-40)*f/(n-1);c.setAttribute('x1',x);c.setAttribute('x2',x)}}
+ ctl.update();R3.render(scene,cam);requestAnimationFrame(tick)}
+
+fetch('gestures.json').then(r=>r.json()).then(d=>{G=d;$('load').remove();
+ chips($('base'),G.filter(g=>g.id<14).map(g=>g.id));chips($('taught'),[14,15,16,17,18,19]);pick(0);size();requestAnimationFrame(tick)})
+ .catch(e=>{$('load').textContent='Could not load the recordings: '+e.message});
+}
+</script>
+</body>
+</html>

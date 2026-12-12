@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1 motion guide 3D: all 20 gestures</title>
+<style>
+*{box-sizing:border-box}:root{color-scheme:only light}body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:#15203a;background:#fff}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 24px}h1{margin:0;font-size:30px}h2{margin:22px 0 8px;font-size:22px}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}.rules li{background:#f1f5fb;border:1px solid #d9e0ee;border-radius:8px;padding:6px 10px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips button{font:600 14px inherit;padding:7px 10px;border-radius:8px;border:1px solid #c9d3e6;background:#fff;cursor:pointer}
+.chips button.on{background:#00979d;color:#fff;border-color:#00979d}.grp{font-size:13px;color:#5a6680;margin-top:6px}
+.stage{display:grid;grid-template-columns:1fr 330px;gap:14px;margin-top:10px}
+.scene{position:relative;background:#0d1b3d;border-radius:14px;overflow:hidden}
+#c{width:100%;height:600px;display:block;cursor:grab;touch-action:none}#c:active{cursor:grabbing}
+.cams{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.cams button{font:600 13px inherit;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.cams button.on{background:#2fd3c9;color:#0d1b3d;border-color:#2fd3c9}
+.hint{position:absolute;right:12px;bottom:12px;color:rgba(255,255,255,.6);font-size:12px}
+.side{display:flex;flex-direction:column;gap:10px}
+.big{font-size:30px;font-weight:700;text-align:center;padding:8px;border-radius:12px;background:#f1f5fb}
+.big.go{background:#00979d;color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns button{flex:1;font:600 15px inherit;padding:10px 12px;border-radius:10px;border:1px solid #00979d;background:#00979d;color:#fff;cursor:pointer}
+.btns button.alt{background:#fff;color:#00979d}
+.bar{height:8px;background:#e5eaf3;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#00979d}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.facts div{background:#f1f5fb;border-radius:8px;padding:6px 9px}.facts small{display:block;color:#5a6680;font-size:12px}.facts span{font-weight:700;font-size:16px}
+.live{background:#0d1b3d;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px}.live b{color:#2fd3c9}
+ol{margin:0;padding-left:22px}ol li{margin-bottom:5px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e1e6ef;vertical-align:top}th{color:#5a6680}
+.legend{font-size:13px;color:#5a6680}
+@media(max-width:1000px){.stage{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>B1 motion guide in 3D: how to perform all 20 gestures</h1>
+<p style="margin:4px 0">Each animation replays a real recording from the 6DMG dataset (optical tracker), at the dataset's typical speed. You stand where the figure stands, facing the screen. <b>Drag the scene to look from any side</b>, scroll to zoom.</p>
+<ul class="rules">
+<li><b>Hold:</b> chips up, USB cable toward your wrist, far end (orange) pointing at the screen</li>
+<li><b>Still</b> for 1 s before and after every gesture</li>
+<li><b>Fast and big:</b> whole arm, about 40–55 cm, under 1 s for swipes</li>
+<li><b>No pauses inside a gesture:</b> the board ends a gesture after 0.25 s of stillness</li>
+<li><b>Twists:</b> turn the wrist <b>and come straight back</b> in one flick</li>
+</ul>
+<div class="grp">Base gestures (pre-trained, 14)</div><div class="chips" id="base"></div>
+<div class="grp">Taught on the board (in this order)</div><div class="chips" id="taught"></div>
+<div class="stage">
+ <div class="scene"><canvas id="c"></canvas>
+  <div class="cams" id="cams"></div>
+  <div class="hint">drag = rotate · scroll = zoom</div></div>
+ <div class="side">
+  <div class="big" id="phase">hold still</div>
+  <div class="btns"><button id="practice">Practice 3-2-1</button><button id="slow" class="alt">Slow: off</button></div>
+  <div class="btns"><button id="pause" class="alt">Pause</button><button id="trail" class="alt">Ghost kits: on</button></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="live" id="live"></div>
+  <div class="facts" id="facts"></div>
+ </div>
+</div>
+<h2 id="gname"></h2><ol id="how"></ol>
+<p class="legend">Green ball = start, red ball = end, arrows = direction of travel. Bright line = path so far. The kit: teal top = chips side (up), orange end and orange pointer = the nose that points at the screen. Faint kits = where the kit was at regular moments (shows the wrist turning). The dial shows the wrist roll as you see it from behind your own hand. Floor squares are 20 cm. The first ~20 % of each recording is the slow start after the dataset user pressed the button. Source: 6DMG raw recordings of the 14 pre-training users; built by build_motion_guide.py.</p>
+<h2>Cheat sheet (all 20)</h2><table id="sheet"><thead><tr><th>Gesture</th><th>Do this</th><th>Time</th><th>Size (W×H×D cm)</th><th>Peak wrist turn</th></tr></thead><tbody></tbody></table>
+</div>
+<script>
+const G=/*__DATA__*/null;
+const pretty=n=>n.replace(/_/g,' ').replace('hor','horizontal').replace('ver','vertical').replace(' cw',' clockwise').replace(' ccw',' anticlockwise');
+function turnText(g){const [p,y,r]=g.turn,a=[];if(Math.abs(y)>25)a.push(`nose ${y<0?'right':'left'} ${Math.abs(y)}°`);if(Math.abs(p)>25)a.push(`nose ${p>0?'up':'down'} ${Math.abs(p)}°`);if(Math.abs(r)>25)a.push(`roll ${r<0?'clockwise':'anticlockwise'} ${Math.abs(r)}°`);return a.join(', ')||'small'}
+// ---------- vector helpers (world: x right, y up, z toward the person's back; the screen is at -z) ----------
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),norm=a=>{const l=len(a)||1;return mul(a,1/l)};
+function rotvec(v,p){const th=len(v)*Math.PI/180;if(th<1e-6)return p;const k=mul(v,1/len(v)),c=Math.cos(th),s=Math.sin(th);
+ return add(add(mul(p,c),mul(cross(k,p),s)),mul(k,dot(k,p)*(1-c)))}
+// ---------- scene layout (cm) ----------
+const SH=[19,144,0],ANCHOR=[22,124,-46],L1=32,L2=32;
+let cur=0,t0=performance.now(),slow=false,countdown=0,paused=false,pauseT=0,ghosts=true,firstPerson=false;
+const cam={yaw:.35,pitch:.48,dist:185,tgt:[18,118,-46]};let userCam=false;
+const PRESETS=[['Behind you',{yaw:.35,pitch:.48,dist:185,tgt:[18,118,-46]},0],['Hand close-up',{yaw:.95,pitch:.5,dist:95,tgt:[24,124,-54]},0],['Your eyes',{yaw:.0,pitch:.38,dist:62,tgt:[14,124,-52]},1],
+ ['Right side',{yaw:Math.PI/2,pitch:.12,dist:270,tgt:[10,115,-40]},0],['From above',{yaw:0,pitch:1.45,dist:300,tgt:[10,110,-40]},0],
+ ['Facing you',{yaw:Math.PI-.3,pitch:.15,dist:150,tgt:[10,118,-30]},0]];
+const camsEl=document.getElementById('cams');
+function setPreset(i){const [n,p,fp]=PRESETS[i];Object.assign(cam,JSON.parse(JSON.stringify(p)));firstPerson=!!fp;camsEl.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',j===i))}
+PRESETS.forEach(([n,p,fp],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{userCam=true;Object.assign(cam,JSON.parse(JSON.stringify(p)));firstPerson=!!fp;
+ camsEl.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',j===i))};camsEl.appendChild(b);if(!i)b.classList.add('on')});
+// ---------- per-gesture prep ----------
+let PREP=null,FREEZE=null;
+function prep(g){const lo=[0,1,2].map(j=>Math.min(...g.pos.map(p=>p[j]))),hi=[0,1,2].map(j=>Math.max(...g.pos.map(p=>p[j])));
+ const mid=lo.map((v,j)=>(v+hi[j])/2);return{world:g.pos.map(p=>add(ANCHOR,sub(p,mid)))}}
+function interp(g,tt){const t=g.t;let k=t.findIndex(x=>x>=tt);if(k<=0)k=tt<=0?0:t.length-1;const a=Math.max(0,k-1),f=t[k]>t[a]?Math.min(1,Math.max(0,(tt-t[a])/(t[k]-t[a]))):0;
+ const L=(A,B)=>A.map((v,j)=>v+(B[j]-v)*f);return{p:L(PREP.world[a],PREP.world[k]),r:L(g.rot[a],g.rot[k]),k}}
+function kitAxes(g,r){const r0=e=>rotvec([g.pitch0,0,0],e),f=e=>rotvec(r,r0(e));return{x:f([1,0,0]),y:f([0,1,0]),z:f([0,0,1])}}
+// ---------- camera / projection ----------
+const cv=document.getElementById('c'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+window.addEventListener('resize',resize);resize();
+let E,FR,RT,UP,FOC;
+function setCam(){const c=Math.cos(cam.pitch);E=add(cam.tgt,mul([Math.sin(cam.yaw)*c,Math.sin(cam.pitch),Math.cos(cam.yaw)*c],cam.dist));
+ FR=norm(sub(cam.tgt,E));RT=norm(cross(FR,[0,1,0]));UP=cross(RT,FR);FOC=Math.min(W*1.0,H*1.25)}
+function P(p){const d=sub(p,E),z=dot(d,FR);return{x:W/2+FOC*dot(d,RT)/Math.max(z,1),y:H/2-FOC*dot(d,UP)/Math.max(z,1),z}}
+// drag / zoom
+let drag=null;cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;userCam=true;cam.yaw-=(e.clientX-drag[0])*.008;cam.pitch=Math.max(-.3,Math.min(1.5,cam.pitch+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];
+ if(firstPerson&&cam.dist<100){}camsEl.querySelectorAll('button').forEach(x=>x.classList.remove('on'))});
+cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.max(40,Math.min(600,cam.dist*(e.deltaY>0?1.1:.9)));firstPerson=cam.dist<90&&firstPerson},{passive:false});
+// ---------- drawing ----------
+let prims=[];
+const poly=(pts,fill,stroke,alpha=1)=>{const q=pts.map(P);if(q.some(v=>v.z<2))return;prims.push({z:q.reduce((s,v)=>s+v.z,0)/q.length,f:()=>{cx.globalAlpha=alpha;cx.beginPath();q.forEach((v,i)=>i?cx.lineTo(v.x,v.y):cx.moveTo(v.x,v.y));cx.closePath();if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=1;cx.stroke()}cx.globalAlpha=1}})};
+const seg=(a,b,w,col,alpha=1)=>{const A=P(a),B=P(b);if(A.z<2||B.z<2)return;prims.push({z:(A.z+B.z)/2,f:()=>{cx.globalAlpha=alpha;cx.strokeStyle=col;cx.lineCap='round';cx.lineWidth=Math.max(1,w*FOC/((A.z+B.z)/2));cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke();cx.globalAlpha=1}})};
+const ball=(c,r,col,alpha=1,ring)=>{const C=P(c);if(C.z<2)return;prims.push({z:C.z-r,f:()=>{cx.globalAlpha=alpha;cx.fillStyle=col;cx.beginPath();cx.arc(C.x,C.y,Math.max(2,r*FOC/C.z),0,7);cx.fill();if(ring){cx.strokeStyle=ring;cx.lineWidth=2;cx.stroke()}cx.globalAlpha=1}})};
+function box(c,ax,hs,cols,alpha=1){// ax={x,y,z} unit axes, hs half sizes, cols per face [+x,-x,+y,-y,+z,-z]
+ const V=(sx,sy,sz)=>add(c,add(add(mul(ax.x,sx*hs[0]),mul(ax.y,sy*hs[1])),mul(ax.z,sz*hs[2])));
+ const F=[[[1,-1,-1],[1,1,-1],[1,1,1],[1,-1,1]],[[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]],[[-1,1,-1],[-1,1,1],[1,1,1],[1,1,-1]],[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]],[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],[[-1,-1,-1],[-1,1,-1],[1,1,-1],[1,-1,-1]]];
+ const N=[ax.x,mul(ax.x,-1),ax.y,mul(ax.y,-1),ax.z,mul(ax.z,-1)];
+ F.forEach((f,i)=>{const pts=f.map(s=>V(...s)),ctr=mul(pts.reduce(add),.25);if(dot(N[i],sub(E,ctr))>0)poly(pts,cols[i],'rgba(0,0,0,.35)',alpha)})}
+const AX={x:[1,0,0],y:[0,1,0],z:[0,0,1]};
+function person(){const skin='#e8b48f',shirt='#3d6fd1',dark='#27324d';
+ box([-8,47,0],AX,[5.5,47,5.5],Array(6).fill(dark));box([8,47,0],AX,[5.5,47,5.5],Array(6).fill(dark));
+ box([0,120,0],AX,[18,26,8],[shirt,shirt,'#4b7de0',shirt,'#335fb8',shirt]);
+ if(!firstPerson){ball([0,162,0],11,skin);seg([0,146,0],[0,152,0],5,skin)}
+ seg([-19,144,0],[-23,118,2],4.5,shirt);seg([-23,118,2],[-24,94,4],4,skin)}
+function arm(hand){const d=sub(hand,SH),dl=len(d),dir=norm(d);let pole=sub([0.5,-1,0.35],mul(dir,dot([0.5,-1,0.35],dir)));pole=norm(pole);
+ const a=Math.min(dl,L1+L2)/2,h=Math.sqrt(Math.max(0,L1*L1-a*a)),el=add(add(SH,mul(dir,a)),mul(pole,h));
+ seg(SH,el,4.5,'#3d6fd1');seg(el,hand,4,'#e8b48f');ball(hand,3,'#e8b48f')}
+function kit(g,st,alpha=1,ghost=false){const A=kitAxes(g,st.r),nose=mul(A.z,-1),c=add(st.p,mul(nose,10));
+ const blue='#2c5fa8',top='#2fd3c9',noseC='#ff8a3d';box(c,A,[4,1.3,9],[blue,blue,top,'#1d3f73','#1d3f73',noseC],alpha);
+ if(!ghost){seg(add(c,mul(nose,9)),add(c,mul(nose,22)),1.2,noseC);ball(add(c,mul(nose,22)),1.6,noseC);
+  // USB stub at the back
+  box(add(c,mul(A.z,10)),A,[1.5,.8,1.2],Array(6).fill('#c9d3e6'))}}
+function floorAndScreen(){cx.lineWidth=1;for(let i=-120;i<=120;i+=20){const a=P([i,0,-200]),b=P([i,0,80]);if(a.z>2&&b.z>2){cx.strokeStyle='rgba(255,255,255,.07)';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+ for(let k=-200;k<=80;k+=20){const a=P([-120,0,k]),b=P([120,0,k]);if(a.z>2&&b.z>2){cx.strokeStyle='rgba(255,255,255,.07)';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+ if(E[2]>-200)poly([[-70,80,-210],[70,80,-210],[70,165,-210],[-70,165,-210]],'#111a2e','#5a6b8f');
+ const s=P([0,122,-210]);if(s.z>2){prims.push({z:1e9,f:()=>{}});}
+ const lab=(p,t,col='rgba(255,255,255,.55)')=>{const q=P(p);if(q.z>2){cx.fillStyle=col;cx.font='600 13px Segoe UI';cx.textAlign='center';cx.fillText(t,q.x,q.y)}};
+ return ()=>{lab([0,122,-209],'SCREEN','rgba(255,255,255,.75)');lab([-110,0,-60],'LEFT');lab([110,0,-60],'RIGHT');lab([0,0,-195],'FORWARD');lab([0,0,70],'BACK')}}
+function arrowsOnPath(world,upto){const n=world.length;for(let i=Math.floor(n*.12);i<n-2;i+=Math.max(3,Math.floor(n/9))){const a=P(world[i]),b=P(world[i+2]);if(a.z<2||b.z<2)continue;
+ const ang=Math.atan2(b.y-a.y,b.x-a.x),done=i<=upto;prims.push({z:a.z-.5,f:()=>{cx.save();cx.translate(b.x,b.y);cx.rotate(ang);cx.fillStyle=done?'#2fd3c9':'rgba(255,255,255,.55)';cx.beginPath();cx.moveTo(8,0);cx.lineTo(-6,-6);cx.lineTo(-6,6);cx.closePath();cx.fill();cx.restore()}})}}
+function dial(roll){const R=46,x0=W-70,y0=72;cx.save();cx.translate(x0,y0);cx.fillStyle='rgba(255,255,255,.08)';cx.beginPath();cx.arc(0,0,R+10,0,7);cx.fill();
+ cx.strokeStyle='rgba(255,255,255,.3)';cx.lineWidth=1;cx.beginPath();cx.arc(0,0,R,0,7);cx.stroke();
+ cx.fillStyle='rgba(255,255,255,.7)';cx.font='11px Segoe UI';cx.textAlign='center';cx.fillText('wrist roll',0,R+24);cx.fillText(Math.abs(roll).toFixed(0)+'° '+(Math.abs(roll)<5?'':roll<0?'clockwise':'anticlockwise'),0,R+38);
+ cx.rotate(-roll*Math.PI/180);cx.strokeStyle='#2fd3c9';cx.lineWidth=7;cx.lineCap='round';cx.beginPath();cx.moveTo(-R+8,0);cx.lineTo(R-8,0);cx.stroke();
+ cx.fillStyle='#2fd3c9';cx.beginPath();cx.arc(0,-6,4,0,7);cx.fill();cx.restore()}
+// ---------- UI ----------
+function mk(id,list){const el=document.getElementById(id);list.forEach(i=>{const b=document.createElement('button');b.textContent=pretty(G[i].name);b.onclick=()=>pick(i);b.dataset.i=i;el.appendChild(b)})}
+mk('base',[...Array(14).keys()]);mk('taught',[14,15,16,17,18,19]);
+const tb=document.querySelector('#sheet tbody');G.forEach((g,i)=>{tb.insertAdjacentHTML('beforeend',`<tr><td><a href="#" data-i="${i}"><b>${pretty(g.name)}</b></a></td><td>${g.how.join(' ')}</td><td>${g.dur} s</td><td>${g.span[0]}×${g.span[1]}×${g.span[2]}</td><td>${turnText(g)}</td></tr>`)});
+tb.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();pick(+a.dataset.i);window.scrollTo({top:0,behavior:'smooth'})}});
+function pick(i){cur=i;PREP=prep(G[i]);if(!userCam)setPreset(G[i].name.startsWith('twist')?1:0);t0=performance.now();countdown=0;document.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ const g=G[i];document.getElementById('gname').textContent=pretty(g.name);document.getElementById('how').innerHTML=g.how.map(s=>`<li>${s}</li>`).join('');
+ document.getElementById('facts').innerHTML=[['Time',g.dur+' s'],['Size W×H×D',`${g.span[0]}×${g.span[1]}×${g.span[2]} cm`],['Peak wrist turn',turnText(g)],['Peak rotation speed',g.gyro+' °/s'],['Peak push',g.acc+' g'],['Start nose tilt',(g.pitch0>0?'+':'')+g.pitch0+'° up']].map(([a,b])=>`<div><small>${a}</small><span>${b}</span></div>`).join('')}
+document.getElementById('practice').onclick=()=>{countdown=1;paused=false;t0=performance.now()};
+document.getElementById('slow').onclick=e=>{slow=!slow;e.target.textContent='Slow: '+(slow?'on':'off');t0=performance.now()};
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause';if(!paused)t0=performance.now()-pauseT};
+document.getElementById('trail').onclick=e=>{ghosts=!ghosts;e.target.textContent='Ghost kits: '+(ghosts?'on':'off')};
+function noseText(g,r){const A=kitAxes(g,r),n=mul(A.z,-1),yaw=Math.atan2(-n[0],-n[2])*180/Math.PI,pit=Math.asin(Math.max(-1,Math.min(1,n[1])))*180/Math.PI;
+ return `nose <b>${Math.abs(yaw).toFixed(0)}° ${yaw<-3?'right':yaw>3?'left':''}</b>, <b>${Math.abs(pit).toFixed(0)}° ${pit>0?'up':'down'}</b>`}
+function frame(now){if(paused)now=t0+pauseT;const g=G[cur],sp=slow?0.3:1,pre=1.0,post=1.0;let el=(now-t0)/1000,ph,tt;pauseT=now-t0;
+ if(countdown){const c=3-Math.floor(el);if(c>0){ph=c+'…';tt=0}else{el-=3;if(el<pre){ph='hold still';tt=0}else if(el<pre+g.dur){ph='GO!';tt=el-pre}else if(el<pre+g.dur+post){ph='hold still';tt=g.dur}else{countdown=0;t0=now;ph='done';tt=g.dur}}}
+ else{const L=pre+g.dur/sp+post,m=el%L;if(m<pre){ph='hold still';tt=0}else if(m<pre+g.dur/sp){ph=slow?'move (slow)':'move';tt=(m-pre)*sp}else{ph='hold still';tt=g.dur}}
+ const pe=document.getElementById('phase');pe.textContent=ph;pe.classList.toggle('go',ph==='GO!'||ph.startsWith('move'));document.getElementById('prog').style.width=(100*tt/g.dur)+'%';
+ if(FREEZE!==null){tt=Math.min(g.dur,FREEZE*g.dur);ph='move'}
+ const st=interp(g,tt);setCam();cx.clearRect(0,0,W,H);prims=[];const labels=floorAndScreen();
+ const w=PREP.world;for(let i=1;i<w.length;i++)seg(w[i-1],w[i],1.5,i<=st.k?'#2fd3c9':'rgba(255,255,255,.35)',i<=st.k?1:.8);
+ arrowsOnPath(w,st.k);ball(w[0],2.6,'#2fbf71',1,'#fff');ball(w[w.length-1],2.2,'#ff6f59',1,'#fff');
+ if(ghosts){const n=w.length;for(let q=1;q<6;q++){const i=Math.round(q*(n-1)/6);kit(g,{p:w[i],r:g.rot[i]},.18,true)}}
+ person();arm(st.p);kit(g,st);
+ prims.sort((a,b)=>b.z-a.z).forEach(p=>p.f());labels();
+ cx.fillStyle='#fff';cx.font='700 22px Segoe UI';cx.textAlign='left';cx.fillText(pretty(g.name),16,32);cx.font='14px Segoe UI';cx.fillStyle='rgba(255,255,255,.7)';cx.fillText(ph+' · '+tt.toFixed(2)+' / '+g.dur+' s',16,54);
+ dial(st.r[2]);
+ document.getElementById('live').innerHTML=`Right now: ${noseText(g,st.r)}, wrist roll <b>${Math.abs(st.r[2]).toFixed(0)}° ${Math.abs(st.r[2])<5?'':st.r[2]<0?'clockwise':'anticlockwise'}</b><br>hand moved <b>${len(sub(st.p,w[0])).toFixed(0)} cm</b> from the start`;
+ requestAnimationFrame(frame)}
+// optional link: #g=18&t=0.5&cam=2  (gesture index, freeze at this fraction of the gesture, camera preset)
+const Q=Object.fromEntries(location.hash.slice(1).split('&').filter(Boolean).map(kv=>kv.split('=')));
+pick(Q.g?+Q.g:0);if(Q.t)FREEZE=+Q.t;if(Q.cam)camsEl.querySelectorAll('button')[+Q.cam].click();requestAnimationFrame(frame);
+</script></body></html>

@@ -24,13 +24,20 @@
 
 // ---- IMU / segmentation -----------------------------------------------------
 #define SERIAL_BAUD 115200
-#define SEG_MAX_LEN 300       // samples (~2.5 s at 119 Hz)
-#define SEG_PREROLL 8
+#define SEG_MAX_LEN 300       // samples (~3.0 s at the measured ~99 Hz IMU rate)
+#define SEG_PREROLL 8         // samples kept from before the start (~80 ms)
 #define SEG_ON_THR 1.2f       // motion energy to start (rad/s + 2*|acc|-1g)
 #define SEG_OFF_THR 0.6f      // energy below this ...
-#define SEG_ON_COUNT 3        // ... consecutive samples to start
-#define SEG_OFF_COUNT 15      // ... consecutive samples to end (~126 ms)
-#define SEG_MIN_LEN 20
+// Segmentation times are in milliseconds and measured with micros(), so they do not depend on the IMU rate
+// (2026-12-05: the LSM9DS1 delivers ~99 Hz, not the nominal 119 Hz, so the old sample counts were off by 20 %).
+#define SEG_ON_MS 25          // energy above SEG_ON_THR this long to start
+#define SEG_OFF_MS 250        // energy below SEG_OFF_THR this long to end (pokes, V and X turn around without stopping)
+#define SEG_REFRACT_MS 500    // ignore new starts this long after a gesture ends (arm settling / returning)
+#define SEG_MIN_MS 200        // shorter segments are rejected (bumps, taps)
+#define SEG_TEACH_GAP_MS 2000 // after each teaching example, ignore all movement this long AND until the board has
+                              // been still for 300 ms (time to return to the start position; prints TEACHREADY)
+#define SEG_TEACH_MIN_MS 400  // teaching examples shorter than this are not kept (the 2026-12-05 demo kept two
+                              // 0.2 s bumps from picking the board up; real gestures there lasted 0.77-1.84 s)
 #define ACC_CLAMP_G 3.1f      // Wii Remote accelerometer saturates around 3 g
 
 // Axis map from the Nano's LSM9DS1 frame to the 6DMG convention

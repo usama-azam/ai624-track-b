@@ -1,0 +1,341 @@
+1796488855.185 OK
+1796488855.197 INFO {"model":"wide_qat","parse":0,"n_conv":4,"C":6,"T":64,"n_base":14,"n_pool":560,"blob":228540,"learner":1,"budget":175104,"split":3,"bits":4,"policy":2,"evict":1,"steps":60,"lr":0.000300,"imu_hz":119.00,"axis":[1,3,2,3,1,-2],"seg":[1.20,0.60,25,250,500,200,400,2000],"known":[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}
+1796488855.204 OK
+1796488876.615 CFGDONE us=21528606
+1796488876.621 PLAN {"rc":0,"budget":175104,"params_w":22544,"params_g":22544,"params_v":22544,"acts":6176,"new_raw":3072,"replay":98122,"used":175002,"entry_bytes":131,"capacity":749,"filled":560,"n_trainable":5636,"latent_n":256,"required_min":76880}
+1796488876.623 OK
+1796488942.177 TEACHMODE cls=0 name=swipe_right perform 5 times
+1796488944.795 TEACHING cls=0 example=1/5 len=94 dur_ms=743 rc=1
+1796488946.780 TEACHREADY cls=0 next=2/5
+1796488949.375 TEACHING cls=0 example=2/5 len=61 dur_ms=479 rc=2
+1796488951.511 TEACHREADY cls=0 next=3/5
+1796488954.343 TEACHING cls=0 example=3/5 len=83 dur_ms=660 rc=3
+1796488956.331 TEACHREADY cls=0 next=4/5
+1796488958.135 TEACHING cls=0 example=4/5 len=72 dur_ms=569 rc=4
+1796488960.129 TEACHREADY cls=0 next=5/5
+1796488962.032 TEACHING cls=0 example=5/5 len=69 dur_ms=545 rc=5
+1796488997.375 TRAINED cls=0 name=swipe_right rc=0 total_ms=35548.2 prefix_ms=9293.1 fwd_bwd_ms=25517.6 update_ms=149.8 insert_ms=185.4 loss=0.3497 buffer=525 cls_entries=5
+1796488997.382 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489039.636 TEACHMODE cls=1 name=swipe_left perform 5 times
+1796489041.735 TEACHING cls=1 example=1/5 len=83 dur_ms=661 rc=1
+1796489044.060 TEACHREADY cls=1 next=2/5
+1796489045.878 TEACHING cls=1 example=2/5 len=76 dur_ms=602 rc=2
+1796489048.141 TEACHREADY cls=1 next=3/5
+1796489050.295 TEACHING cls=1 example=3/5 len=80 dur_ms=636 rc=3
+1796489052.287 TEACHREADY cls=1 next=4/5
+1796489053.280 TEACHING cls=1 example=4/5 len=76 dur_ms=603 rc=4
+1796489055.284 TEACHREADY cls=1 next=5/5
+1796489057.384 TEACHING cls=1 example=5/5 len=174 dur_ms=1413 rc=5
+1796489092.999 TRAINED cls=1 name=swipe_left rc=0 total_ms=35816.2 prefix_ms=9293.2 fwd_bwd_ms=25794.7 update_ms=149.8 insert_ms=185.4 loss=0.6319 buffer=490 cls_entries=5
+1796489093.009 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489117.605 TEACHMODE cls=2 name=swipe_up perform 5 times
+1796489120.227 TEACHING cls=2 example=1/5 len=93 dur_ms=743 rc=1
+1796489122.876 TEACHREADY cls=2 next=2/5
+1796489124.747 TEACHING cls=2 example=2/5 len=82 dur_ms=652 rc=2
+1796489126.754 TEACHREADY cls=2 next=3/5
+1796489128.559 TEACHING cls=2 example=3/5 len=80 dur_ms=635 rc=3
+1796489130.576 TEACHREADY cls=2 next=4/5
+1796489132.253 TEACHING cls=2 example=4/5 len=82 dur_ms=652 rc=4
+1796489134.251 TEACHREADY cls=2 next=5/5
+1796489135.748 TEACHING cls=2 example=5/5 len=83 dur_ms=660 rc=5
+1796489171.974 TRAINED cls=2 name=swipe_up rc=0 total_ms=36446.9 prefix_ms=9292.2 fwd_bwd_ms=26433.1 update_ms=150.1 insert_ms=185.3 loss=0.3142 buffer=455 cls_entries=5
+1796489171.984 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489182.310 G pred=1 name=swipe_left p=0.406 t_pre_us=1146 t_inf_us=50706 len=49 dur_ms=379 t_end_detect_ms=250 t_end_to_label_us=55376
+1796489183.852 TEACHMODE cls=3 name=swipe_down perform 5 times
+1796489186.452 TEACHING cls=3 example=1/5 len=84 dur_ms=669 rc=1
+1796489188.441 TEACHREADY cls=3 next=2/5
+1796489189.780 TEACHING cls=3 example=2/5 len=88 dur_ms=702 rc=2
+1796489191.771 TEACHREADY cls=3 next=3/5
+1796489192.976 TEACHING cls=3 example=3/5 len=85 dur_ms=677 rc=3
+1796489194.965 TEACHREADY cls=3 next=4/5
+1796489196.157 TEACHING cls=3 example=4/5 len=87 dur_ms=693 rc=4
+1796489198.159 TEACHREADY cls=3 next=5/5
+1796489200.242 TEACHING cls=3 example=5/5 len=177 dur_ms=1437 rc=5
+1796489236.691 TRAINED cls=3 name=swipe_down rc=0 total_ms=36671.2 prefix_ms=9292.0 fwd_bwd_ms=26667.7 update_ms=150.0 insert_ms=185.4 loss=0.3638 buffer=420 cls_entries=5
+1796489236.699 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489278.971 SEGREJECT len=57 dur_ms=181 (too short)
+1796489296.874 TEACHMODE cls=4 name=swipe_upright perform 5 times
+1796489299.805 TEACHING cls=4 example=1/5 len=108 dur_ms=867 rc=1
+1796489301.793 TEACHREADY cls=4 next=2/5
+1796489303.873 TEACHING cls=4 example=2/5 len=97 dur_ms=775 rc=2
+1796489305.860 TEACHREADY cls=4 next=3/5
+1796489307.622 TEACHING cls=4 example=3/5 len=90 dur_ms=718 rc=3
+1796489309.620 TEACHREADY cls=4 next=4/5
+1796489311.513 TEACHING cls=4 example=4/5 len=86 dur_ms=684 rc=4
+1796489313.511 TEACHREADY cls=4 next=5/5
+1796489315.293 TEACHING cls=4 example=5/5 len=87 dur_ms=693 rc=5
+1796489351.439 TRAINED cls=4 name=swipe_upright rc=0 total_ms=36354.8 prefix_ms=9292.7 fwd_bwd_ms=26359.2 update_ms=150.1 insert_ms=185.3 loss=0.3691 buffer=385 cls_entries=5
+1796489351.448 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489356.044 G pred=3 name=swipe_down p=0.363 t_pre_us=1145 t_inf_us=50702 len=76 dur_ms=595 t_end_detect_ms=250 t_end_to_label_us=57193
+1796489356.853 TEACHMODE cls=5 name=swipe_upleft perform 5 times
+1796489358.970 TEACHING cls=5 example=1/5 len=91 dur_ms=726 rc=1
+1796489360.953 TEACHREADY cls=5 next=2/5
+1796489362.286 TEACHING cls=5 example=2/5 len=81 dur_ms=644 rc=2
+1796489364.266 TEACHREADY cls=5 next=3/5
+1796489365.374 TEACHING cls=5 example=3/5 len=85 dur_ms=677 rc=3
+1796489367.363 TEACHREADY cls=5 next=4/5
+1796489368.272 TEACHING cls=5 example=4/5 len=72 dur_ms=569 rc=4
+1796489371.206 TEACHREADY cls=5 next=5/5
+1796489372.243 TEACHING cls=5 example=5/5 len=65 dur_ms=511 rc=5
+1796489408.958 TRAINED cls=5 name=swipe_upleft rc=0 total_ms=36910.1 prefix_ms=9292.3 fwd_bwd_ms=26923.7 update_ms=149.8 insert_ms=185.4 loss=0.7431 buffer=350 cls_entries=5
+1796489408.967 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489414.230 G pred=1 name=swipe_left p=0.349 t_pre_us=1136 t_inf_us=50671 len=52 dur_ms=403 t_end_detect_ms=250 t_end_to_label_us=54912
+1796489417.088 G pred=1 name=swipe_left p=0.306 t_pre_us=1141 t_inf_us=50658 len=259 dur_ms=2113 t_end_detect_ms=250 t_end_to_label_us=55854
+1796489420.133 TEACHMODE cls=6 name=swipe_downright perform 5 times
+1796489421.938 TEACHING cls=6 example=1/5 len=86 dur_ms=677 rc=1
+1796489423.922 TEACHREADY cls=6 next=2/5
+1796489425.131 TEACHING cls=6 example=2/5 len=81 dur_ms=643 rc=2
+1796489428.120 TEACHREADY cls=6 next=3/5
+1796489429.888 TEACHING cls=6 example=3/5 len=94 dur_ms=751 rc=3
+1796489432.405 TEACHREADY cls=6 next=4/5
+1796489434.615 TEACHING cls=6 example=4/5 len=82 dur_ms=652 rc=4
+1796489436.601 TEACHREADY cls=6 next=5/5
+1796489438.599 TEACHING cls=6 example=5/5 len=80 dur_ms=635 rc=5
+1796489475.547 TRAINED cls=6 name=swipe_downright rc=0 total_ms=37155.6 prefix_ms=9292.1 fwd_bwd_ms=27177.3 update_ms=149.9 insert_ms=185.2 loss=0.5949 buffer=315 cls_entries=5
+1796489475.555 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489477.187 G pred=3 name=swipe_down p=0.248 t_pre_us=1144 t_inf_us=50633 len=44 dur_ms=338 t_end_detect_ms=250 t_end_to_label_us=56299
+1796489541.678 G pred=2 name=swipe_up p=0.298 t_pre_us=1146 t_inf_us=50642 len=99 dur_ms=792 t_end_detect_ms=250 t_end_to_label_us=56636
+1796489554.537 TEACHMODE cls=7 name=swipe_downleft perform 5 times
+1796489556.927 TEACHING cls=7 example=1/5 len=125 dur_ms=1007 rc=1
+1796489558.997 TEACHREADY cls=7 next=2/5
+1796489561.207 TEACHING cls=7 example=2/5 len=110 dur_ms=884 rc=2
+1796489563.200 TEACHREADY cls=7 next=3/5
+1796489565.485 TEACHING cls=7 example=3/5 len=103 dur_ms=825 rc=3
+1796489567.465 TEACHREADY cls=7 next=4/5
+1796489569.617 TEACHING cls=7 example=4/5 len=80 dur_ms=635 rc=4
+1796489571.596 TEACHREADY cls=7 next=5/5
+1796489573.852 TEACHING cls=7 example=5/5 len=113 dur_ms=907 rc=5
+1796489610.707 TRAINED cls=7 name=swipe_downleft rc=0 total_ms=37049.2 prefix_ms=9292.0 fwd_bwd_ms=27078.1 update_ms=150.1 insert_ms=185.4 loss=1.2504 buffer=280 cls_entries=5
+1796489610.723 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489615.939 TEACHMODE cls=8 name=poke_right perform 5 times
+1796489620.631 TEACHING cls=8 example=1/5 len=161 dur_ms=1304 rc=1
+1796489623.613 TEACHREADY cls=8 next=2/5
+1796489625.989 TEACHING cls=8 example=2/5 len=136 dur_ms=1098 rc=2
+1796489627.982 TEACHREADY cls=8 next=3/5
+1796489629.824 TEACHING cls=8 example=3/5 len=122 dur_ms=982 rc=3
+1796489631.815 TEACHREADY cls=8 next=4/5
+1796489633.882 TEACHING cls=8 example=4/5 len=119 dur_ms=957 rc=4
+1796489636.013 TEACHREADY cls=8 next=5/5
+1796489638.076 TEACHING cls=8 example=5/5 len=112 dur_ms=900 rc=5
+1796489674.336 TRAINED cls=8 name=poke_right rc=0 total_ms=36465.1 prefix_ms=9292.3 fwd_bwd_ms=26500.8 update_ms=149.9 insert_ms=185.3 loss=1.1526 buffer=245 cls_entries=5
+1796489674.409 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489678.878 TEACHMODE cls=9 name=poke_left perform 5 times
+1796489681.406 TEACHING cls=9 example=1/5 len=123 dur_ms=990 rc=1
+1796489683.402 TEACHREADY cls=9 next=2/5
+1796489685.197 TEACHING cls=9 example=2/5 len=125 dur_ms=1007 rc=2
+1796489687.188 TEACHREADY cls=9 next=3/5
+1796489689.220 TEACHING cls=9 example=3/5 len=140 dur_ms=1130 rc=3
+1796489691.215 TEACHREADY cls=9 next=4/5
+1796489692.963 TEACHING cls=9 example=4/5 len=127 dur_ms=1023 rc=4
+1796489695.019 TEACHREADY cls=9 next=5/5
+1796489697.109 TEACHING cls=9 example=5/5 len=119 dur_ms=957 rc=5
+1796489733.540 TRAINED cls=9 name=poke_left rc=0 total_ms=36622.7 prefix_ms=9292.4 fwd_bwd_ms=26664.6 update_ms=150.1 insert_ms=185.3 loss=0.6463 buffer=210 cls_entries=5
+1796489733.608 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489829.448 TEACHMODE cls=10 name=poke_up perform 5 times
+1796489831.855 TEACHING cls=10 example=1/5 len=138 dur_ms=1115 rc=1
+1796489834.020 TEACHREADY cls=10 next=2/5
+1796489836.101 TEACHING cls=10 example=2/5 len=162 dur_ms=1313 rc=2
+1796489838.088 TEACHREADY cls=10 next=3/5
+1796489840.130 TEACHING cls=10 example=3/5 len=144 dur_ms=1164 rc=3
+1796489842.305 TEACHREADY cls=10 next=4/5
+1796489844.260 TEACHING cls=10 example=4/5 len=137 dur_ms=1107 rc=4
+1796489846.278 TEACHREADY cls=10 next=5/5
+1796489848.326 TEACHING cls=10 example=5/5 len=125 dur_ms=1007 rc=5
+1796489885.513 TRAINED cls=10 name=poke_up rc=0 total_ms=37406.3 prefix_ms=9291.9 fwd_bwd_ms=27456.4 update_ms=150.0 insert_ms=185.3 loss=1.0281 buffer=175 cls_entries=5
+1796489885.518 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489890.269 G pred=0 name=swipe_right p=0.212 t_pre_us=1142 t_inf_us=50658 len=193 dur_ms=1569 t_end_detect_ms=250 t_end_to_label_us=55552
+1796489891.956 TEACHMODE cls=11 name=poke_down perform 5 times
+1796489894.692 TEACHING cls=11 example=1/5 len=164 dur_ms=1328 rc=1
+1796489896.685 TEACHREADY cls=11 next=2/5
+1796489898.682 TEACHING cls=11 example=2/5 len=133 dur_ms=1073 rc=2
+1796489900.912 TEACHREADY cls=11 next=3/5
+1796489903.087 TEACHING cls=11 example=3/5 len=151 dur_ms=1222 rc=3
+1796489905.704 TEACHREADY cls=11 next=4/5
+1796489907.924 TEACHING cls=11 example=4/5 len=144 dur_ms=1164 rc=4
+1796489910.322 TEACHREADY cls=11 next=5/5
+1796489912.720 TEACHING cls=11 example=5/5 len=141 dur_ms=1139 rc=5
+1796489950.260 TRAINED cls=11 name=poke_down rc=0 total_ms=37744.1 prefix_ms=9291.0 fwd_bwd_ms=27802.6 update_ms=150.0 insert_ms=185.3 loss=0.9434 buffer=140 cls_entries=5
+1796489950.341 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796489965.129 TEACHMODE cls=12 name=v_shape perform 5 times
+1796489967.052 TEACHING cls=12 example=1/5 len=157 dur_ms=1271 rc=1
+1796489969.295 TEACHREADY cls=12 next=2/5
+1796489971.075 TEACHING cls=12 example=2/5 len=69 dur_ms=544 rc=2
+1796489973.486 TEACHREADY cls=12 next=3/5
+1796489975.328 TEACHING cls=12 example=3/5 len=139 dur_ms=1122 rc=3
+1796489978.295 TEACHREADY cls=12 next=4/5
+1796489979.573 SEGREJECT len=51 dur_ms=395 (too short to teach)
+1796489981.083 TEACHING cls=12 example=4/5 len=96 dur_ms=767 rc=4
+1796489984.155 TEACHREADY cls=12 next=5/5
+1796489985.791 TEACHING cls=12 example=5/5 len=65 dur_ms=511 rc=5
+1796490022.903 TRAINED cls=12 name=v_shape rc=0 total_ms=37299.8 prefix_ms=9291.3 fwd_bwd_ms=27367.5 update_ms=150.1 insert_ms=185.3 loss=1.2625 buffer=105 cls_entries=5
+1796490022.912 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796490025.325 G pred=1 name=swipe_left p=0.274 t_pre_us=1140 t_inf_us=50694 len=45 dur_ms=346 t_end_detect_ms=250 t_end_to_label_us=55099
+1796490084.361 TEACHMODE cls=13 name=x_shape perform 5 times
+1796490084.501 TEACHING cls=13 example=1/5 len=181 dur_ms=1468 rc=1
+1796490087.719 TEACHREADY cls=13 next=2/5
+1796490090.581 SEGREJECT len=300 dur_ms=2442 (too long)
+1796490091.927 TEACHING cls=13 example=2/5 len=65 dur_ms=511 rc=2
+1796490094.187 TEACHREADY cls=13 next=3/5
+1796490096.679 TEACHING cls=13 example=3/5 len=240 dur_ms=1954 rc=3
+1796490100.216 TEACHREADY cls=13 next=4/5
+1796490102.438 TEACHING cls=13 example=4/5 len=166 dur_ms=1344 rc=4
+1796490106.017 TEACHREADY cls=13 next=5/5
+1796490107.187 TEACHING cls=13 example=5/5 len=86 dur_ms=685 rc=5
+1796490144.848 TRAINED cls=13 name=x_shape rc=0 total_ms=37829.4 prefix_ms=9292.1 fwd_bwd_ms=27905.7 update_ms=149.9 insert_ms=185.4 loss=1.5338 buffer=70 cls_entries=5
+1796490144.858 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796490156.693 G pred=12 name=v_shape p=0.230 t_pre_us=1174 t_inf_us=50640 len=87 dur_ms=693 t_end_detect_ms=250 t_end_to_label_us=55356
+1796490158.474 G pred=0 name=swipe_right p=0.262 t_pre_us=1145 t_inf_us=50668 len=69 dur_ms=544 t_end_detect_ms=250 t_end_to_label_us=55758
+1796490159.889 G pred=1 name=swipe_left p=0.442 t_pre_us=1155 t_inf_us=50643 len=69 dur_ms=544 t_end_detect_ms=250 t_end_to_label_us=55169
+1796490162.854 G pred=1 name=swipe_left p=0.414 t_pre_us=1146 t_inf_us=50652 len=86 dur_ms=684 t_end_detect_ms=250 t_end_to_label_us=55640
+1796490163.821 G pred=0 name=swipe_right p=0.505 t_pre_us=1141 t_inf_us=50631 len=28 dur_ms=206 t_end_detect_ms=250 t_end_to_label_us=55064
+1796490166.808 G pred=13 name=x_shape p=0.211 t_pre_us=1146 t_inf_us=50642 len=96 dur_ms=767 t_end_detect_ms=250 t_end_to_label_us=55279
+1796490168.005 G pred=6 name=swipe_downright p=0.192 t_pre_us=1143 t_inf_us=50691 len=57 dur_ms=445 t_end_detect_ms=250 t_end_to_label_us=55335
+1796490170.397 G pred=6 name=swipe_downright p=0.167 t_pre_us=1112 t_inf_us=50679 len=64 dur_ms=503 t_end_detect_ms=250 t_end_to_label_us=55098
+1796490171.873 G pred=2 name=swipe_up p=0.198 t_pre_us=1130 t_inf_us=50691 len=61 dur_ms=478 t_end_detect_ms=250 t_end_to_label_us=55042
+1796490174.573 G pred=4 name=swipe_upright p=0.370 t_pre_us=1149 t_inf_us=50666 len=62 dur_ms=486 t_end_detect_ms=250 t_end_to_label_us=55086
+1796490176.282 G pred=7 name=swipe_downleft p=0.329 t_pre_us=1149 t_inf_us=50674 len=74 dur_ms=585 t_end_detect_ms=250 t_end_to_label_us=55334
+1796490178.789 G pred=5 name=swipe_upleft p=0.264 t_pre_us=1141 t_inf_us=50668 len=85 dur_ms=676 t_end_detect_ms=250 t_end_to_label_us=54649
+1796490179.921 G pred=11 name=poke_down p=0.200 t_pre_us=1165 t_inf_us=50641 len=48 dur_ms=371 t_end_detect_ms=250 t_end_to_label_us=56448
+1796490183.738 G pred=0 name=swipe_right p=0.427 t_pre_us=1147 t_inf_us=50682 len=65 dur_ms=511 t_end_detect_ms=250 t_end_to_label_us=56762
+1796490185.452 G pred=2 name=swipe_up p=0.224 t_pre_us=1147 t_inf_us=50652 len=74 dur_ms=585 t_end_detect_ms=250 t_end_to_label_us=54679
+1796490186.800 G pred=7 name=swipe_downleft p=0.513 t_pre_us=1152 t_inf_us=50639 len=62 dur_ms=486 t_end_detect_ms=250 t_end_to_label_us=55645
+1796490189.122 G pred=0 name=swipe_right p=0.345 t_pre_us=1192 t_inf_us=50622 len=41 dur_ms=313 t_end_detect_ms=250 t_end_to_label_us=56980
+1796490190.652 G pred=8 name=poke_right p=0.572 t_pre_us=1190 t_inf_us=50640 len=97 dur_ms=775 t_end_detect_ms=250 t_end_to_label_us=54992
+1796490194.847 G pred=9 name=poke_left p=0.552 t_pre_us=1146 t_inf_us=50681 len=117 dur_ms=940 t_end_detect_ms=250 t_end_to_label_us=55670
+1796490200.659 G pred=10 name=poke_up p=0.417 t_pre_us=1172 t_inf_us=50660 len=138 dur_ms=1113 t_end_detect_ms=250 t_end_to_label_us=55555
+1796490204.812 G pred=2 name=swipe_up p=0.155 t_pre_us=1146 t_inf_us=50689 len=50 dur_ms=387 t_end_detect_ms=250 t_end_to_label_us=56960
+1796490206.683 G pred=11 name=poke_down p=0.189 t_pre_us=1162 t_inf_us=50664 len=128 dur_ms=1030 t_end_detect_ms=250 t_end_to_label_us=54892
+1796490210.668 G pred=10 name=poke_up p=0.199 t_pre_us=1147 t_inf_us=50646 len=121 dur_ms=973 t_end_detect_ms=250 t_end_to_label_us=55272
+1796490213.213 G pred=1 name=swipe_left p=0.202 t_pre_us=1182 t_inf_us=50627 len=53 dur_ms=411 t_end_detect_ms=250 t_end_to_label_us=54840
+1796490216.662 G pred=10 name=poke_up p=0.180 t_pre_us=1146 t_inf_us=50687 len=156 dur_ms=1262 t_end_detect_ms=250 t_end_to_label_us=55644
+1796490218.123 G pred=0 name=swipe_right p=0.193 t_pre_us=1166 t_inf_us=50656 len=68 dur_ms=536 t_end_detect_ms=250 t_end_to_label_us=55099
+1796490227.019 TEACHMODE cls=14 name=circle_hor_cw perform 5 times
+1796490233.502 TEACHING cls=14 example=1/5 len=180 dur_ms=1459 rc=1
+1796490235.635 TEACHREADY cls=14 next=2/5
+1796490237.739 TEACHING cls=14 example=2/5 len=173 dur_ms=1402 rc=2
+1796490240.162 TEACHREADY cls=14 next=3/5
+1796490242.176 TEACHING cls=14 example=3/5 len=158 dur_ms=1278 rc=3
+1796490244.169 TEACHREADY cls=14 next=4/5
+1796490246.285 TEACHING cls=14 example=4/5 len=168 dur_ms=1361 rc=4
+1796490248.586 TEACHREADY cls=14 next=5/5
+1796490250.354 TEACHING cls=14 example=5/5 len=132 dur_ms=1064 rc=5
+1796490287.402 TRAINED cls=14 name=circle_hor_cw rc=0 total_ms=37228.1 prefix_ms=9292.9 fwd_bwd_ms=27313.7 update_ms=150.1 insert_ms=185.1 loss=1.0079 buffer=75 cls_entries=5
+1796490287.418 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796490401.673 SEGREJECT len=53 dur_ms=148 (too short)
+1796490404.566 G pred=9 name=poke_left p=0.258 t_pre_us=1162 t_inf_us=50665 len=142 dur_ms=1147 t_end_detect_ms=250 t_end_to_label_us=55716
+1796490405.658 G pred=1 name=swipe_left p=0.526 t_pre_us=1150 t_inf_us=50637 len=33 dur_ms=247 t_end_detect_ms=250 t_end_to_label_us=55142
+1796490407.347 G pred=14 name=circle_hor_cw p=0.462 t_pre_us=1129 t_inf_us=50682 len=118 dur_ms=949 t_end_detect_ms=250 t_end_to_label_us=57002
+1796490410.985 G pred=14 name=circle_hor_cw p=0.501 t_pre_us=1145 t_inf_us=50675 len=145 dur_ms=1172 t_end_detect_ms=250 t_end_to_label_us=55405
+1796490415.100 G pred=14 name=circle_hor_cw p=0.563 t_pre_us=1145 t_inf_us=50687 len=162 dur_ms=1312 t_end_detect_ms=250 t_end_to_label_us=55200
+1796490420.013 TEACHMODE cls=15 name=circle_hor_ccw perform 5 times
+1796490424.543 TEACHING cls=15 example=1/5 len=163 dur_ms=1320 rc=1
+1796490426.938 TEACHREADY cls=15 next=2/5
+1796490429.488 TEACHING cls=15 example=2/5 len=177 dur_ms=1436 rc=2
+1796490432.029 TEACHREADY cls=15 next=3/5
+1796490434.390 TEACHING cls=15 example=3/5 len=174 dur_ms=1410 rc=3
+1796490436.382 TEACHREADY cls=15 next=4/5
+1796490438.933 TEACHING cls=15 example=4/5 len=237 dur_ms=1930 rc=4
+1796490441.250 TEACHREADY cls=15 next=5/5
+1796490443.951 TEACHING cls=15 example=5/5 len=203 dur_ms=1650 rc=5
+1796490481.045 TRAINED cls=15 name=circle_hor_ccw rc=0 total_ms=37280.9 prefix_ms=9291.8 fwd_bwd_ms=27366.4 update_ms=150.1 insert_ms=185.1 loss=1.3888 buffer=80 cls_entries=5
+1796490481.050 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796490492.164 G pred=15 name=circle_hor_ccw p=0.297 t_pre_us=1122 t_inf_us=50638 len=127 dur_ms=1024 t_end_detect_ms=250 t_end_to_label_us=54968
+1796490495.035 G pred=15 name=circle_hor_ccw p=0.348 t_pre_us=1137 t_inf_us=50662 len=148 dur_ms=1197 t_end_detect_ms=250 t_end_to_label_us=54764
+1796490496.935 G pred=15 name=circle_hor_ccw p=0.329 t_pre_us=1131 t_inf_us=50663 len=142 dur_ms=1147 t_end_detect_ms=250 t_end_to_label_us=55230
+1796490498.857 G pred=15 name=circle_hor_ccw p=0.324 t_pre_us=1140 t_inf_us=50658 len=141 dur_ms=1139 t_end_detect_ms=250 t_end_to_label_us=54943
+1796490502.821 G pred=15 name=circle_hor_ccw p=0.353 t_pre_us=1126 t_inf_us=50664 len=134 dur_ms=1081 t_end_detect_ms=250 t_end_to_label_us=55215
+1796490508.761 TEACHMODE cls=16 name=circle_ver_cw perform 5 times
+1796490526.981 TEACHING cls=16 example=1/5 len=178 dur_ms=1444 rc=1
+1796490528.990 TEACHREADY cls=16 next=2/5
+1796490530.693 TEACHING cls=16 example=2/5 len=123 dur_ms=990 rc=2
+1796490532.687 TEACHREADY cls=16 next=3/5
+1796490534.397 TEACHING cls=16 example=3/5 len=133 dur_ms=1073 rc=3
+1796490536.414 TEACHREADY cls=16 next=4/5
+1796490538.215 TEACHING cls=16 example=4/5 len=141 dur_ms=1138 rc=4
+1796490540.196 TEACHREADY cls=16 next=5/5
+1796490542.551 TEACHING cls=16 example=5/5 len=140 dur_ms=1130 rc=5
+1796490579.780 TRAINED cls=16 name=circle_ver_cw rc=0 total_ms=37415.9 prefix_ms=9293.0 fwd_bwd_ms=27499.5 update_ms=150.1 insert_ms=185.1 loss=1.5376 buffer=85 cls_entries=5
+1796490579.790 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796490585.455 G pred=16 name=circle_ver_cw p=0.404 t_pre_us=1149 t_inf_us=50635 len=123 dur_ms=990 t_end_detect_ms=250 t_end_to_label_us=55069
+1796490587.401 G pred=1 name=swipe_left p=0.413 t_pre_us=1149 t_inf_us=50638 len=40 dur_ms=305 t_end_detect_ms=250 t_end_to_label_us=55536
+1796490591.193 G pred=16 name=circle_ver_cw p=0.433 t_pre_us=1148 t_inf_us=50667 len=114 dur_ms=915 t_end_detect_ms=250 t_end_to_label_us=55418
+1796490597.225 G pred=16 name=circle_ver_cw p=0.328 t_pre_us=1147 t_inf_us=50667 len=124 dur_ms=998 t_end_detect_ms=250 t_end_to_label_us=54660
+1796490600.355 G pred=6 name=swipe_downright p=0.216 t_pre_us=1143 t_inf_us=50668 len=115 dur_ms=923 t_end_detect_ms=250 t_end_to_label_us=54496
+1796490601.818 TEACHMODE cls=17 name=circle_ver_ccw perform 5 times
+1796490607.126 TEACHING cls=17 example=1/5 len=236 dur_ms=1922 rc=1
+1796490609.291 TEACHREADY cls=17 next=2/5
+1796490611.348 TEACHING cls=17 example=2/5 len=159 dur_ms=1287 rc=2
+1796490613.429 TEACHREADY cls=17 next=3/5
+1796490615.201 TEACHING cls=17 example=3/5 len=135 dur_ms=1089 rc=3
+1796490617.323 TEACHREADY cls=17 next=4/5
+1796490619.370 TEACHING cls=17 example=4/5 len=156 dur_ms=1262 rc=4
+1796490622.066 TEACHREADY cls=17 next=5/5
+1796490624.107 TEACHING cls=17 example=5/5 len=152 dur_ms=1229 rc=5
+1796490661.699 TRAINED cls=17 name=circle_ver_ccw rc=0 total_ms=37802.2 prefix_ms=9291.7 fwd_bwd_ms=27885.7 update_ms=149.9 insert_ms=185.0 loss=1.2437 buffer=90 cls_entries=5
+1796490661.712 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796490670.596 G pred=1 name=swipe_left p=0.265 t_pre_us=1126 t_inf_us=50671 len=135 dur_ms=1090 t_end_detect_ms=250 t_end_to_label_us=54795
+1796490673.130 G pred=17 name=circle_ver_ccw p=0.561 t_pre_us=1162 t_inf_us=50638 len=152 dur_ms=1230 t_end_detect_ms=250 t_end_to_label_us=54725
+1796490675.078 G pred=11 name=poke_down p=0.360 t_pre_us=1142 t_inf_us=50658 len=138 dur_ms=1115 t_end_detect_ms=250 t_end_to_label_us=56091
+1796490676.797 G pred=17 name=circle_ver_ccw p=0.553 t_pre_us=1141 t_inf_us=50667 len=120 dur_ms=966 t_end_detect_ms=250 t_end_to_label_us=56960
+1796490681.154 G pred=17 name=circle_ver_ccw p=0.594 t_pre_us=1145 t_inf_us=50642 len=149 dur_ms=1205 t_end_detect_ms=250 t_end_to_label_us=55624
+1796490683.820 G pred=3 name=swipe_down p=0.261 t_pre_us=1141 t_inf_us=50636 len=57 dur_ms=445 t_end_detect_ms=250 t_end_to_label_us=55427
+1796490688.491 TEACHMODE cls=18 name=twist_cw perform 5 times
+1796490695.037 TEACHING cls=18 example=1/5 len=92 dur_ms=734 rc=1
+1796490697.030 TEACHREADY cls=18 next=2/5
+1796490698.974 TEACHING cls=18 example=2/5 len=86 dur_ms=685 rc=2
+1796490700.966 TEACHREADY cls=18 next=3/5
+1796490703.147 TEACHING cls=18 example=3/5 len=87 dur_ms=693 rc=3
+1796490705.143 TEACHREADY cls=18 next=4/5
+1796490707.377 TEACHING cls=18 example=4/5 len=80 dur_ms=635 rc=4
+1796490709.359 TEACHREADY cls=18 next=5/5
+1796490711.523 TEACHING cls=18 example=5/5 len=81 dur_ms=644 rc=5
+1796490748.884 TRAINED cls=18 name=twist_cw rc=0 total_ms=37546.0 prefix_ms=9294.0 fwd_bwd_ms=27626.1 update_ms=149.9 insert_ms=185.2 loss=1.1311 buffer=95 cls_entries=5
+1796490748.893 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796490757.552 G pred=18 name=twist_cw p=0.469 t_pre_us=1133 t_inf_us=50655 len=81 dur_ms=643 t_end_detect_ms=250 t_end_to_label_us=54981
+1796490763.080 G pred=18 name=twist_cw p=0.590 t_pre_us=1148 t_inf_us=50673 len=86 dur_ms=684 t_end_detect_ms=250 t_end_to_label_us=54930
+1796490768.720 G pred=18 name=twist_cw p=0.516 t_pre_us=1145 t_inf_us=50692 len=90 dur_ms=718 t_end_detect_ms=250 t_end_to_label_us=55348
+1796490775.932 TEACHMODE cls=19 name=twist_ccw perform 5 times
+1796490779.735 TEACHING cls=19 example=1/5 len=126 dur_ms=1015 rc=1
+1796490781.727 TEACHREADY cls=19 next=2/5
+1796490783.275 TEACHING cls=19 example=2/5 len=63 dur_ms=495 rc=2
+1796490785.268 TEACHREADY cls=19 next=3/5
+1796490787.562 TEACHING cls=19 example=3/5 len=130 dur_ms=1047 rc=3
+1796490789.545 TEACHREADY cls=19 next=4/5
+1796490791.790 TEACHING cls=19 example=4/5 len=151 dur_ms=1221 rc=4
+1796490793.768 TEACHREADY cls=19 next=5/5
+1796490796.095 TEACHING cls=19 example=5/5 len=139 dur_ms=1121 rc=5
+1796490834.025 TRAINED cls=19 name=twist_ccw rc=0 total_ms=38116.1 prefix_ms=9293.0 fwd_bwd_ms=28195.7 update_ms=149.9 insert_ms=185.1 loss=1.4657 buffer=100 cls_entries=5
+1796490834.028 MEM {"tag":"after_train","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796490851.582 G pred=19 name=twist_ccw p=0.507 t_pre_us=1145 t_inf_us=50659 len=121 dur_ms=973 t_end_detect_ms=250 t_end_to_label_us=54951
+1796490857.437 G pred=19 name=twist_ccw p=0.368 t_pre_us=1161 t_inf_us=50667 len=121 dur_ms=973 t_end_detect_ms=250 t_end_to_label_us=55697
+1796490863.325 G pred=19 name=twist_ccw p=0.423 t_pre_us=1144 t_inf_us=50684 len=112 dur_ms=899 t_end_detect_ms=250 t_end_to_label_us=55061
+1796490872.627 G pred=0 name=swipe_right p=0.292 t_pre_us=1147 t_inf_us=50665 len=69 dur_ms=544 t_end_detect_ms=250 t_end_to_label_us=56599
+1796490876.304 G pred=1 name=swipe_left p=0.492 t_pre_us=1141 t_inf_us=50669 len=46 dur_ms=355 t_end_detect_ms=250 t_end_to_label_us=55417
+1796490878.380 G pred=1 name=swipe_left p=0.166 t_pre_us=1147 t_inf_us=50667 len=70 dur_ms=553 t_end_detect_ms=250 t_end_to_label_us=55340
+1796490879.907 G pred=0 name=swipe_right p=0.316 t_pre_us=1145 t_inf_us=50683 len=70 dur_ms=552 t_end_detect_ms=250 t_end_to_label_us=55556
+1796490882.034 G pred=3 name=swipe_down p=0.135 t_pre_us=1147 t_inf_us=50637 len=80 dur_ms=635 t_end_detect_ms=250 t_end_to_label_us=54946
+1796490883.378 G pred=7 name=swipe_downleft p=0.206 t_pre_us=1144 t_inf_us=50636 len=75 dur_ms=594 t_end_detect_ms=250 t_end_to_label_us=54628
+1796490885.886 G pred=19 name=twist_ccw p=0.316 t_pre_us=1139 t_inf_us=50614 len=48 dur_ms=371 t_end_detect_ms=250 t_end_to_label_us=55095
+1796490887.888 G pred=19 name=twist_ccw p=0.130 t_pre_us=1145 t_inf_us=50693 len=61 dur_ms=478 t_end_detect_ms=250 t_end_to_label_us=55218
+1796490889.909 G pred=4 name=swipe_upright p=0.250 t_pre_us=1151 t_inf_us=50646 len=61 dur_ms=478 t_end_detect_ms=250 t_end_to_label_us=55863
+1796490891.493 G pred=7 name=swipe_downleft p=0.342 t_pre_us=1145 t_inf_us=50670 len=76 dur_ms=602 t_end_detect_ms=250 t_end_to_label_us=54712
+1796490895.463 G pred=19 name=twist_ccw p=0.213 t_pre_us=1143 t_inf_us=50657 len=239 dur_ms=1949 t_end_detect_ms=250 t_end_to_label_us=55111
+1796490899.932 G pred=19 name=twist_ccw p=0.166 t_pre_us=1147 t_inf_us=50667 len=166 dur_ms=1345 t_end_detect_ms=250 t_end_to_label_us=54624
+1796490902.024 G pred=7 name=swipe_downleft p=0.239 t_pre_us=1146 t_inf_us=50670 len=84 dur_ms=668 t_end_detect_ms=250 t_end_to_label_us=55282
+1796490903.111 G pred=19 name=twist_ccw p=0.146 t_pre_us=1144 t_inf_us=50641 len=43 dur_ms=330 t_end_detect_ms=250 t_end_to_label_us=54900
+1796490905.924 G pred=8 name=poke_right p=0.332 t_pre_us=1147 t_inf_us=50681 len=105 dur_ms=842 t_end_detect_ms=250 t_end_to_label_us=54908
+1796490910.362 G pred=9 name=poke_left p=0.234 t_pre_us=1140 t_inf_us=50615 len=111 dur_ms=891 t_end_detect_ms=250 t_end_to_label_us=55680
+1796490916.256 G pred=10 name=poke_up p=0.274 t_pre_us=1146 t_inf_us=50645 len=140 dur_ms=1130 t_end_detect_ms=250 t_end_to_label_us=55761
+1796490922.028 G pred=19 name=twist_ccw p=0.185 t_pre_us=1163 t_inf_us=50641 len=116 dur_ms=932 t_end_detect_ms=250 t_end_to_label_us=55780
+1796490927.972 G pred=19 name=twist_ccw p=0.138 t_pre_us=1145 t_inf_us=50659 len=121 dur_ms=973 t_end_detect_ms=250 t_end_to_label_us=55478
+1796490930.404 G pred=1 name=swipe_left p=0.295 t_pre_us=1157 t_inf_us=50662 len=56 dur_ms=437 t_end_detect_ms=250 t_end_to_label_us=55508
+1796490933.891 G pred=19 name=twist_ccw p=0.297 t_pre_us=1143 t_inf_us=50661 len=153 dur_ms=1238 t_end_detect_ms=250 t_end_to_label_us=55440
+1796490935.352 G pred=0 name=swipe_right p=0.131 t_pre_us=1139 t_inf_us=50605 len=74 dur_ms=586 t_end_detect_ms=250 t_end_to_label_us=55669
+1796490942.469 G pred=18 name=twist_cw p=0.349 t_pre_us=1170 t_inf_us=50664 len=91 dur_ms=726 t_end_detect_ms=250 t_end_to_label_us=55926
+1796490948.350 G pred=19 name=twist_ccw p=0.335 t_pre_us=1144 t_inf_us=50673 len=151 dur_ms=1222 t_end_detect_ms=250 t_end_to_label_us=55217
+1796490953.793 G pred=18 name=twist_cw p=0.303 t_pre_us=1146 t_inf_us=50686 len=104 dur_ms=833 t_end_detect_ms=250 t_end_to_label_us=54994
+1796490959.432 G pred=19 name=twist_ccw p=0.415 t_pre_us=1144 t_inf_us=50678 len=131 dur_ms=1056 t_end_detect_ms=250 t_end_to_label_us=54567
+1796490965.066 G pred=18 name=twist_cw p=0.342 t_pre_us=1160 t_inf_us=50645 len=114 dur_ms=915 t_end_detect_ms=250 t_end_to_label_us=55640
+1796490970.837 G pred=19 name=twist_ccw p=0.444 t_pre_us=1147 t_inf_us=50651 len=119 dur_ms=956 t_end_detect_ms=250 t_end_to_label_us=55895
+1796490971.863 MEM {"tag":"now","ram_total":262144,"data_bss":241064,"heap_peak":4696,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1796490971.945 PLAN {"rc":0,"budget":175104,"params_w":22544,"params_g":22544,"params_v":22544,"acts":6176,"new_raw":3072,"replay":98122,"used":175002,"entry_bytes":131,"capacity":749,"filled":560,"n_trainable":5636,"latent_n":256,"required_min":76880}

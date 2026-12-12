@@ -52,6 +52,8 @@ typedef struct {
   float lr, momentum, wd;
   uint32_t seed;
   int cap_limit;      /* optional cap on replay entries (0 = fill budget) */
+  float imprint_margin; /* imprinted bias starts this fraction of (best - mean old logit) below the best old
+                          class at the new examples' mean embedding; 0 = tie with the best (original) */
 } b1_cfg_t;
 
 typedef struct {

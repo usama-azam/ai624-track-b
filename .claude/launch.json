@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "b1-hold-guide",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "B1_teach_a_gesture/hold_guide"],
+      "port": 8765
+    }
+  ]
+}

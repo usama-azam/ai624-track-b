@@ -28,6 +28,8 @@ RESULTS = HERE.parent / "results"
 def main():
     ap = argparse.ArgumentParser()
     add_cfg_args(ap)
+    # the host learner must load the model compiled into the firmware; lr = firmware default and host sweeps (3e-4)
+    ap.set_defaults(model="wide_qat", lr=0.0003)
     ap.add_argument("--port", default=None)
     ap.add_argument("--visitor", default="C1")
     ap.add_argument("--n-test", type=int, default=200, help="0 = all remaining visitor recordings")
@@ -44,7 +46,8 @@ def main():
         print(f"NOTE: board budget {info['budget']} != --budget {a.budget}; using the board's for the host run")
         a.budget = info["budget"]
     plan = b.configure(split=a.split, bits=a.bits, policy=a.policy, evict=a.evict, steps=a.steps, bnew=a.b_new,
-                       brep=a.b_rep, aug=a.aug, imprint=a.imprint, lr=a.lr, mom=a.momentum, seed=a.seed, cap=a.cap_limit)
+                       brep=a.b_rep, aug=a.aug, imprint=a.imprint, lr=a.lr, mom=a.momentum, seed=a.seed, cap=a.cap_limit,
+                       margin=a.imprint_margin)
     rc, host_plan = L.configure(cfg, a.budget)
     print("device plan", plan)
     print("host plan  ", host_plan)

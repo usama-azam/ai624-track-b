@@ -1,0 +1,106 @@
+1796455523.103 OK
+1796455523.111 INFO {"model":"wide_qat","parse":0,"n_conv":4,"C":6,"T":64,"n_base":14,"n_pool":560,"blob":228540,"learner":1,"budget":175104,"split":3,"bits":4,"policy":2,"evict":1,"steps":60,"lr":0.001000,"imu_hz":119.00,"axis":[1,3,2,3,1,-2],"seg":[1.20,0.60,3,15],"known":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+1796455706.219 ERR unknown --MODEL
+1796455816.047 ERR unknown QUITE
+1796455934.444 G pred=19 name=twist_ccw p=0.272 t_pre_us=1138 t_inf_us=51213 len=78 t_end_detect_ms=126.1 t_end_to_label_us=56429
+1796455935.184 G pred=0 name=swipe_right p=0.372 t_pre_us=1129 t_inf_us=51312 len=60 t_end_detect_ms=126.1 t_end_to_label_us=55887
+1796455935.658 G pred=19 name=twist_ccw p=0.286 t_pre_us=1132 t_inf_us=51277 len=37 t_end_detect_ms=126.1 t_end_to_label_us=56571
+1796455941.220 G pred=19 name=twist_ccw p=0.529 t_pre_us=1141 t_inf_us=51327 len=81 t_end_detect_ms=126.1 t_end_to_label_us=56335
+1796455943.110 G pred=19 name=twist_ccw p=0.653 t_pre_us=1156 t_inf_us=51439 len=62 t_end_detect_ms=126.1 t_end_to_label_us=56998
+1796455945.111 G pred=19 name=twist_ccw p=0.493 t_pre_us=1128 t_inf_us=51401 len=78 t_end_detect_ms=126.1 t_end_to_label_us=57967
+1796455946.912 G pred=19 name=twist_ccw p=0.494 t_pre_us=1140 t_inf_us=51510 len=97 t_end_detect_ms=126.1 t_end_to_label_us=55931
+1796455950.179 G pred=19 name=twist_ccw p=0.497 t_pre_us=1142 t_inf_us=51505 len=193 t_end_detect_ms=126.1 t_end_to_label_us=57543
+1796455951.569 G pred=19 name=twist_ccw p=0.694 t_pre_us=1124 t_inf_us=51567 len=132 t_end_detect_ms=126.1 t_end_to_label_us=57295
+1796455952.518 G pred=19 name=twist_ccw p=0.244 t_pre_us=1150 t_inf_us=51475 len=69 t_end_detect_ms=126.1 t_end_to_label_us=55354
+1796455953.169 G pred=19 name=twist_ccw p=0.364 t_pre_us=1155 t_inf_us=51319 len=47 t_end_detect_ms=126.1 t_end_to_label_us=55449
+1796455953.765 SEGREJECT len=29
+1796455954.321 G pred=19 name=twist_ccw p=0.362 t_pre_us=1137 t_inf_us=51481 len=38 t_end_detect_ms=126.1 t_end_to_label_us=55858
+1796455956.198 G pred=19 name=twist_ccw p=0.444 t_pre_us=1128 t_inf_us=51497 len=138 t_end_detect_ms=126.1 t_end_to_label_us=57408
+1796455958.862 G pred=19 name=twist_ccw p=0.603 t_pre_us=1170 t_inf_us=51399 len=92 t_end_detect_ms=126.1 t_end_to_label_us=56250
+1796455959.566 G pred=19 name=twist_ccw p=0.622 t_pre_us=1130 t_inf_us=51331 len=29 t_end_detect_ms=126.1 t_end_to_label_us=57963
+1796455960.794 SEGREJECT len=27
+1796455961.389 SEGREJECT len=24
+1796455963.478 G pred=19 name=twist_ccw p=0.390 t_pre_us=1137 t_inf_us=51339 len=110 t_end_detect_ms=126.1 t_end_to_label_us=56890
+1796455964.182 SEGREJECT len=28
+1796455964.945 G pred=0 name=swipe_right p=0.248 t_pre_us=1122 t_inf_us=51307 len=49 t_end_detect_ms=126.1 t_end_to_label_us=57059
+1796455967.487 G pred=19 name=twist_ccw p=0.391 t_pre_us=1152 t_inf_us=51402 len=50 t_end_detect_ms=126.1 t_end_to_label_us=56589
+1796456085.326 SEGREJECT len=27
+1796456088.884 G pred=19 name=twist_ccw p=0.510 t_pre_us=1139 t_inf_us=51311 len=45 t_end_detect_ms=126.1 t_end_to_label_us=55984
+1796456089.371 G pred=19 name=twist_ccw p=0.574 t_pre_us=1131 t_inf_us=51389 len=20 t_end_detect_ms=126.1 t_end_to_label_us=56293
+1796456089.592 SEGREJECT len=27
+1796456117.157 G pred=19 name=twist_ccw p=0.418 t_pre_us=1153 t_inf_us=51390 len=58 t_end_detect_ms=126.1 t_end_to_label_us=55649
+1796456146.611 G pred=19 name=twist_ccw p=0.273 t_pre_us=1128 t_inf_us=51364 len=34 t_end_detect_ms=126.1 t_end_to_label_us=55744
+1796456161.227 G pred=19 name=twist_ccw p=0.460 t_pre_us=1127 t_inf_us=51368 len=118 t_end_detect_ms=126.1 t_end_to_label_us=56138
+1796456162.499 G pred=0 name=swipe_right p=0.604 t_pre_us=1139 t_inf_us=51467 len=128 t_end_detect_ms=126.1 t_end_to_label_us=56130
+1796456163.408 G pred=19 name=twist_ccw p=0.809 t_pre_us=1127 t_inf_us=51392 len=79 t_end_detect_ms=126.1 t_end_to_label_us=55914
+1796456164.131 G pred=0 name=swipe_right p=0.303 t_pre_us=1128 t_inf_us=51428 len=67 t_end_detect_ms=126.1 t_end_to_label_us=55690
+1796456165.010 G pred=19 name=twist_ccw p=0.860 t_pre_us=1157 t_inf_us=51409 len=59 t_end_detect_ms=126.1 t_end_to_label_us=55956
+1796456166.013 G pred=0 name=swipe_right p=0.590 t_pre_us=1128 t_inf_us=51324 len=86 t_end_detect_ms=126.1 t_end_to_label_us=55421
+1796456166.906 G pred=19 name=twist_ccw p=0.811 t_pre_us=1135 t_inf_us=51457 len=54 t_end_detect_ms=126.1 t_end_to_label_us=56471
+1796456168.075 G pred=0 name=swipe_right p=0.640 t_pre_us=1137 t_inf_us=51395 len=88 t_end_detect_ms=126.1 t_end_to_label_us=57209
+1796456172.086 G pred=19 name=twist_ccw p=0.789 t_pre_us=1146 t_inf_us=51555 len=62 t_end_detect_ms=126.1 t_end_to_label_us=56427
+1796456173.352 G pred=0 name=swipe_right p=0.183 t_pre_us=1124 t_inf_us=51463 len=109 t_end_detect_ms=126.1 t_end_to_label_us=57574
+1796456176.043 G pred=19 name=twist_ccw p=0.401 t_pre_us=1131 t_inf_us=51518 len=114 t_end_detect_ms=126.1 t_end_to_label_us=55818
+1796456177.898 G pred=19 name=twist_ccw p=0.278 t_pre_us=1129 t_inf_us=51480 len=142 t_end_detect_ms=126.1 t_end_to_label_us=56003
+1796456178.862 G pred=19 name=twist_ccw p=0.720 t_pre_us=1143 t_inf_us=51447 len=67 t_end_detect_ms=126.1 t_end_to_label_us=55403
+1796456179.725 G pred=0 name=swipe_right p=0.481 t_pre_us=1149 t_inf_us=51334 len=78 t_end_detect_ms=126.1 t_end_to_label_us=56073
+1796456180.708 G pred=19 name=twist_ccw p=0.657 t_pre_us=1128 t_inf_us=51413 len=73 t_end_detect_ms=126.1 t_end_to_label_us=56021
+1796456181.426 G pred=0 name=swipe_right p=0.210 t_pre_us=1134 t_inf_us=51318 len=67 t_end_detect_ms=126.1 t_end_to_label_us=55710
+1796456182.501 G pred=19 name=twist_ccw p=0.562 t_pre_us=1132 t_inf_us=51439 len=64 t_end_detect_ms=126.1 t_end_to_label_us=56455
+1796456183.458 G pred=12 name=v_shape p=0.158 t_pre_us=1131 t_inf_us=51217 len=70 t_end_detect_ms=126.1 t_end_to_label_us=56409
+1796456184.831 G pred=19 name=twist_ccw p=0.483 t_pre_us=1137 t_inf_us=51510 len=69 t_end_detect_ms=126.1 t_end_to_label_us=55443
+1796456185.944 G pred=0 name=swipe_right p=0.282 t_pre_us=1145 t_inf_us=51444 len=69 t_end_detect_ms=126.1 t_end_to_label_us=55759
+1796456187.063 G pred=19 name=twist_ccw p=0.669 t_pre_us=1124 t_inf_us=51412 len=55 t_end_detect_ms=126.1 t_end_to_label_us=56452
+1796456187.807 G pred=0 name=swipe_right p=0.263 t_pre_us=1122 t_inf_us=51419 len=63 t_end_detect_ms=126.1 t_end_to_label_us=55783
+1796456188.768 G pred=19 name=twist_ccw p=0.676 t_pre_us=1133 t_inf_us=51406 len=52 t_end_detect_ms=126.1 t_end_to_label_us=55518
+1796456189.607 G pred=0 name=swipe_right p=0.395 t_pre_us=1143 t_inf_us=51410 len=72 t_end_detect_ms=126.1 t_end_to_label_us=56357
+1796456191.543 G pred=19 name=twist_ccw p=0.192 t_pre_us=1132 t_inf_us=51377 len=158 t_end_detect_ms=126.1 t_end_to_label_us=55295
+1796456193.748 G pred=0 name=swipe_right p=0.280 t_pre_us=1129 t_inf_us=51432 len=163 t_end_detect_ms=126.1 t_end_to_label_us=55966
+1796456205.848 G pred=0 name=swipe_right p=0.436 t_pre_us=1142 t_inf_us=51357 len=38 t_end_detect_ms=126.1 t_end_to_label_us=55561
+1796456206.549 G pred=19 name=twist_ccw p=0.508 t_pre_us=1133 t_inf_us=51459 len=42 t_end_detect_ms=126.1 t_end_to_label_us=56646
+1796456207.626 G pred=1 name=swipe_left p=0.290 t_pre_us=1141 t_inf_us=51355 len=51 t_end_detect_ms=126.1 t_end_to_label_us=55569
+1796456208.506 G pred=19 name=twist_ccw p=0.812 t_pre_us=1159 t_inf_us=51496 len=65 t_end_detect_ms=126.1 t_end_to_label_us=57279
+1796456209.424 G pred=0 name=swipe_right p=0.321 t_pre_us=1136 t_inf_us=51378 len=70 t_end_detect_ms=126.1 t_end_to_label_us=56247
+1796456209.841 G pred=1 name=swipe_left p=0.424 t_pre_us=1156 t_inf_us=51363 len=24 t_end_detect_ms=126.1 t_end_to_label_us=57647
+1796456212.417 G pred=19 name=twist_ccw p=0.452 t_pre_us=1156 t_inf_us=51509 len=216 t_end_detect_ms=126.1 t_end_to_label_us=55619
+1796456212.932 G pred=19 name=twist_ccw p=0.323 t_pre_us=1136 t_inf_us=51369 len=25 t_end_detect_ms=126.1 t_end_to_label_us=57306
+1796456213.242 SEGREJECT len=28
+1796456342.854 G pred=19 name=twist_ccw p=0.484 t_pre_us=1123 t_inf_us=51496 len=32 t_end_detect_ms=126.1 t_end_to_label_us=55576
+1796456345.344 SEGREJECT len=28
+1796456352.056 G pred=11 name=poke_down p=0.338 t_pre_us=1131 t_inf_us=51463 len=56 t_end_detect_ms=126.1 t_end_to_label_us=56152
+1796456354.411 G pred=19 name=twist_ccw p=0.531 t_pre_us=1134 t_inf_us=51310 len=20 t_end_detect_ms=126.1 t_end_to_label_us=56100
+1796456357.948 G pred=19 name=twist_ccw p=0.239 t_pre_us=1156 t_inf_us=51324 len=168 t_end_detect_ms=126.1 t_end_to_label_us=55721
+1796456398.595 G pred=19 name=twist_ccw p=0.163 t_pre_us=1135 t_inf_us=51444 len=40 t_end_detect_ms=126.1 t_end_to_label_us=57901
+1796456402.951 G pred=3 name=swipe_down p=0.262 t_pre_us=1141 t_inf_us=51293 len=47 t_end_detect_ms=126.1 t_end_to_label_us=55933
+1796456405.994 G pred=0 name=swipe_right p=0.262 t_pre_us=1153 t_inf_us=51255 len=83 t_end_detect_ms=126.1 t_end_to_label_us=55372
+1796456410.329 G pred=19 name=twist_ccw p=0.401 t_pre_us=1122 t_inf_us=51380 len=28 t_end_detect_ms=126.1 t_end_to_label_us=55413
+1796456410.959 G pred=0 name=swipe_right p=0.202 t_pre_us=1138 t_inf_us=51544 len=49 t_end_detect_ms=126.1 t_end_to_label_us=55776
+1796456412.794 G pred=19 name=twist_ccw p=0.275 t_pre_us=1141 t_inf_us=51462 len=30 t_end_detect_ms=126.1 t_end_to_label_us=56464
+1796456414.545 SEGREJECT len=26
+1796456421.519 G pred=19 name=twist_ccw p=0.578 t_pre_us=1133 t_inf_us=51492 len=158 t_end_detect_ms=126.1 t_end_to_label_us=55694
+1796456424.164 G pred=19 name=twist_ccw p=0.402 t_pre_us=1148 t_inf_us=51382 len=107 t_end_detect_ms=126.1 t_end_to_label_us=57124
+1796456429.830 SEGREJECT len=300
+1796456431.252 G pred=19 name=twist_ccw p=0.366 t_pre_us=1147 t_inf_us=51322 len=29 t_end_detect_ms=126.1 t_end_to_label_us=56075
+1796456433.377 G pred=19 name=twist_ccw p=0.497 t_pre_us=1137 t_inf_us=51295 len=226 t_end_detect_ms=126.1 t_end_to_label_us=55285
+1796456436.093 G pred=19 name=twist_ccw p=0.438 t_pre_us=1122 t_inf_us=51508 len=205 t_end_detect_ms=126.1 t_end_to_label_us=55861
+1796456436.357 SEGREJECT len=29
+1796456442.652 SEGREJECT len=300
+1796456443.185 G pred=19 name=twist_ccw p=0.290 t_pre_us=1118 t_inf_us=51344 len=43 t_end_detect_ms=126.1 t_end_to_label_us=56089
+1796456447.740 G pred=18 name=twist_cw p=0.285 t_pre_us=1124 t_inf_us=51453 len=31 t_end_detect_ms=126.1 t_end_to_label_us=56089
+1796456450.375 G pred=0 name=swipe_right p=0.431 t_pre_us=1141 t_inf_us=51364 len=31 t_end_detect_ms=126.1 t_end_to_label_us=55328
+1796456453.936 G pred=19 name=twist_ccw p=0.367 t_pre_us=1137 t_inf_us=51415 len=101 t_end_detect_ms=126.1 t_end_to_label_us=55588
+1796456459.301 G pred=0 name=swipe_right p=0.529 t_pre_us=1138 t_inf_us=51139 len=61 t_end_detect_ms=126.1 t_end_to_label_us=55990
+1796456460.584 G pred=0 name=swipe_right p=0.142 t_pre_us=1144 t_inf_us=51438 len=93 t_end_detect_ms=126.1 t_end_to_label_us=55484
+1796456471.803 G pred=0 name=swipe_right p=0.211 t_pre_us=1144 t_inf_us=51384 len=105 t_end_detect_ms=126.1 t_end_to_label_us=56285
+1796456472.386 SEGREJECT len=31
+1796456478.933 G pred=19 name=twist_ccw p=0.234 t_pre_us=1128 t_inf_us=51253 len=117 t_end_detect_ms=126.1 t_end_to_label_us=57986
+1796456481.068 G pred=19 name=twist_ccw p=0.407 t_pre_us=1142 t_inf_us=51373 len=22 t_end_detect_ms=126.1 t_end_to_label_us=57085
+1796456484.213 G pred=19 name=twist_ccw p=0.254 t_pre_us=1128 t_inf_us=51488 len=204 t_end_detect_ms=126.1 t_end_to_label_us=56347
+1796456485.435 SEGREJECT len=25
+1796456487.359 G pred=0 name=swipe_right p=0.175 t_pre_us=1137 t_inf_us=51421 len=169 t_end_detect_ms=126.1 t_end_to_label_us=56997
+1796456490.986 G pred=2 name=swipe_up p=0.442 t_pre_us=1158 t_inf_us=51426 len=259 t_end_detect_ms=126.1 t_end_to_label_us=56866
+1796456492.707 G pred=3 name=swipe_down p=0.459 t_pre_us=1130 t_inf_us=51435 len=118 t_end_detect_ms=126.1 t_end_to_label_us=55580
+1796456494.574 G pred=0 name=swipe_right p=0.193 t_pre_us=1128 t_inf_us=51428 len=99 t_end_detect_ms=126.1 t_end_to_label_us=57486
+1796456495.476 G pred=19 name=twist_ccw p=0.154 t_pre_us=1139 t_inf_us=51406 len=27 t_end_detect_ms=126.1 t_end_to_label_us=56608
+1796456501.055 G pred=13 name=x_shape p=0.164 t_pre_us=1127 t_inf_us=51368 len=91 t_end_detect_ms=126.1 t_end_to_label_us=56491
+1796456506.819 G pred=19 name=twist_ccw p=0.194 t_pre_us=1139 t_inf_us=51401 len=49 t_end_detect_ms=126.1 t_end_to_label_us=55964
