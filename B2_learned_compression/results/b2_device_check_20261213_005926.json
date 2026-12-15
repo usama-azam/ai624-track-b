@@ -1,0 +1,109 @@
+{
+ "time": "2026-12-13 00:59:01",
+ "info": {
+  "model": "qat_s222_D3_b5",
+  "streaming": 1,
+  "N": 16,
+  "bits": 5,
+  "lat_h": 18,
+  "lat_w": 22,
+  "chan_bytes": 248,
+  "layers": 4,
+  "enc_macs": 16017408,
+  "ring_bytes": 10736,
+  "k": 16,
+  "budget": 0,
+  "bw": 500,
+  "mtu": 247,
+  "ble": 1,
+  "ble_connected": 0,
+  "stream": 0,
+  "host_timeout_ms": 15000,
+  "ble_disconnects": 4,
+  "ble_forced_drops": 1
+ },
+ "mem": {
+  "tag": "now",
+  "ram_total": 262144,
+  "data_bss": 152848,
+  "heap_peak": 31472,
+  "heap_in_use": 26144,
+  "main_stack_size": 32768,
+  "main_stack_peak": 5472,
+  "isr_stack": 1024,
+  "free_now": 76800
+ },
+ "profile": [
+  {
+   "kernel": "fast",
+   "icache": 1,
+   "cpu_hz": 64000000,
+   "capture_us": 344192,
+   "encode_us": 2992740,
+   "layer0_us": 1782250,
+   "layer1_us": 784966,
+   "layer2_us": 367197,
+   "layer3_us": 58131,
+   "codes_us": 1265,
+   "pack_all_us": 17680,
+   "payload_all": 3968,
+   "macs": 16017408,
+   "cycles_per_mac": 11.958
+  },
+  {
+   "kernel": "fast",
+   "icache": 1,
+   "cpu_hz": 64000000,
+   "capture_us": 429721,
+   "encode_us": 2997560,
+   "layer0_us": 1772100,
+   "layer1_us": 797537,
+   "layer2_us": 373602,
+   "layer3_us": 54140,
+   "codes_us": 1283,
+   "pack_all_us": 17664,
+   "payload_all": 3968,
+   "macs": 16017408,
+   "cycles_per_mac": 11.977
+  },
+  {
+   "kernel": "fast",
+   "icache": 0,
+   "cpu_hz": 64000000,
+   "capture_us": 389000,
+   "encode_us": 3236008,
+   "layer0_us": 1914607,
+   "layer1_us": 881472,
+   "layer2_us": 381708,
+   "layer3_us": 58015,
+   "codes_us": 3578,
+   "pack_all_us": 16574,
+   "payload_all": 3968,
+   "macs": 16017408,
+   "cycles_per_mac": 12.93
+  }
+ ],
+ "agreement": [
+  {
+   "frame": 0,
+   "codes": 6336,
+   "identical": 6336,
+   "max_abs_diff": 0,
+   "payload_bytes": 3968
+  },
+  {
+   "frame": 1,
+   "codes": 6336,
+   "identical": 6336,
+   "max_abs_diff": 0,
+   "payload_bytes": 3968
+  },
+  {
+   "frame": 2,
+   "codes": 6336,
+   "identical": 6336,
+   "max_abs_diff": 0,
+   "payload_bytes": 3968
+  }
+ ]
+}
