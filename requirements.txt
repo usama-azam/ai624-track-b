@@ -1,0 +1,17 @@
+# Python 3.12 (64-bit). Versions tested on 2026-12-14 (Windows 11); newer ones are likely fine.
+#   python -m venv ..\.venv
+#   ..\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# Demo only (viewer + device check) needs: torch, numpy, pillow, pyserial, bleak, pygame, ziglang.
+torch>=2.12            # tested 2.15.0 (CPU is enough for the demo; training ran on Kaggle / Colab GPUs)
+torchvision>=0.27      # tested 0.29.2
+numpy                  # tested 2.5.5
+scipy                  # tested 1.18.1
+matplotlib             # tested 3.11.2
+pillow                 # tested 13.0.0
+pyserial               # tested 3.5
+bleak                  # tested 3.1.0  (BLE link to the board)
+pygame                 # tested 2.6.1  (B2 live viewer)
+ziglang                # tested 0.17.1 (compiles the firmware's C sources into the host DLL)
+lpips                  # tested 0.1.4  (B2 quality metric)
+pytorch-msssim         # tested 1.0.0  (B2 quality metric)
+kaggle                 # only for the Kaggle training kernels

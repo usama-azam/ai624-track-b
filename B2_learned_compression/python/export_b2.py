@@ -118,7 +118,7 @@ def export(model: Codec, tag: str, out: Path = HEADER) -> dict:
     out.write_text("\n".join(lines) + "\n")
     meta = dict(tag=tag, enc=model.enc_name, N=model.N, bits=model.bits, latent=(H, W), ring_bytes=ring, macs=macs,
                 naive_map_bytes=off, naive_input_bytes=CAM_H * CAM_W * 3, layers=info, ranges=ranges)
-    (out.parent / "encoder_model.json").write_text(json.dumps(meta, indent=1))
+    out.with_suffix(".json").write_text(json.dumps(meta, indent=1))
     return meta
 
 
@@ -136,15 +136,22 @@ def main():
     ap.add_argument("--ckpt", default="")
     ap.add_argument("--untrained", default="")
     ap.add_argument("--bits", type=int, default=5)
+    # second encoder in the same firmware (2026-12-14): e.g. --out .../encoder_model_fast.h --prefix B2F_
+    ap.add_argument("--out", default=str(HEADER))
+    ap.add_argument("--prefix", default="B2_", help="identifier prefix in the header (B2_ = the main encoder)")
     a = ap.parse_args()
     if a.ckpt:
         m = load_ckpt(a.ckpt); tag = Path(a.ckpt).parent.name
     else:
         torch.manual_seed(0)
         m = Codec(a.untrained or "mcucoder", "D1", a.bits).eval(); tag = f"untrained_{m.enc_name}"
-    meta = export(m, tag)
+    out = Path(a.out)
+    meta = export(m, tag, out=out)
+    if a.prefix != "B2_":
+        import re
+        out.write_text(re.sub(r"\bB2_", a.prefix, out.read_text()))
     print(json.dumps({k: v for k, v in meta.items() if k not in ("layers", "ranges")}, indent=1))
-    print("wrote", HEADER)
+    print("wrote", out)
 
 
 if __name__ == "__main__":

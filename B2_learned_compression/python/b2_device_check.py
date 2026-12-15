@@ -57,11 +57,15 @@ def main():
     ap.add_argument("--port", default=None)
     ap.add_argument("--frames", type=int, default=3)
     ap.add_argument("--no-ref", action="store_true")
-    ap.add_argument("--ckpt", default=str(HERE.parent / "runs/stage2/b2_out/qat_s222_D3_b5/model.pt"))
+    ap.add_argument("--model", type=int, default=0, help="0 = main encoder (s222), 1 = fast encoder (p8): ENC on the board")
+    ap.add_argument("--ckpt", default="", help="decoder for the preview (default: the one matching --model)")
     a = ap.parse_args()
+    a.ckpt = a.ckpt or str(HERE.parent / ("runs/stage3_fast/stage2/qat_p8_D3_b5/model.pt" if a.model else
+                                          "runs/stage2/b2_out/qat_s222_D3_b5/model.pt"))
     link = SerialLink(a.port)
     time.sleep(2.0)
-    out = {"time": time.strftime("%Y-%m-%d %H:%M:%S")}
+    out = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "model": a.model}
+    link.send(f"ENC {a.model}"); wait(link, (), "#OK")
     out["info"] = cmd_json(link, "INFO", "#INFO"); print("INFO", out["info"])
     out["mem"] = cmd_json(link, "MEM", "#MEM"); print("MEM", out["mem"])
     prof = []
@@ -75,7 +79,7 @@ def main():
     link.send("KERNEL fast"); wait(link, (), "#OK"); link.send("ICACHE 1"); wait(link, (), "#OK")
     out["profile"] = prof
 
-    enc = b2c.Int8Encoder()
+    enc = b2c.Int8Encoder(a.model)
     N, bits = enc.N, enc.bits
     agree = []
     last = None

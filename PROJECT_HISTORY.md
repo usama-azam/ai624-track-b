@@ -49,10 +49,28 @@ code + final report on 2026-12-24. All code, results, slides and reports up to n
 5. **Final evaluation table** with teaching time and latency by stage; final README clean-up and report.
 
 **B2 – what is left for the final week:**
-1. Harden the full pipeline: clean disconnect and auto-recovery after a dropped BLE link.
-2. Re-record the three live demos in one session with logs (Demo 1 budget, Demo 2 progressive k, Demo 3
-   decoders D1–D4). Re-test the budget demo with `--fps-target 0.3`.
-3. Faster encoding (2.5 s bench / 3.07 s live): faster depthwise kernel or pause BLE during encode (1.8 s without).
+1. ~~Harden the full pipeline: clean disconnect and auto-recovery after a dropped BLE link.~~ Done 2026-12-13:
+   forced drop + adaptive host-silence watchdog on the board, heartbeat + 15 s command timeout on the host (section 4.4,
+   item 6). Full BLE sweep and a 24-cycle stress run pass. Disconnect Bluetooth audio before demos (it caused 3 %
+   notification loss).
+2. ~~Re-record the three live demos in one session with logs (Demo 1 budget, Demo 2 progressive k, Demo 3
+   decoders D1–D4). Re-test the budget demo with `--fps-target 0.3`.~~ Done 2026-12-13 (README_B2, "Live demos
+   over BLE"): 30 frames in 110 s, no drop; k = ⌊bw / 0.3 / 248⌋ exactly from 250 to ≥1,483 B/s.
+3. ~~Faster encoding (2.5 s bench / 3.07 s live): faster depthwise kernel or pause BLE during encode (1.8 s without).~~
+   2026-12-13: new encoder p4 (3.65 M MACs, trained on Colab), deployed: encode 0.74 s (4×), 0.57 fps over BLE,
+   equal quality at k=3–6, −0.4 dB at k=16 (README_B2 "Fast encoder p4").
+   2026-12-14: p8 (3.04 M MACs) and s222_lite also trained to the end; p8 deployed: encode 0.57–0.64 s (5.1× s222),
+   equal to p4 from k=3, +0.85 dB at k=1 (README_B2 "Fast encoders p4 / p8").
+   2026-12-14: 12-channel cap + overlapped BLE sending + expanded-weight kernel (encode 0.42 s, bit-exact):
+   BLE ~0.55 → ~1.05 fps (README_B2 "Frame rate"). Link drops ~every 1–2 min at that rate, auto-recovering.
+   2026-12-14 (late): **s222 flashed back as the main codec** (PDF: one fixed, strongest encoder for Tasks 6–8 and
+   Demo 3; p4/p8 = encoder exploration). Layer 0 padded 75→76 onto the new kernel: s222 encode 2.5–2.9 → 2.0 s,
+   bit-exact, 0.36 fps over BLE (README_B2 "s222 back as the main codec"). p8 build kept for a fast-mode demo.
+   Encode-time spread (1 in 6 runs 1.4–1.8 s) investigated: not interrupts, data, cache misses or flash vs RAM;
+   output identical; unresolved hardware effect. Added a 30 s hardware watchdog.
+   Two-encoder firmware: s222 (ENC 0, default) + p8 (ENC 1) in one build, switched live from the viewer (key E);
+   both bit-exact on the board; RAM unchanged (README_B2 "Two encoders in one firmware"). Open: BLE link drops ~1 per 100–300 s
+   (board auto-resets, viewer reconnects; README_B2 BLE item 7).
 4. Channels 12–16 add < 0.01 dB but 31 % of the bytes: re-weight later channels or cap at 11.
 5. Final quality + device tables for the deployed model; README and report.
 6. Points the Week 2 B2 slides did not cover well and the final report should: the full JPEG comparison,
@@ -74,7 +92,7 @@ code + final report on 2026-12-24. All code, results, slides and reports up to n
 | B1 IMU axis calibration | Done 2026-11-21 (4-pose method); gyro bias now subtracted |
 | B1 live teach demo | Done once (twist_cw taught live in 36.6 s). **No labelled live accuracy yet**, see section 6 |
 | B2 codec training (Kaggle T4) | Done. Encoder `s222`, decoders D1-D4 + Swin, QAT at 4/5/6 bits |
-| B2 deployed encoder | `qat_s222_D3_b5` (5-bit, 16 channels); board == PC bit-exact |
+| B2 deployed encoder | `qat_s222_D3_b5` (5-bit, 16 channels; streams k≤12); board == PC bit-exact; encode 2.0 s, 0.36 fps BLE |
 | B2 BLE link | Working, 7.9 KB/s lossless after 5 firmware fixes (section 4.4) |
 | B2 live demos 1-3 | Done over BLE (images in `B2_learned_compression/results/`) |
 | Written report + slides | Week 2 done (2026-12-05): `B1_teach_a_gesture/presentation_week2/B1_week2_slides.pdf` + `B1_week2_report.pdf`; `B2_learned_compression/presentation_week2/B2_week2_slides.pdf` + `B2_week2_report.pdf`. Final report (due 2026-12-24) not started |
@@ -223,6 +241,12 @@ with `--user <their_kaggle_name>`).
 5. The board did not re-advertise after a disconnect, and the radio sometimes kept a stale connection. Fix:
    re-advertise from `loop()`, drop stale handles, `DISC` command; the viewer reconnects automatically,
    retries scans 3×, and sends `DISC` over USB if the board cannot be found.
+6. (2026-12-13) The board stayed "connected" to a host script that had exited: a command sent during encode waited
+   up to 3.6 s against a 5 s host timeout; Windows keeps the link of a process that exits without disconnecting;
+   and ArduinoBLE never forgets a dead peer, so `DISC` could not recover. Fix: `ble_fix_force_drop()` + a
+   host-silence watchdog on the board (8 s + the board's own longest busy stretch: ~8 s idle, ~11.5 s streaming,
+   ~17 s with `KERNEL ref`), a 3 s heartbeat and a 15 s command timeout in `b2_link.BleLink`.
+   Details and tests in README_B2.
 
 ### 4.5 Live demos (viewer `python/b2_viewer.py --link ble`)
 1. Budget control (UP/DOWN): `results/b2_live_*.csv`. The viewer's `--fps-target` now defaults to the real
