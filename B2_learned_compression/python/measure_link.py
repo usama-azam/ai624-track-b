@@ -41,9 +41,10 @@ def tput(link, ms):
                 mtu=getattr(link, "mtu", None))
 
 
-def sweep(link, budgets, seconds, fps_target):
+def sweep(link, budgets, seconds, fps_target, rows=None):
+    """rows: list filled in place, so the finished budgets survive a failure later in the sweep"""
     link.send(f"FPS {fps_target}")
-    rows = []
+    rows = [] if rows is None else rows
     for bw in budgets:
         link.send(f"BW {bw}"); time.sleep(0.5)
         while not link.q.empty():
@@ -82,8 +83,15 @@ def main():
     s.add_argument("--seconds", type=float, default=20); s.add_argument("--fps-target", type=float, default=1.0)
     a = ap.parse_args()
     link = BleLink() if a.link == "ble" else SerialLink(a.port)
+    rows, err = [], None
     try:
-        res = tput(link, a.ms) if a.cmd == "tput" else sweep(link, a.budgets, a.seconds, a.fps_target)
+        res = tput(link, a.ms) if a.cmd == "tput" else sweep(link, a.budgets, a.seconds, a.fps_target, rows)
+    except Exception as e:  # noqa: BLE001 - keep the budgets that finished
+        if a.cmd != "sweep":
+            raise
+        err = f"{type(e).__name__}: {e}"
+        print("sweep stopped early:", err)
+        res = dict(rows=rows, error=err)
     finally:
         link.close()
     print(json.dumps(res, indent=1))

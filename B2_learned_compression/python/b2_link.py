@@ -8,6 +8,7 @@ Messages put on `link.q`:
 from __future__ import annotations
 
 import asyncio
+import atexit
 import queue
 import struct
 import threading
@@ -24,7 +25,8 @@ NAME = "AI624-B2"
 
 def parse_header(b: bytes) -> dict:
     magic, fid, N, bits, k, typ, H, W, cap, enc = struct.unpack("<2sHBBBBHHII", b[:20])
-    return dict(fid=fid, N=N, bits=bits, k=k, type=typ, H=H, W=W, cap_us=cap, enc_us=enc)
+    # byte 7: frame type in the low nibble, encoder id (ENC 0|1) in the high nibble (2026-12-14)
+    return dict(fid=fid, N=N, bits=bits, k=k, type=typ & 0x0F, model=typ >> 4, H=H, W=W, cap_us=cap, enc_us=enc)
 
 
 def find_serial() -> str:
@@ -99,7 +101,21 @@ class SerialLink:
 
 
 class BleLink:
+    """BLE link to the board.
+
+    Robustness (2026-12-13, after the link got stuck three times on a new PC):
+    - commands wait up to CMD_TIMEOUT_S for the board's ATT response. The board answers a write only between
+      frames, so one sent during capture + encode waits ~3.5-4.5 s; the old 5 s limit was too tight, and the
+      resulting TimeoutError ended scripts without a clean disconnect;
+    - a heartbeat ("HB", write without response) every HB_PERIOD_S feeds the board's host-silence watchdog
+      (B2_BLE_HOST_TIMEOUT_MS): if this process dies without disconnecting and Windows keeps the link open, the
+      board drops it by itself (after 8 s + its longest busy stretch: ~8 s idle, ~12 s while streaming) instead
+      of staying 'connected' to nobody;
+    - writes are serialised (one GATT write at a time), and close() also runs at interpreter exit.
+    """
     kind = "ble"
+    CMD_TIMEOUT_S = 15.0
+    HB_PERIOD_S = 3.0
 
     def __init__(self, name=NAME, timeout=15.0):
         self.q: queue.Queue = queue.Queue()
@@ -110,13 +126,37 @@ class BleLink:
         self._buf = bytearray(); self._t0 = None
         self.name, self.timeout = name, timeout
         self.connected = False; self.reconnects = 0
+        self._wlock = threading.Lock()
+        self._closed = threading.Event()
         ready = threading.Event()
         self._err = None
         threading.Thread(target=self._thread, args=(name, timeout, ready), daemon=True).start()
         ready.wait(3 * timeout + 15)
         if self._err:
             raise RuntimeError(self._err)
+        atexit.register(self.close)
+        threading.Thread(target=self._heartbeat, daemon=True).start()
         self.send(f"MTU {self.mtu}")
+
+    def _write(self, data: bytes, response: bool, timeout: float):
+        fut = asyncio.run_coroutine_threadsafe(self.client.write_gatt_char(CTRL, data, response=response), self.loop)
+        try:
+            return fut.result(timeout)
+        except BaseException:
+            fut.cancel()
+            raise
+
+    def _heartbeat(self):
+        while not self._closed.wait(self.HB_PERIOD_S):
+            # skip while a command is in flight: the command itself proves to the board that the host is alive
+            if not self.connected or not self._wlock.acquire(blocking=False):
+                continue
+            try:
+                self._write(b"HB", response=False, timeout=5.0)
+            except Exception:  # noqa: BLE001 - a lost heartbeat is harmless; link loss is reported by bleak
+                pass
+            finally:
+                self._wlock.release()
 
     def _thread(self, name, timeout, ready):
         asyncio.set_event_loop(self.loop)
@@ -186,12 +226,17 @@ class BleLink:
             self._t0 = None; self._ok = False
 
     def send(self, cmd: str):
-        fut = asyncio.run_coroutine_threadsafe(self.client.write_gatt_char(CTRL, cmd.encode(), response=True), self.loop)
-        fut.result(5)
+        with self._wlock:
+            self._write(cmd.encode(), response=True, timeout=self.CMD_TIMEOUT_S)
 
     def close(self):
+        if self._closed.is_set():
+            return
+        self._closed.set()
         try:
-            asyncio.run_coroutine_threadsafe(self.client.disconnect(), self.loop).result(5)
+            with self._wlock:   # let an in-flight command finish, so the disconnect is not refused as busy
+                asyncio.run_coroutine_threadsafe(self.client.disconnect(), self.loop).result(10)
         except Exception:
             pass
+        self.connected = False
         self.loop.call_soon_threadsafe(self.loop.stop)

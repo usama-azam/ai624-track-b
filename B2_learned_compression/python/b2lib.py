@@ -42,6 +42,17 @@ ENCODERS: dict[str, list[tuple]] = {
     "mcu_s16_n48": [(3, 16, 7, 2, 3, "relu", 1), (16, 16, 5, 4, 1, "relu", 1), (16, 48, 3, 2, 1, "none", 1)],
     # Task 5 "different encoder idea": GDN nonlinearity (Balle et al. 2017) instead of ReLU
     "mcu_gdn": [(3, 16, 7, 2, 3, "gdn", 1), (16, 16, 5, 4, 1, "gdn", 1), (16, 12, 3, 1, 1, "none", 1)],
+    # ---- fast encoders (2026-12-13). On the Nano, s222 encodes in ~2.9 s and layers 0-1 (full / half
+    # resolution, 13.1 of its 16.0 M MACs) take 2.6 s of that. Same latent (16 ch @1/8, 18x22 at QCIF),
+    # so payload, BLE protocol and the decoders are unchanged; only the early, high-resolution layers shrink.
+    # s222 with a thin 3x3 stem (8 ch): 7.0 M MACs
+    "s222_lite": [(3, 8, 3, 2, 1, "relu", 1), (8, 24, 3, 2, 1, "relu", 1), (24, 32, 3, 2, 1, "relu", 1),
+                  (32, 16, 1, 1, 0, "none", 1)],
+    # patchify stem: non-overlapping 4x4 patches -> 16 ch at 1/4, then one 3x3/2: 3.6 M MACs
+    "p4": [(3, 16, 4, 4, 0, "relu", 1), (16, 32, 3, 2, 1, "relu", 1), (32, 32, 1, 1, 0, "relu", 1),
+           (32, 16, 1, 1, 0, "none", 1)],
+    # extreme: non-overlapping 8x8 patches straight to 1/8, then two 1x1: 3.0 M MACs
+    "p8": [(3, 32, 8, 8, 0, "relu", 1), (32, 32, 1, 1, 0, "relu", 1), (32, 16, 1, 1, 0, "none", 1)],
 }
 
 

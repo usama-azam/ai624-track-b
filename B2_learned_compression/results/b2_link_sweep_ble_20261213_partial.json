@@ -1,0 +1,10 @@
+{
+ "note": "2026-12-13, new PC, earbuds disconnected, GAP 30 ms default, FPS 1, 20 s per budget. Script raised TimeoutError on a control write right after BW 500 was set; the 500 B/s row was not recorded and the board was left in the stale-connection state (ble_connected=1, not advertising). Rows copied from the console output.",
+ "rows": [
+  {"bw": 4000, "frames": 5, "fps": 0.2502, "k": 16.0, "payload": 3968.0, "bpp": 1.2525, "capture_ms": 472.6, "encode_ms": 2938.4, "transmit_ms": 408.1},
+  {"bw": 3000, "frames": 5, "fps": 0.2858, "k": 12.0, "payload": 2976.0, "bpp": 0.9394, "capture_ms": 345.9, "encode_ms": 2825.4, "transmit_ms": 327.6},
+  {"bw": 2000, "frames": 5, "fps": 0.2769, "k": 8.0, "payload": 1984.0, "bpp": 0.6263, "capture_ms": 345.9, "encode_ms": 2954.7, "transmit_ms": 149.9},
+  {"bw": 1500, "frames": 5, "fps": 0.2803, "k": 6.0, "payload": 1488.0, "bpp": 0.4697, "capture_ms": 388.2, "encode_ms": 2796.2, "transmit_ms": 86.5},
+  {"bw": 1000, "frames": 5, "fps": 0.2870, "k": 4.0, "payload": 992.0, "bpp": 0.3131, "capture_ms": 451.4, "encode_ms": 2955.4, "transmit_ms": 157.2}
+ ]
+}

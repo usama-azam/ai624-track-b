@@ -18,7 +18,7 @@ ROOT = HERE.parents[1]
 FW = HERE.parent / "firmware" / "b2_encoder" / "src"
 DLL = HERE / "host" / "b2_host.dll"
 SRCS = [FW / "nanoml" / "nm_ops.c", FW / "b2" / "b2_enc.c", HERE / "host" / "b2_host.c"]
-DEPS = SRCS + [FW / "b2" / "encoder_model.h", FW / "b2" / "b2_enc.h", FW / "nanoml" / "nm_ops.h"]
+DEPS = SRCS + [FW / "b2" / "encoder_model.h", FW / "b2" / "encoder_model_fast.h", FW / "b2" / "b2_enc.h", FW / "nanoml" / "nm_ops.h"]
 
 
 def build(force=False):
@@ -32,9 +32,11 @@ def build(force=False):
 
 
 class Int8Encoder:
-    def __init__(self):
+    def __init__(self, model: int = 0):
+        """model 0 = main encoder (encoder_model.h), 1 = fast encoder (encoder_model_fast.h), as ENC on the board."""
         build()
         self.lib = C.CDLL(str(DLL))
+        self.lib.h_set_model(int(model))
         info = np.zeros(8, np.int32)
         self.lib.h_info.argtypes = [np.ctypeslib.ndpointer(np.int32)]
         self.lib.h_info(info)

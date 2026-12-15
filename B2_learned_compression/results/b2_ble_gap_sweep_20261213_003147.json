@@ -1,0 +1,45 @@
+{
+ "pc": "new PC (2026-12-13)",
+ "rows": [
+  {
+   "gap_ms": 30.0,
+   "sent": 79056,
+   "received": 76616,
+   "loss_pct": 3.09,
+   "delivered_Bps": 7633.1,
+   "connected": true
+  },
+  {
+   "gap_ms": 40.0,
+   "sent": 60024,
+   "received": 59536,
+   "loss_pct": 0.81,
+   "delivered_Bps": 5977.3,
+   "connected": true
+  },
+  {
+   "gap_ms": 45.0,
+   "sent": 53192,
+   "received": 53192,
+   "loss_pct": 0.0,
+   "delivered_Bps": 5302.8,
+   "connected": true
+  },
+  {
+   "gap_ms": 50.0,
+   "sent": 48312,
+   "received": 47824,
+   "loss_pct": 1.01,
+   "delivered_Bps": 4783.6,
+   "connected": true
+  },
+  {
+   "gap_ms": 60.0,
+   "sent": 40260,
+   "received": 40260,
+   "loss_pct": 0.0,
+   "delivered_Bps": 4020.0,
+   "connected": true
+  }
+ ]
+}
