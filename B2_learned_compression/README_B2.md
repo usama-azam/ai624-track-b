@@ -18,10 +18,15 @@ python/
   export_b2.py                  int8 quantisation of a trained encoder -> encoder_model.h
   b2c.py / host/b2_host.c       firmware encoder compiled for the PC (exact device latents), unpacking
   b2_link.py                    serial / BLE (bleak) transport, frame reassembly
-  b2_viewer.py                  live demo (pygame): budget control, progressive grid, decoder-capacity grid
+  b2_viewer.py                  live demo (pygame): budget control, progressive grid, decoder-capacity grid,
+                                encoder switch (E) — step-by-step guide: ../DEMO_B2.md
+  check_encoders_host.py        host check of every candidate encoder: fast kernel == reference, int8 vs float
+  b2_rate_test.py               BLE frame rate + link drops per phase of board commands (frame-rate tables)
   measure_link.py               BLE/serial throughput + bitrate-control sweep (Task 10)
   report_b2.py                  tables + RD plots from the Kaggle results
 kaggle/build_kernel.py          builds + pushes the GPU training kernels (stage1/, stage2/)
+colab/build_notebook.py         builds colab/b2_fast_encoders.ipynb: screening + D3/QAT training of the fast encoders
+                                s222_lite / p4 / p8 (b2lib.ENCODERS, 2026-12-13) on Colab, no credentials needed
 runs/                           downloaded Kaggle outputs (checkpoints + results_stage*.json)
 ```
 
@@ -113,6 +118,76 @@ the bitrate control matters when the link is shared or slower (the budget emulat
    drops every connection handle and advertises again; `DISC` (USB or BLE) forces this, and the viewer sends it over
    USB when it cannot find the board at start-up. Host scans retry 3× (Windows can take >15 s to list the board
    again after a disconnect). Tested: 3 connect → stream → quit cycles in a row, each reconnect < 3 s.
+6. *Board stuck "connected" to a host that is gone (2026-12-13, second PC).* Three times in one session the board
+   kept `ble_connected=1` after a host script ended, stopped advertising and was invisible to scans; only a board
+   reset brought it back. Causes, each measured:
+   - The board answers a control write only between frames, so a command sent during capture + encode waits for its
+     ATT response; the slowest seen was **3.6 s**, against the host's 5 s limit. A timeout ended the script without
+     a clean disconnect.
+   - Windows keeps the BLE link of a process that exited without disconnecting: with a host killed on purpose, no
+     disconnect reached the board within 20 s and the board stayed invisible.
+   - ArduinoBLE's `disconnect()` forgets a peer only if the controller accepts the HCI disconnect. For an already
+     dead link it does not, so `BLE.connected()` stays true and `loop()` never re-advertises; `DISC` could not help.
+   Fixes:
+   - Board: `ble_fix_force_drop()` (ble_fix.cpp) disconnects every peer and removes it through
+     `ATT.removeConnection()`, so the normal disconnect handler runs. `DISC` uses it.
+   - Board: adaptive host-silence watchdog. A connected host that sends nothing for longer than
+     `B2_BLE_HOST_TIMEOUT_MS` (8,000 ms; run time `HBTIMEOUT`, 0 = off) **plus the longest stretch the board itself
+     did not poll BLE since the host's last write** is dropped, and the board advertises again. The base is 2
+     heartbeat periods (one heartbeat may be lost) + 2 s margin. The busy stretch is measured at every poll, so
+     the limit follows the encoder: ~8 s idle, ~11.5 s streaming with the fast kernel, ~17 s with `KERNEL ref`
+     (a fixed limit would either drop a live host on the slow kernel or recover slowly when idle). The check runs
+     right after a poll, so while streaming the drop can come up to one more encode later.
+   - Host (`b2_link.BleLink`): a heartbeat `HB` (write without response) every 3 s, a 15 s command timeout, one GATT
+     write at a time, and `close()` at interpreter exit. `measure_link.py sweep` now keeps the finished budgets if a
+     later step fails.
+   Tests:
+   - Host killed while streaming → `#BLE host silent for 14780 ms (limit 8000 + busy 3429 ms)`, forced drop,
+     advertising again; a new host connected and streamed (4 frames), with no `DISC` and no reset.
+   - Host killed while idle → dropped after 8,008 ms of silence (limit 8000 + busy 5 ms). Windows then reconnected
+     to the board twice by itself without any host process; the watchdog dropped the first of those, Windows
+     released the second after ~7 s, and a new host connected and streamed.
+   - Live host streaming with `KERNEL ref` (encode 7.5–8.5 s) for 70 s → 7 frames, 0 watchdog drops.
+   - Full BLE sweep 4000…500 B/s completed: k = 16 / 12 / 8 / 6 / 4 / 2, every frame complete
+     (results/b2_link_sweep_ble_20261213_005502.json).
+   - 24 random start/stop/budget cycles: 52 frames, 0 incomplete, 0 failures.
+   - Still bit-exact with the host on 3 live frames; free RAM 76,800 B
+     (results/b2_device_check_20261213_005926.json). Flash 368,256 B with the adaptive watchdog (+856 B).
+   - The sweep, stress and bit-exact runs used the first version of the watchdog (fixed 15 s); the host side is
+     unchanged since.
+
+7. *Link drops at the faster frame rate, and an unusable radio after them (2026-12-13, with the fast encoder p4).*
+   Streaming k=16 for 150–300 s per run (`b2_rate_test.py`, USB log + BLE):
+   | run | frames | rate | link drops |
+   |---|---|---|---|
+   | full speed (camera fix on) | 60 / 150 s | 0.40 fps | 1 (no auto-recovery yet → rest of run lost) |
+   | held 0.3 fps | 45 / 150 s | 0.30 fps | 0 |
+   | full speed + 200 ms guard before capture | 118 / 300 s | 0.39 fps | 2 |
+   | held 0.45 fps, reset-after-drop on | 113 / 300 s | 0.38 fps | 3, each recovered automatically |
+   | full speed, reset-after-drop on | **171 / 300 s** | **0.57 fps** | 1, recovered automatically |
+   | p8, full speed, **earbuds off** (2026-12-14; only the board in scans) | 166 / 300 s | 0.55 fps | 2, recovered automatically |
+   - Before each drop the board saw no host write for 10.6–12.2 s, but in most drops the board's controller still
+     reported the link as connected (no supervision timeout). So the radio link stayed up while the PC stopped
+     sending, which points at the Windows side or radio sharing more than at the board. Bluetooth earbuds were
+     advertising 30 cm from the laptop (−31 to −39 dBm) during these runs.
+   - With the earbuds switched off the drops stayed (2 in 300 s), so they are not the cause. Both drops had the
+     same pattern: 10.0–10.2 s without a host write, then the board's watchdog dropped the link and the PC only
+     noticed 0.2–2.4 s later, i.e. the PC side went quiet while both ends still considered the link up.
+   - The drop rate did not follow the frame rate (held 0.45 fps: 3; full speed: 1), so it is not a load problem.
+   - After each radio-level drop the controller was unusable 3 times out of 3 until a reset: it refused to advertise
+     (`rc=0` even after dropping handles 0–15) or reported advertising but was invisible to scans.
+   Fixes kept:
+   - The camera waits for VSYNC with interrupts on and calls `readFrame()` inside the pulse; interrupts are off only
+     for the readout: **213 ms instead of up to 609 ms** (`capture_irqoff_us` in PROFILE).
+   - `B2_RESET_AFTER_SILENT_DROP 1`: after the watchdog drops a silent host the board resets (boot + advertising
+     ~2–3 s). With the viewer's auto-reconnect a drop costs ~13–15 s and needs no action.
+   - Advertising is refreshed every 10 s while nobody is connected; 3 refusals in a row → reset.
+   - `GUARD <ms>` (idle BLE time before a capture, default 0) stays as a run-time knob; 200 ms did not help.
+
+**Other Bluetooth devices share the radio (2026-12-13).** With Bluetooth earbuds connected to the laptop, 30 ms
+pacing lost 3.1 % of the notifications, and 2 of 5 streamed frames arrived incomplete. With the earbuds disconnected:
+0 % at 30 ms in two runs, 7.97 and 7.93 KB/s (results/b2_ble_gap_sweep_20261213_003147.json with earbuds,
+`_003659.json` without). Disconnect audio devices from the laptop before a demo.
 
 ## Live demos over BLE (2026-11-21, `b2_viewer.py --link ble`)
 | demo | result | file |
@@ -120,6 +195,19 @@ the bitrate control matters when the link is shared or slower (the budget emulat
 | 1 — link budget (UP/DOWN) | budget 608 → 1483 → 1853 → 2316 B/s gave k = 1 → 2 → 2 → 3 channels (248 B each), applied from the next frame | results/b2_live_20261121_172142.csv |
 | 2 — progressive channels of one frame (P) | k=1 wrong colours, colours right by k=3, fine detail by k=7–8, little change after k≈10 | results/b2_progressive_170118.png |
 | 3 — decoder capacity (R: one raw frame, 50,688 B in 6.5 s over BLE) | D1 never recovers the colour regions even at k=12; D2 from k=3; D3/D4 sharpest, least blocking | results/b2_decoder_capacity_175642.png, b2_decoder_capacity_174735.png (colourful scene: D1 never recovers the teal, D2+ from k=3, D3/D4 show background texture at k≥6) |
+
+Re-run 2026-12-13 (second PC, after the BLE fixes, Bluetooth audio off; scene: green leaf-shaped object, pink
+background):
+| demo | result | file |
+|---|---|---|
+| 1 — link budget | 30 complete frames in 110 s (one every ~3.7 s, ~0.25–0.29 fps), no link drop. Budget UP from 250 B/s: k = 3 → 4 → 5 → 6 → 8 → 16 at 250 / 312 / 390 / 487 / 608 / ≥1,483 B/s, each exactly ⌊bw / 0.3 / 248⌋, applied from the next frame. Board: capture 220–609 ms, encode 2.1–2.9 s, transmit 376–1,105 ms (k=16) and 64–632 ms (k=3–6); PC decode 13.5–21.6 ms | results/b2_live_20261213_011544.csv |
+| 2 — progressive (P) | k=1–2 greyscale (wrong colour), colours right from k=3, edges sharpen to k≈7–8, no visible change after k≈10 | results/b2_progressive_011834.png |
+| 3 — decoder capacity (R, 2 raw frames) | D1 never recovers the green/pink even at k=12; D2 has the colours from k=3 but blocky; D3/D4 sharpest, background texture at k ≥ 6 | results/b2_decoder_capacity_011921.png, `_012002.png` |
+Log note: in the CSV, `bw` is the viewer's budget when the frame *arrived*, while `k` was chosen with the budget in
+force when the board *encoded* it, so right after a key press `k` matches the previous `bw` value. The `fps`
+column is a running estimate and reads 0 or >1 just after a budget change; use the timestamps.
+(`b2_live_20261213_011822.csv` / `_011951.csv` are header-only: viewer sessions used only for P / R.)
+
 The viewer's budget is shared over `--fps-target` frames per second; it defaulted to 2 fps, so with the real
 encode-bound 0.28 fps a 608 B/s budget sent only 1 channel (2026-11-22 session). Default is now 0.3 fps
 (608 B/s -> k = 8, 1500 B/s -> k = 16).
@@ -162,7 +250,7 @@ At equal bitrate (interpolated): 4-bit is best below ~0.3 bpp (+1.1 dB at 0.1 bp
 (27.90 dB at 1.0 vs 27.28 for 4-bit), 6-bit only wins ≥1 bpp. 5-bit chosen: widest useful range for the adaptive link.
 To deploy 4-bit instead: `python export_b2.py --ckpt ../runs/stage2/b2_out/qat_s222_D3_b4/model.pt`.
 
-**Deployed encoder: `qat_s222_D3_b5`.** Firmware int8 encoder (host DLL, bit-identical to the device) vs the float
+**Deployed encoder until 2026-12-13: `qat_s222_D3_b5`** (replaced by `qat_p4_D3_b5`, see "Fast encoder p4"). Firmware int8 encoder (host DLL, bit-identical to the device) vs the float
 model, decoded by D3 (results/b2_int8_qat_s222_D3_b5.json):
 | k | bpp | float PSNR / LPIPS | int8 firmware PSNR / LPIPS |
 |---|---|---|---|
@@ -172,6 +260,135 @@ model, decoded by D3 (results/b2_int8_qat_s222_D3_b5.json):
 | 16 | 1.250 | 27.89 / 0.323 | 27.90 / 0.323 |
 QAT closes the int8 gap completely (plain PTQ of an earlier checkpoint lost 0.02–0.18 dB,
 results/b2_ptq_decab_s222_D3.json).
+
+### Fast encoders p4 / p8 (2026-12-13/14, Colab; encoder exploration — p8 on the board 12-14, s222 back as main codec 12-14)
+On the Nano, s222's layers 0–1 (full and half resolution) were 2.6 s of its 2.99 s encode. Three cheaper encoders
+with the same latent (16 ch @1/8, so payload, BLE protocol and decoders unchanged) were checked in the firmware C
+encoder first (fast == reference kernel, int8 == float), then trained on Colab (`colab/build_notebook.py`;
+results in runs/stage3_fast/).
+
+Screening (D2, 15k steps, same recipe as stage 1; s222 retrained as the control on the same GPU), Kodak PSNR dB:
+| encoder | layers | MACs | k=1 | k=3 | k=6 | k=16 | LPIPS k=16 |
+|---|---|---|---|---|---|---|---|
+| s222 (control) | 5×5/2·16, 3×3/2·24, 3×3/2·32, 1×1·16 | 16.0 M | 20.26 | 23.86 | 24.46 | 24.59 | 0.510 |
+| s222_lite | 3×3/2·8, 3×3/2·24, 3×3/2·32, 1×1·16 | 7.05 M | 20.22 | 23.83 | 24.43 | 24.50 | 0.513 |
+| p4 | 4×4/4·16, 3×3/2·32, 1×1·32, 1×1·16 | 3.65 M | 20.11 | 23.72 | 24.23 | 24.29 | 0.520 |
+| p8 | 8×8/8·32, 1×1·32, 1×1·16 | 3.04 M | 20.15 | 24.15 | 25.14 | 25.26 | 0.481 |
+Run-to-run spread is large: the same s222 recipe gave 25.06 dB at k=16 on Kaggle and 24.59 here (0.47 dB), so the
+encoders within ~0.3 dB of each other are not separable from one run. All three were then trained to the end
+(D3 60k + 5-bit QAT 8k); p8's +0.7–1 dB screening lead over p4 shrank to ~0 (it was mostly run-to-run noise and
+the short 15k-step budget).
+
+Deployable model, Kodak (QAT, fake-quant = firmware int8):
+| model | MACs | k=1 | k=3 | k=6 | k=16 | LPIPS k=3 / 16 |
+|---|---|---|---|---|---|---|
+| qat_s222_D3_b5 (previous) | 16.0 M | 19.58 | 25.06 | 26.67 | 27.89 | 0.474 / 0.323 |
+| qat_p4_D3_b5 (deployed 12-13) | 3.65 M | 19.18 | 24.97 | 26.70 | 27.50 | 0.481 / 0.343 |
+| **qat_p8_D3_b5 (deployed 12-14)** | **3.04 M** | **20.03** | 24.95 | 26.65 | 27.43 | **0.474 / 0.332** |
+| qat_s222_lite_D3_b5 | 7.05 M | 19.73 | 24.93 | 26.61 | 27.17 | 0.484 / 0.367 |
+p4 and p8 equal s222 from 3 to 6 channels and lose ~0.4–0.5 dB at full rate. p8 vs p4: same within 0.07 dB from
+k=3 up, +0.85 dB at k=1, better LPIPS, 17 % fewer MACs → deployed. s222_lite is dominated (2.3× p8's MACs, worse
+at every k; its 8-channel full-resolution 3×3 stem is a bottleneck, while p4/p8 feed whole 4×4 / 8×8 pixel blocks,
+48 / 192 values, straight into 16 / 32 channels). Channels 13–16 add nothing in any of these models. Each final
+model was trained once (the divergence guard fired 1–2 times per run, as in stage 2).
+
+On the board (results/b2_device_check_20261213_023318.json): **encode 0.73–0.78 s vs 2.99 s (4.0×)**, 12.9 cycles/MAC;
+layers 327 / 256 / 102 / 55 ms; 3 live frames bit-exact with the host (6,336/6,336 codes); flash 363,152 B,
+static RAM 147,240 B (−5 KB). Host int8 vs float model: 99.7–99.9 % of codes identical, max 2 levels.
+Streaming over BLE: 0.57 fps for 300 s (171 frames) vs 0.27 fps before; see BLE item 7 for link drops.
+
+p8 on the board (2026-12-14, results/b2_device_check_20261214_002929.json): **encode 0.57–0.64 s (5.1× s222, 22 %
+faster than p4)**, 11.9–12.4 cycles/MAC; layers 403–466 / 110–115 / 52–65 ms (the 8×8 stem is 70 % of it);
+3 live frames bit-exact with the host; flash 364,328 B, static RAM 147,256 B. Host int8 vs float model:
+99.9–100 % of codes identical, max 1 level.
+
+### Frame rate: 12 channels, overlapped sending, expanded-weight kernel (2026-12-14, p8)
+With p8 a frame took ~1.8 s over BLE (capture ~0.43 s + encode 0.57 s + send 16 channels ~0.5 s, one after another).
+Three changes (all on by default; run-time switches for before/after):
+1. **`B2_K_MAX 12`** (`KMAX`): streaming sends at most 12 channels (default K and cap for BUDGET/BW). Channels 13–16
+   add nothing in p8 (Kodak PSNR 27.43 dB at k=12 and k=16). SNAP/BOTH still send all 16.
+2. **Overlapped sending** (`B2_TX_OVERLAP`, `OVERLAP`): over BLE, frame i is sent from the encoder's per-row hook
+   while frame i+1 is encoded; the next capture starts only after it is fully sent (readFrame() turns interrupts off).
+   Packets are unchanged; the shown frame is one frame older. `enc_ms` excludes the sending time.
+3. **Expanded-weight kernel** (`WEXP`, `b2_enc.c conv_rows_wexp`): at boot the int8 weights are expanded into 16-bit
+   pairs in RAM (15,360 B for p8), the patch once per pixel, and each expanded patch word feeds 4 output channels
+   (1 patch load + 4 weight loads + 4 SMLAD per 8 MACs, no flash reads in the inner loop). Same integer sums:
+   bit-identical to the reference kernel for s222 / s222_lite / p4 / p8 on the host and on the board
+   (results/b2_device_check_20261214_004553.json, 3 live frames 6,336/6,336).
+   Same boot, PROFILE: **encode 0.54–0.56 s → 0.42–0.43 s (−24 %)**, layer 0 375–396 → 274–283 ms, 8.3 cycles/MAC.
+   Free RAM 64.5 KB (was 76.8).
+
+BLE streaming, k=12 unless noted (`b2_rate_test.py`; fps over the whole run, link drops included):
+| config | run | frames | fps | link drops |
+|---|---|---|---|---|
+| before: 16 ch, no overlap, old kernel | 90 s | 45 | 0.50 | 1 |
+| + 12 channels | 90 s | 70 | 0.78 | 0 |
+| + overlap (old kernel) | 90 s / 63 s / 180 s | 87 / 68 / 169 | 0.97 / 1.08 / 0.94 | 1 / 0 / 2 |
+| + overlap + new kernel | 65 s / 180 s | 69 / 188 | 1.06 / **1.04** | 0 / 1 |
+| new kernel, no overlap | 92 s | 70 | 0.76 | 0 |
+- **~0.55 → ~1.05 fps (1.9×).** With overlap the new kernel adds no frame rate: the 12-channel transmission
+  (13 notifications at the 30 ms GAP, ~0.4–0.5 s) is now longer than the encode (0.42 s), so a frame ≈ capture +
+  send. Further gains would need a shorter GAP (only 30–60 ms were measured lossless) or fewer channels. The camera
+  cannot go faster: the library allows only 1 or 5 fps on the Nano 33.
+- Link drops (BLE item 7) happened in both kernels (180 s: 2 with the old, 1 with the new), so the kernel is not the
+  cause. Three shorter runs with overlap + new kernel lost the link after 13–23 s, but a 65 s and the 180 s run did
+  not, and the board's counters showed no failed or stuck notification (notify_fail 0, buf_timeouts 0, HCI queue
+  0–1 of 4) during a run: the drops are intermittent, and at ~1 fps they come about every 1–2 min (vs every 2–5 min
+  at ~0.5 fps). Each recovers automatically in ~5–15 s.
+
+### s222 back as the main codec, layer 0 on the expanded-weight kernel (2026-12-14)
+The PDF fixes one encoder, "the strongest encoder that runs inside the full camera–encoder–BLE pipeline", for the
+decoder ablation, final codec, alternative decoder, QAT and Demo 3. By quality that is s222 (27.89 vs p8 27.43 dB at
+k=16), and Tasks 6–8 were built on it, so s222 is flashed again; p4/p8 stay as encoder-exploration results.
+The 12-channel cap, overlapped sending and the expanded-weight kernel do not depend on the encoder. s222's layer 0
+(5×5×3 = 75-value patch, 7.6 of 16.0 M MACs) used to fall back to the old kernel; its patch and weights are now padded
+to 76 with a zero weight (same sums), so all four layers use the new kernel.
+- Host: fast == reference for s222 / s222_lite / p4 / p8 (`python check_encoders_host.py`, untrained exports).
+- Board: 3 live frames 6,336/6,336 identical (results/b2_device_check_20261214_014225.json).
+- PROFILE, same boot, 10 runs: **encode 2.54–2.89 s → 1.98–2.01 s (−25 to −30 %)**, layer 0 1.50–1.71 → 1.19 s,
+  8.0 cycles/MAC. Expanded weights 24,192 B; free RAM 52 KB. (2 of 10 runs took 1.39 / 1.77 s with every layer
+  equally faster: background interrupts seem to take up to ~30 % of the CPU — lead for further speed-up.)
+- BLE, k=12, overlap on, 150 s each: **new kernel 54 frames (0.36 fps, 1 link drop incl. ~6 s recovery)**,
+  old kernel 47 frames (0.31 fps, 0 drops). Start of week 3: 0.27 fps (16 ch, no overlap).
+- **Encode-time spread (investigated 2026-12-14).** Most encodes take 2.0–2.2 s, but about 1 in 6 takes 1.4–1.8 s,
+  every layer equally faster. Diagnostic `PROFILE [IRQOFF|NOADV|SAME]` (timed with the DWT cycle counter, plus the
+  nRF flash-cache hit/miss counters and checksums of frame and latent):
+  - not interrupts: with all interrupts masked the spread remains (2.16–2.20 s, outliers 1.53 / 1.71 s);
+  - not the image: re-encoding the *same* frame gives 1.55 s or 2.10 s, with an **identical latent checksum**
+    (the encoder is deterministic and correct; no work is skipped; bit-exact check
+    results/b2_device_check_20261214_022219.json);
+  - not flash-cache misses: miss rate 4.7–4.9 % in fast and slow runs alike; the fast runs make ~20–25 % fewer
+    flash fetches (54.9 vs 68.8 M) for the same computation;
+  - running the kernel from RAM is slower (2.79–2.87 s): on the Cortex-M4 code in RAM shares the bus with the
+    data loads (it also needs the MPU off; mbed marks RAM execute-never). Removed.
+  The cause is below the software level (CPU fetch / bus behaviour) and could not be controlled; 2.0–2.1 s is the
+  number to quote. Code layout alone moves the normal time by ~9 % between builds (2.0 vs 2.18 s).
+- Hardware watchdog (`B2_HW_WATCHDOG_MS 30000`, nRF WDT, kicked in loop() and BLE polling): a crash or hang now
+  resets the board instead of leaving it dead on USB/BLE (needed during the RAM-execution tests; a deliberate hang
+  was not tested).
+
+### Two encoders in one firmware (2026-12-14)
+The board carries both the main codec s222 (`encoder_model.h`) and the fast encoder p8 (`encoder_model_fast.h`,
+exported with `python export_b2.py --ckpt ../runs/stage3_fast/stage2/qat_p8_D3_b5/model.pt
+--out ../firmware/b2_encoder/src/b2/encoder_model_fast.h --prefix B2F_`; identical to the p8 export verified on 12-14).
+Both have the same latent (16 ch × 18×22, 5 bit), so payload, protocol and decoders' input are shared.
+- `ENC 0|1` rebuilds the encoder state in place: geometry, the ring buffers (shared, sized for the larger: s222
+  10,736 B) and the expanded weights (one buffer, sized for the larger: s222 24,192 B, re-filled on a switch). RAM is
+  unchanged (free 52,224 B, data+bss 155,024 B); flash +9.2 KB (381,160 B). Boot default `B2_DEFAULT_MODEL 0`.
+- Frame header byte 7 = type | encoder id << 4; `b2_link.parse_header` returns `model`; the viewer loads both
+  decoders and decodes each frame with the matching one (`E` switches; the panel names the encoder of the last frame).
+- Host DLL: `h_set_model`, `b2c.Int8Encoder(model)`; on the PC ref == im2col == expanded-weight kernel for both, and
+  each matches its own float model (100 % within ±1 level).
+- Board, bit-exact (3 live frames 6,336/6,336 each): s222 results/b2_device_check_20261214_024048.json (encode
+  2.0 s), p8 results/b2_device_check_20261214_024105.json (encode 0.38 s).
+- BLE, switched mid-stream: 11 s222 frames (every ~2.4 s), ENC 1, 31 p8 frames (every ~0.8 s), ENC 0, s222 again;
+  every frame carried the right id, the switch shows after ~3 s (the frame being encoded finishes first), no drop.
+- Rehearsal with the viewer (results/b2_live_20261214_025118.csv, 216 frames): s222 0.42 fps at k=12; BW 250 B/s →
+  s222 k=2 (250/0.4/248), after `E` p8 k=1 (250/1.0/248, 1.18 s per frame, budget-paced); UP → p8 k 1→3→11→12 at
+  **0.80 s per frame (1.25 fps)**; `E` back to s222. One link drop (21 s gap, board soft reset, viewer restored ENC/FPS/BW).
+  UP is now capped at 4,000 B/s (it grew to 13.9 MB/s; above ~3 kB/s nothing changes). INFO now reports the
+  `reset_reason` (nRF RESETREAS: pin / watchdog / soft / lockup) and `uptime_ms`: a silent-host reset reads `soft`,
+  a crash caught by the hardware watchdog would read `watchdog` (only `soft` tested: a host killed on purpose).
 
 **vs JPEG**: q5 = 0.221 bpp / 23.85 dB, q10 = 0.327 bpp / 26.67 dB, q50 = 0.906 bpp / 32.17 dB. The learned codec
 wins only at the lowest rates (≈0.15–0.3 bpp: 25.06 dB at 0.234 bpp vs JPEG's 23.85 dB at 0.221) and has a ceiling of
@@ -208,9 +425,12 @@ Serial Monitor (115200): `INFO`, `PROFILE` (capture/encode/per-layer µs, cycles
 python measure_link.py --link ble tput --ms 10000          # measured BLE payload throughput (upper budget)
 python measure_link.py --link serial tput --ms 5000
 python measure_link.py --link ble sweep --budgets 4000 3000 2000 1500 1000 500
-python b2_viewer.py --ckpt ../runs/stage2/b2_out/qat_s222_D3_b5/model.pt --link ble --decab-dir ../runs/stage2/b2_out
+python b2_viewer.py --link ble --decab-dir ../runs/stage2/b2_out
+# the firmware holds both encoders (ENC 0 = s222 main codec, ENC 1 = p8 fast); the viewer loads both decoders
+# (--ckpt / --ckpt-fast, defaults s222 / p8), decodes each frame with the one its header names, key E switches
+python b2_device_check.py --model 1          # bit-exact check of the fast encoder (default --model 0)
 ```
-Viewer keys: `S` stream, `UP/DOWN` link budget (Demo 1), `P` progressive channels of one frame (Demo 2),
+Viewer keys: `E` switch encoder (s222 ↔ p8), `S` stream, `UP/DOWN` link budget (Demo 1), `P` progressive channels of one frame (Demo 2),
 `R` one raw frame through D1..D4 at k = 1,3,6,12 (Demo 3), `1-9/+/-` fixed k.
 Host/device agreement: `python b2_device_check.py` (the `BOTH` command sends one capture raw and encoded; every code must
 match the host DLL encoder).

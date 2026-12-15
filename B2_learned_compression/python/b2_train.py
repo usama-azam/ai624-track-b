@@ -142,6 +142,7 @@ def main():
     ap.add_argument("--final-dec", default="D3")
     ap.add_argument("--max-images", type=int, default=0)
     ap.add_argument("--only", default="", help="stage 2 parts: dec,final,alt,qat")
+    ap.add_argument("--qat-bits", default="", help="stage 2 QAT latent bit widths, e.g. 5 (default: --bits, 4, 6)")
     a = ap.parse_args()
     set_seed(0)
     os.makedirs(a.out, exist_ok=True)
@@ -229,7 +230,8 @@ def main():
             log(f"{alt_name}: {results[alt_name]['summary']}")
         if "qat" in parts and final_name in results:
             # (1) immediately before QAT = int8 PTQ simulation of the final model
-            for bits in (a.bits, 4, 6):
+            qbits = [int(b) for b in a.qat_bits.split(",")] if a.qat_bits else [a.bits, 4, 6]
+            for bits in qbits:
                 name = f"qat_{a.enc}_{a.final_dec}_b{bits}"
                 if name in results:
                     continue

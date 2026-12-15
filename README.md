@@ -20,11 +20,14 @@ Windows DLL with `zig cc` (`pip install ziglang`), which Python drives with ctyp
 uses the device's own arithmetic, and the device spot-checks (`device_check.py`, `device_protocol.py`,
 B2 `b2c.py`) compare host and board predictions directly.
 
+**Running the B2 live demo: [`B2_learned_compression/DEMO_B2.md`](B2_learned_compression/DEMO_B2.md)** (setup, flashing,
+viewer keys, demo script, troubleshooting).
+
 ## One-time setup on a new PC
 ```
-pip install torch torchvision numpy scipy matplotlib pillow pyserial bleak pygame ziglang lpips pytorch-msssim kaggle
+pip install -r requirements.txt
 ```
 Arduino IDE → Boards Manager: *Arduino Mbed OS Nano Boards* (4.6.0).
-Library Manager: *Harvard_TinyMLx*, *Arduino_LSM9DS1*, *ArduinoBLE*.
+Library Manager: *Harvard_TinyMLx*, *Arduino_LSM9DS1*, *ArduinoBLE 2.1.0* (`ble_fix.cpp` depends on its internals).
 
 See `B1_teach_a_gesture/README_B1.md` and `B2_learned_compression/README_B2.md` for the step-by-step guides.

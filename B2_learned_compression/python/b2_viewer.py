@@ -1,13 +1,16 @@
 """Live B2 demo viewer (pygame). Covers the three required demonstrations.
 
-    python b2_viewer.py --ckpt ../runs/stage2/b2_out/qat_mcucoder_D3_b5/model.pt --link ble
-    python b2_viewer.py --ckpt ... --link serial
+    python b2_viewer.py --link ble --decab-dir ../runs/stage2/b2_out
+    python b2_viewer.py --link serial
+(defaults: --ckpt = main codec s222, --ckpt-fast = fast encoder p8; the firmware holds both encoders)
 
 Keys
   S        start/stop the live stream
   UP/DOWN  raise/lower the emulated link budget (BW, bytes/s); 0 = budget off (all channels)
   1..9,+/- fixed prefix length k
   P        Demo 2: encode ONE live frame once, show reconstructions from 1..N channels
+  E        switch the board's encoder: main codec (s222) <-> fast encoder (p8); each frame says which one
+           made it and is decoded with the matching decoder
   R        Demo 3: grab one raw camera frame, reconstruct with the D1..D4 pairs at several k
            (needs --decab-dir with the decab_<enc>_D{1..4} checkpoints)
   Q/Esc    quit
@@ -34,6 +37,7 @@ from b2lib import Codec, tail_drop
 from export_b2 import load_ckpt
 
 HERE = Path(__file__).resolve().parent
+BW_MAX = 4000   # B/s; 12 ch x 248 B at the fast encoder's ~1 fps is ~3,000 B/s (2026-12-14: UP grew to 13.9 MB/s)
 SCALE = 3
 
 
@@ -64,15 +68,25 @@ def grid(images, labels, cols, font):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", required=True)
+    ap.add_argument("--ckpt", default=str(HERE.parent / "runs/stage2/b2_out/qat_s222_D3_b5/model.pt"),
+                    help="decoder for encoder 0 (main codec, encoder_model.h)")
+    ap.add_argument("--ckpt-fast", default=str(HERE.parent / "runs/stage3_fast/stage2/qat_p8_D3_b5/model.pt"),
+                    help="decoder for encoder 1 (fast encoder, encoder_model_fast.h)")
     ap.add_argument("--link", default="serial", choices=["serial", "ble"])
     ap.add_argument("--port", default=None)
     ap.add_argument("--decab-dir", default="")
-    ap.add_argument("--fps-target", type=float, default=0.3,
-                    help="frame rate the link budget is shared over (measured: ~0.28 fps, encode-bound)")
+    ap.add_argument("--fps-target", type=float, default=0.4,
+                    help="frame rate the link budget is shared over with the main encoder (measured 0.36 fps)")
+    ap.add_argument("--fps-fast", type=float, default=1.0,
+                    help="the same with the fast encoder (measured ~1.05 fps)")
     a = ap.parse_args()
 
-    model = load_ckpt(a.ckpt)
+    models = [load_ckpt(a.ckpt), load_ckpt(a.ckpt_fast) if os.path.exists(a.ckpt_fast) else None]
+    names = ["main " + Path(a.ckpt).parent.name.replace("qat_", "").split("_")[0],
+             "fast " + Path(a.ckpt_fast).parent.name.replace("qat_", "").split("_")[0]]
+    fps_of = [a.fps_target, a.fps_fast]
+    enc_id = 0
+    model = models[0]
     if a.link == "ble":
         try:
             link = BleLink()
@@ -93,7 +107,7 @@ def main():
         except Exception:  # noqa
             link.connected = False; return False
 
-    send(f"FPS {a.fps_target}")
+    send(f"ENC {enc_id}"); send(f"FPS {fps_of[enc_id]}")
     pygame.init()
     font = pygame.font.SysFont("consolas", 16)
     screen = pygame.display.set_mode((176 * SCALE + 360, 144 * SCALE + 40))
@@ -102,7 +116,7 @@ def main():
     logf = open(out / f"b2_live_{time.strftime('%Y%m%d_%H%M%S')}.csv", "w", newline="")
     log = csv.writer(logf)
     log.writerow(["t", "fid", "k", "N", "bits", "payload_bytes", "bpp", "capture_ms", "encode_ms", "transmit_ms",
-                  "decode_ms", "display_ms", "fps", "bw"])
+                  "decode_ms", "display_ms", "fps", "bw", "encoder"])
     logf.flush()
     bw, k_fixed, streaming = 0, model.N, False
     last_img, stats, extra, times = None, {}, None, []
@@ -116,7 +130,7 @@ def main():
             rc_thread = threading.Thread(target=link.reconnect, daemon=True); rc_thread.start()
         if restore and link.connected and (rc_thread is None or not rc_thread.is_alive()):
             restore = False
-            send(f"FPS {a.fps_target}")
+            send(f"ENC {enc_id}"); send(f"FPS {fps_of[enc_id]}")   # a reset board boots with encoder 0
             send(f"BW {bw}") if bw else send(f"K {k_fixed}")
             if streaming:
                 send("STREAM 1")
@@ -130,8 +144,8 @@ def main():
                     running = False
                 elif key == pygame.K_s:
                     streaming = not streaming; send(f"STREAM {int(streaming)}")
-                elif key == pygame.K_UP:
-                    bw = int(max(bw, 200) * 1.25); send(f"BW {bw}")
+                elif key == pygame.K_UP:   # capped: above ~4 kB/s every encoder already sends its 12 channels
+                    bw = min(int(max(bw, 200) * 1.25), BW_MAX); send(f"BW {bw}")
                 elif key == pygame.K_DOWN:
                     bw = int(max(bw, 250) / 1.25); send(f"BW {bw}")
                 elif key == pygame.K_0:
@@ -142,6 +156,13 @@ def main():
                     k_fixed = min(model.N, k_fixed + 1); bw = 0; send(f"K {k_fixed}")
                 elif key in (pygame.K_MINUS, pygame.K_KP_MINUS):
                     k_fixed = max(1, k_fixed - 1); bw = 0; send(f"K {k_fixed}")
+                elif key == pygame.K_e:
+                    if models[1] is None:
+                        texts = (texts + ["#HOST no --ckpt-fast decoder: cannot switch"])[-6:]
+                    else:
+                        enc_id ^= 1; send(f"ENC {enc_id}"); send(f"FPS {fps_of[enc_id]}")
+                        if bw: send(f"BW {bw}")
+                        texts = (texts + [f"#HOST encoder -> {names[enc_id]}"])[-6:]
                 elif key == pygame.K_p:
                     send("SNAP"); extra = "snap"; texts = (texts + ["#HOST waiting for one full frame (~4 s)"])[-6:]
                 elif key == pygame.K_r:
@@ -154,6 +175,10 @@ def main():
                 elif msg[0] == "frame":
                     _, hdr, payload, t0, t1 = msg
                     codes = b2c.unpack(payload, hdr["N"], hdr["k"], hdr["bits"], hdr["H"], hdr["W"])
+                    fm = hdr.get("model", 0)
+                    if fm > 1 or models[fm] is None:
+                        texts = (texts + [f"#HOST frame from encoder {fm}: no decoder loaded"])[-6:]; continue
+                    model = models[fm]; stats_model = names[fm]
                     td = time.time()
                     if extra == "snap" and hdr["k"] == hdr["N"]:
                         ims = [decode(model, codes, k) for k in range(1, hdr["N"] + 1)]
@@ -168,7 +193,7 @@ def main():
                     nbytes = len(payload)
                     stats = dict(k=hdr["k"], N=hdr["N"], bytes=nbytes, bpp=nbytes * 8 / (144 * 176),
                                  cap=hdr["cap_us"] / 1e3, enc=hdr["enc_us"] / 1e3, tx=(t1 - t0) * 1e3,
-                                 dec=t_dec * 1e3, fps=fps)
+                                 dec=t_dec * 1e3, fps=fps, enc_name=stats_model)
                     stats["_t"] = time.time(); pending_log = True
                 elif msg[0] == "raw":
                     _, hdr, frame, t0, t1 = msg
@@ -191,17 +216,18 @@ def main():
                 disp = (time.time() - t_disp) * 1e3
                 log.writerow([f"{time.time():.3f}", "", stats["k"], stats["N"], model.bits, stats["bytes"], f"{stats['bpp']:.4f}",
                               f"{stats['cap']:.1f}", f"{stats['enc']:.1f}", f"{stats['tx']:.1f}", f"{stats['dec']:.1f}",
-                              f"{disp:.1f}", f"{stats['fps']:.2f}", bw])
+                              f"{disp:.1f}", f"{stats['fps']:.2f}", bw, stats["enc_name"]])
                 logf.flush()
         lines = [f"link {link.kind}{'' if link.connected else ' (DOWN)'}  stream {'ON' if streaming else 'off'}",
-                 f"budget BW {bw} B/s" if bw else f"fixed k = {k_fixed}"]
+                 f"budget BW {bw} B/s" if bw else f"fixed k = {k_fixed}",
+                 f"encoder {names[enc_id]} (E switch)"]
         if stats:
-            lines += [f"k {stats['k']}/{stats['N']}  {stats['bytes']} B/frame",
+            lines += [f"last frame: {stats['enc_name']}", f"k {stats['k']}/{stats['N']}  {stats['bytes']} B/frame",
                       f"{stats['bpp']:.3f} bpp   {stats['fps']:.2f} fps",
                       f"capture  {stats['cap']:7.1f} ms", f"encode   {stats['enc']:7.1f} ms",
                       f"transmit {stats['tx']:7.1f} ms", f"decode   {stats['dec']:7.1f} ms",
                       f"total ~  {stats['cap'] + stats['enc'] + stats['tx'] + stats['dec']:7.1f} ms"]
-        lines += ["", "S stream  UP/DN budget  0 off", "1-9 +/- k   P progressive", "R decoder grid   Q quit", ""] + texts
+        lines += ["", "S stream  UP/DN budget  0 off", "1-9 +/- k   P progressive", "E encoder  R decoder grid  Q quit", ""] + texts
         for i, s in enumerate(lines):
             screen.blit(font.render(s[:44], True, (220, 220, 220)), (176 * SCALE + 10, 10 + 20 * i))
         pygame.display.flip()
