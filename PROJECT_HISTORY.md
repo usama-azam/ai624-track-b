@@ -347,3 +347,22 @@ themselves. Without `data/`, everything that runs on the board (firmware, device
 - A Python script killed while it opens a COM port can wedge the Windows serial driver; unplug and replug USB.
 - Interactive scripts (`calibrate_*`, `teach_console.py`) need keyboard input: run them in a real terminal.
 - Kaggle CLI prints a version warning on stderr, so the exit code is 1 even when a download succeeded.
+
+---
+
+## 9. Week 3 addendum (2026-12-17): B1 host work, not yet on the board
+
+Details and commands: `B1_teach_a_gesture/README_B1.md`, last section. Reports: `B1_teach_a_gesture/results/b1_week3_gap.md`,
+`b1_week3_report.md`.
+- **Cause of the live failure of the originals, measured:** the labelled live attempts were done at about 23 % of the
+  6DMG intensity; `wide_qat` falls from 0.91 to 0.58 on recorded visitors scaled to 25 %. Segmentation and the axis map
+  were checked and are not the cause. The live attempts also differ in shape, so this is not yet proven on the sensor.
+- **Fix (host):** per-gesture intensity normalisation in `b1_preprocess` (blob version 2, version 1 unchanged bit for
+  bit) + new base model `wide_norm_qat`. Balanced 0.766 → 0.796 (conv3, 4-bit), 0.845 with raw 4-bit replay; base
+  gestures stay at 0.92 down to 25 % intensity. Pruned variant `pruned67_norm`.
+- **New tools:** `train_base_robust.py`, `week3_b1.py`, `week3_report_b1.py`, `week3_gap_b1.py`,
+  `nano_dataset.py` (record / eval labelled Nano gestures; the recorder section 0 asked for), `use_model.py`.
+- **Firmware:** `b1_learner.c/.h` changed (backward compatible); `model_blob.h` NOT changed. Not compiled for the
+  Nano yet (host build and a gcc syntax check only).
+- **Left:** flash `wide_norm_qat`, device checks, labelled live run at dataset intensity, board timings for the final
+  table, B2 items in section 0, final report.
