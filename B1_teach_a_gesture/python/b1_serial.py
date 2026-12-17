@@ -34,10 +34,13 @@ class Board:
             print(">>", line[:120])
         data = (line + "\n").encode()
         # small chunks: the Mbed USB-CDC receive buffer can overrun on long lines
-        for i in range(0, len(data), 64):
-            self.ser.write(data[i:i + 64])
-            if len(data) > 64:
-                time.sleep(0.002)
+        # (2026-12-17, macOS: 64-byte chunks every 2 ms lost characters of the 780-byte X/TEACHX lines;
+        #  32 bytes every 4 ms, and flush after each chunk so the OS does not merge them again)
+        for i in range(0, len(data), 32):
+            self.ser.write(data[i:i + 32])
+            if len(data) > 32:
+                self.ser.flush()
+                time.sleep(0.004)
 
     def readline(self, timeout: float = 5.0) -> str | None:
         end = time.time() + timeout
@@ -93,28 +96,40 @@ class Board:
         self.wait_for("CFGDONE", 60)
         return self.json_of(self.wait_for("PLAN", 10))
 
+    def _resync(self):
+        """after a mangled long line: end whatever partial line the board still holds, drop its answer"""
+        time.sleep(0.05)
+        self.ser.write(b"\n"); self.ser.flush()
+        time.sleep(0.1)
+        self.ser.reset_input_buffer()
+        self.retries = getattr(self, "retries", 0) + 1
+
+    @staticmethod
+    def _mangled(e: Exception) -> bool:
+        return "ERR hex" in str(e) or "ERR unknown" in str(e)
+
     def predict(self, x, baseline: bool = False) -> tuple[int, float, list[float]]:
         h = bytes((int(v) & 0xFF) for v in x).hex()
-        for attempt in range(3):
+        for attempt in range(5):
             try:
                 s = self.cmd(("XB " if baseline else "X ") + h, "P ", 10)
                 break
             except RuntimeError as e:
-                if "ERR hex" not in str(e) or attempt == 2:
+                if not self._mangled(e) or attempt == 4:
                     raise
-                time.sleep(0.05); self.ser.reset_input_buffer()
+                self._resync()
         parts = s.split()
         return int(parts[1]), float(parts[2].split("=")[1]), [float(v) for v in parts[3:]]
 
     def teach_injected(self, cls: int, X) -> dict:
         for x in X:
             line = f"TEACHX {cls} " + bytes((int(v) & 0xFF) for v in x).hex()
-            for attempt in range(3):
+            for attempt in range(5):
                 try:
                     self.cmd(line, "ADDED", 10); break
                 except RuntimeError as e:
-                    if "ERR hex" not in str(e) or attempt == 2:
+                    if not self._mangled(e) or attempt == 4:
                         raise
-                    time.sleep(0.05); self.ser.reset_input_buffer()
+                    self._resync()
         s = self.cmd(f"TRAIN {cls}", "TRAINED", 600)
         return dict(kv.split("=", 1) for kv in s.split()[1:] if "=" in kv)

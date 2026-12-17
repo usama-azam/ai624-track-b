@@ -33,6 +33,10 @@ typedef struct {
   int n_conv, C, T, n_out, n_base;
   float in_scale; int32_t in_zp;
   const float* norm_mean; const float* norm_std;
+  /* blob version 2 only (0 = off, version 1 blobs): per-gesture intensity normalisation in b1_preprocess.
+     I = sqrt(mean_t|acc - mean(acc)|^2 / amp_acc_ref^2 + mean_t|gyro|^2 / amp_gyro_ref^2);
+     gain = clamp(amp_target / I, 1 / amp_gmax, amp_gmax); acc -> mean + gain * (acc - mean), gyro -> gain * gyro */
+  float amp_target, amp_gmax, amp_acc_ref, amp_gyro_ref;
   /* dense head (int8 + per-row scale) */
   int d_in, d_out; int32_t d_zp_in; float d_s_in;
   const int8_t* d_wq; const float* d_sw; const float* d_bf;
