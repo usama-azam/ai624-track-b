@@ -34,7 +34,8 @@ int b1_model_parse(b1_model_t* m, const uint8_t* blob, size_t len) {
   memset(m, 0, sizeof(*m));
   if (((uintptr_t)blob & 3u) != 0) return -10;
   if (rd_u32(&r) != MAGIC_HEAD) return -1;
-  if (rd_u32(&r) != 1) return -2;
+  const uint32_t ver = rd_u32(&r);
+  if (ver != 1 && ver != 2) return -2;
   m->n_conv = (int)rd_u32(&r);
   m->T = (int)rd_u32(&r); m->C = (int)rd_u32(&r);
   m->n_out = (int)rd_u32(&r); m->n_base = (int)rd_u32(&r);
@@ -42,6 +43,11 @@ int b1_model_parse(b1_model_t* m, const uint8_t* blob, size_t len) {
   m->in_scale = rd_f32(&r); m->in_zp = rd_i32(&r);
   m->norm_mean = (const float*)rd_take(&r, 4u * m->C);
   m->norm_std = (const float*)rd_take(&r, 4u * m->C);
+  m->amp_target = m->amp_gmax = m->amp_acc_ref = m->amp_gyro_ref = 0.0f;
+  if (ver == 2) {   /* intensity normalisation (week 3); version 1 blobs keep the old preprocessing bit for bit */
+    m->amp_target = rd_f32(&r); m->amp_gmax = rd_f32(&r);
+    m->amp_acc_ref = rd_f32(&r); m->amp_gyro_ref = rd_f32(&r);
+  }
   int len_in = m->T;
   for (int i = 0; i < m->n_conv; i++) {
     nm_qconv1d_t* L = &m->conv[i];
@@ -643,6 +649,28 @@ int b1_train_class(int cls, b1_train_stats_t* st) {
 /* ------------------------------------------------------------------ */
 void b1_preprocess(const b1_model_t* m, const float* raw, int n, float* scratch, int8_t* out) {
   nm_resample_linear(raw, n, m->C, scratch, m->T);
+  if (m->amp_target > 0.0f && m->C == 6) {
+    /* scale the movement (not gravity / the hold) to a fixed intensity, so a gentle and a vigorous
+       performance of the same gesture give the same input. Channels 0-2 acc (g), 3-5 gyro (rad/s). */
+    float mean[3], ea = 0.0f, eg = 0.0f;
+    for (int c = 0; c < 3; c++) {
+      float sum = 0.0f;
+      for (int t = 0; t < m->T; t++) sum += scratch[c * m->T + t];
+      mean[c] = sum / (float)m->T;
+      for (int t = 0; t < m->T; t++) { const float dv = scratch[c * m->T + t] - mean[c]; ea += dv * dv; }
+    }
+    for (int c = 3; c < 6; c++)
+      for (int t = 0; t < m->T; t++) { const float gv = scratch[c * m->T + t]; eg += gv * gv; }
+    ea /= (float)m->T; eg /= (float)m->T;
+    const float inten = sqrtf(ea / (m->amp_acc_ref * m->amp_acc_ref) + eg / (m->amp_gyro_ref * m->amp_gyro_ref));
+    float gain = m->amp_target / (inten > 1e-6f ? inten : 1e-6f);
+    if (gain > m->amp_gmax) gain = m->amp_gmax;
+    if (gain < 1.0f / m->amp_gmax) gain = 1.0f / m->amp_gmax;
+    for (int c = 0; c < 3; c++)
+      for (int t = 0; t < m->T; t++) scratch[c * m->T + t] = mean[c] + gain * (scratch[c * m->T + t] - mean[c]);
+    for (int c = 3; c < 6; c++)
+      for (int t = 0; t < m->T; t++) scratch[c * m->T + t] *= gain;
+  }
   for (int c = 0; c < m->C; c++)
     for (int t = 0; t < m->T; t++) {
       const float v = (scratch[c * m->T + t] - m->norm_mean[c]) / m->norm_std[c];

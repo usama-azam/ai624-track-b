@@ -113,9 +113,13 @@ def countdown():
 def prompt_gesture(r: Reader, name: str, i: int, n: int, window=6.0) -> dict:
     """one prompted gesture: first G line = the result, more G lines = extra triggers"""
     print(f"\n  [{i}/{n}] {name.upper():16s} - {HOW[name]}")
-    time.sleep(1.2)
-    pre = [s for _, s in r.drain() if s.startswith("G ")]     # detections while nobody was asked = false triggers
+    print("     (go back to the start now, then hold still)")
+    # 2026-12-17: was 1.2 s and the queue was emptied BEFORE the countdown, so the hand returning to the start
+    # (about 1 s + 250 ms end detection) was scored as the answer to the next prompt (40 detections for 28 prompts,
+    # swipe + immediate return read as a poke). Now 2.5 s to return, and everything up to GO is discarded.
+    time.sleep(2.5)
     countdown()
+    pre = [s for _, s in r.drain() if s.startswith("G ")]     # anything detected before GO: return strokes, bumps
     end, res, extra, rej = time.time() + window, None, 0, 0
     while time.time() < end:
         m = r.get(end - time.time())
@@ -208,6 +212,9 @@ def main():
     ap.add_argument("--all-base", action="store_true", help="all 14 base gestures instead of 10")
     ap.add_argument("--teach-only", action="store_true",
                     help="skip the Week 1 part (still test, base gestures); start with teaching")
+    ap.add_argument("--quick", action="store_true",
+                    help="5-minute version for a timed presentation: 5 original gestures once (no still test), teach the "
+                         "two twists, test each twice, the 5 originals again, twist mirror test 2 + 2")
     ap.add_argument("--teach-base", action="store_true",
                     help="first re-teach the base gestures with this Nano (5 examples each, ~1 min each)")
     a = ap.parse_args()
@@ -219,27 +226,57 @@ def main():
     r = Reader(b, log)
     out = dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), port=b.port, args=vars(a))
     base = D.GESTURES[:D.N_BASE] if a.all_base else BASE_DEFAULT
+    n_test, n_mirror = 3, 3
+    if a.quick:      # one of each kind of original: two swipes, two pokes, the V
+        base, a.reps, a.teach, n_test, n_mirror = ["swipe_right", "swipe_up", "poke_left", "poke_down", "v_shape"], 1, "twists", 2, 2
     taught = [18, 19] if a.teach == "twists" else list(D.TAUGHT_ORDER)
 
     banner("B1 live demo - everything below runs on the Nano 33 BLE Sense")
-    b.send("LIVE 1"); b.send("INFO")
-    t0 = time.time()
-    while time.time() - t0 < 5:
-        m = r.get(5 - (time.time() - t0))
-        if m and m[1].startswith("INFO"):
-            info = json.loads(m[1][5:]); out["info"] = info
-            print(f"  model {info['model']}  budget {info['budget']} B  split conv{info['split']}  "
-                  f"replay {info['bits']}-bit  IMU {info['imu_hz']:.0f} Hz  axis map {info['axis']}")
-            break
+
+    def ask_info(tries=5):
+        """INFO with retries: on macOS the first command after opening the port, or one sent while the board is
+        busy, is sometimes lost or loses characters (2026-12-17)."""
+        for _ in range(tries):
+            r.drain(); b.send("INFO"); t0 = time.time()
+            while time.time() - t0 < 3:
+                m = r.get(3 - (time.time() - t0))
+                if m and m[1].startswith("INFO"):
+                    try:
+                        return json.loads(m[1][5:])
+                    except ValueError:
+                        break
+        return None
+
+    b.send("LIVE 1"); time.sleep(0.2)
+    info = ask_info()
+    if info is None:
+        raise SystemExit("  The board does not answer INFO. Unplug and replug the USB cable, wait 5 s, run again.")
+    out["info"] = info
+    print(f"  model {info['model']}  budget {info['budget']} B  split conv{info['split']}  "
+          f"replay {info['bits']}-bit  IMU {info['imu_hz']:.0f} Hz  axis map {info['axis']}")
     print("  resetting the board to the pre-trained model with the deployed learner (conv3, 4-bit, lr 0.0003, margin 0.25)...")
     # CFG (not RESET): RESET keeps whatever configuration a previous device_protocol.py run left on the board
     b.send("CANCEL")                                   # leave any teaching mode a previous run left open
     b.send("CFG split=3 bits=4 policy=2 evict=1 steps=60 lr=0.0003 bnew=4 brep=12 aug=1 imprint=1 seed=1234 cap=0 margin=0.25")
-    b.send("SEG 1.2 0.6 25 250 500 200 400 2000"); t0 = time.time()   # teaching: examples >= 400 ms, 2 s to return
+    t0 = time.time()
     while time.time() - t0 < 60:                       # RESET re-plans memory and refills the replay buffer
         m = r.get(60 - (time.time() - t0))
         if m and m[1].startswith("PLAN"):
             print(f"  reset done in {time.time() - t0:.1f} s"); break
+    # SEG only after the board has finished CFG, then read it back. 2026-12-17: sent while the board was busy with
+    # CFG, the run that followed detected nothing at all (28 of 28 "missed", not even a rejected segment), which is
+    # what a mangled threshold gives.
+    want = [1.2, 0.6, 25, 250, 500, 200, 400, 2000]    # teaching: examples >= 400 ms, 2 s to return
+    for attempt in range(5):
+        time.sleep(0.3); b.send("SEG 1.2 0.6 25 250 500 200 400 2000"); time.sleep(0.2); b.send("LIVE 1"); time.sleep(0.2)
+        info2 = ask_info()
+        got = (info2 or {}).get("seg")
+        if got and len(got) == len(want) and all(abs(float(x) - y) < 1e-3 for x, y in zip(got, want)):
+            break
+        print(f"  segmentation settings not confirmed (board says {got}), sending again...")
+    else:
+        raise SystemExit("  Could not set the segmentation thresholds on the board. Replug the USB cable and run again.")
+    print(f"  segmentation on the board confirmed: {got}")
     time.sleep(0.5); r.drain()
     print("\n  Hold the board FLAT, components facing up, the same way as in the axis calibration.")
     print("  Before and after every gesture hold still for about 1 second.")
@@ -251,12 +288,13 @@ def main():
 
     still, s1 = [], None
     if not a.teach_only:
-        banner("WEEK 1 (a) - false-trigger test: hold the board STILL for 15 s")
-        wait_enter()
-        r.drain(); time.sleep(15)
-        still = [s for _, s in r.drain() if s.startswith(("G ", "SEGREJECT"))]
-        out["still_test"] = dict(seconds=15, detections=len(still), lines=still)
-        print(f"  false triggers while still: {len(still)}")
+        if not a.quick:
+            banner("WEEK 1 (a) - false-trigger test: hold the board STILL for 15 s")
+            wait_enter()
+            r.drain(); time.sleep(15)
+            still = [s for _, s in r.drain() if s.startswith(("G ", "SEGREJECT"))]
+            out["still_test"] = dict(seconds=15, detections=len(still), lines=still)
+            print(f"  false triggers while still: {len(still)}")
 
         banner(f"WEEK 1 (b) - pre-trained base gestures ({len(base)} x {a.reps}): IMU match + segmentation")
         print("  After 3..2..1 GO, do the gesture once. The board's answer appears below.")
@@ -282,9 +320,9 @@ def main():
     banner(f"WEEK 2 (a) - teach {len(taught)} new gesture(s) ON the device (5 examples each, latent replay)")
     for cls in taught:
         t = teach(r, b, cls); out["teach"].append(t)
-        banner(f"WEEK 2 (b) - test the gesture just taught: {D.GESTURES[cls]} x 3")
+        banner(f"WEEK 2 (b) - test the gesture just taught: {D.GESTURES[cls]} x {n_test}")
         wait_enter()
-        t["test"] = run_block(r, [D.GESTURES[cls]], 3)
+        t["test"] = run_block(r, [D.GESTURES[cls]], n_test)
         ts = score(t["test"]); save()
         print(f"\n  {D.GESTURES[cls]}: {ts['correct']}/{ts['n']} correct, {ts['missed']} missed")
 
@@ -294,9 +332,9 @@ def main():
     s2 = score(out["base_after"]); out["base_after_score"] = s2; save()
 
     if 18 in taught and 19 in taught:
-        banner("WEEK 2 (d) - twist mirror test: twist_cw / twist_ccw alternating, 3 each")
+        banner(f"WEEK 2 (d) - twist mirror test: twist_cw / twist_ccw alternating, {n_mirror} each")
         wait_enter()
-        out["mirror"] = run_block(r, ["twist_cw", "twist_ccw"], 3)
+        out["mirror"] = run_block(r, ["twist_cw", "twist_ccw"], n_mirror)
 
     r.drain(); b.send("MEM")
     t0 = time.time()
@@ -312,7 +350,8 @@ def main():
     # ------------------------------------------------------------------ summary
     banner("SUMMARY")
     if s1:
-        print(f"  W1  still test: {len(still)} false trigger(s) in 15 s")
+        if "still_test" in out:
+            print(f"  W1  still test: {len(still)} false trigger(s) in 15 s")
         print(f"  W1  base gestures: {s1['n']} prompted | missed {s1['missed']} | extra triggers {s1['extra_triggers']} | "
               f"correct {s1['correct']} ({s1['acc_of_all']:.0%})")
         print(f"      latency: inference {s1['mean_infer_ms']} ms, end-of-gesture -> label {s1['mean_end_to_label_ms']} ms "

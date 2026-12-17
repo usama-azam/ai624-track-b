@@ -79,6 +79,10 @@ def main():
                     help="frame rate the link budget is shared over with the main encoder (measured 0.36 fps)")
     ap.add_argument("--fps-fast", type=float, default=1.0,
                     help="the same with the fast encoder (measured ~1.05 fps)")
+    ap.add_argument("--gap-us", type=int, default=0,
+                    help="BLE only: pause between notifications on the board in microseconds (firmware default 30000, "
+                         "tuned on Windows). 2026-12-17 on macOS the 50 kB raw frame of demo 3 arrived incomplete at "
+                         "30 ms; a larger gap trades frame rate for fewer lost notifications")
     a = ap.parse_args()
 
     models = [load_ckpt(a.ckpt), load_ckpt(a.ckpt_fast) if os.path.exists(a.ckpt_fast) else None]
@@ -108,6 +112,8 @@ def main():
             link.connected = False; return False
 
     send(f"ENC {enc_id}"); send(f"FPS {fps_of[enc_id]}")
+    if a.gap_us and a.link == "ble":
+        send(f"GAP {a.gap_us}")
     pygame.init()
     font = pygame.font.SysFont("consolas", 16)
     screen = pygame.display.set_mode((176 * SCALE + 360, 144 * SCALE + 40))

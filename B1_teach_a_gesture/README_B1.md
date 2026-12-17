@@ -230,3 +230,155 @@ run file `b1_live_demo_20261205_203232.json`):
 - dense-only training on pooled latents = `CFG split=5`
 - injected visitor recordings over serial instead of live IMU = `device_protocol.py` / `TEACHX`
 - host-marked segmentation: stream raw IMU (`STREAM 1`) and inject (`X`) — report the substitution.
+
+## Week 3 (2026-12-17): intensity normalisation, new base model, Nano recorder — host results, NOT yet on the board
+Nothing in this section was run on the Nano. The firmware still carries `wide_qat` (`model_blob.h` unchanged).
+Full tables: `results/b1_week3_report.md`; cause analysis: `results/b1_week3_gap.md`; runs: `results/b1_week3_runs.jsonl`.
+
+**What was measured (from data already in the repo, `python week3_gap_b1.py`).**
+- The 36 labelled live Nano attempts of 2026-12-05 (`results/b1_match_*.json`) were done at about a quarter of the
+  6DMG intensity: median movement 0.24 g against 1.06 g, rotation 1.6 against 7.8 rad/s. In 12 of 36 the board's
+  motion threshold found no movement.
+- `wide_qat` on recorded visitors with the movement scaled down: 0.912 at 100 %, 0.863 at 50 %, 0.576 at 25 %,
+  0.340 at 15 %. The live score of the originals (3–4 / 14) is in that range.
+- The firmware's segmentation rule on 6DMG recordings costs nothing (0.912 → 0.908), and no other axis map fits the
+  live data better (gyro: the board's map is the best of 48).
+- Open: the live attempts also differ from 6DMG in shape (template correlation 0.08 / 0.21 against 0.76 / 0.73), and
+  no model scores them (`wide_qat` 9/36, `wide_norm_qat` 8/36). Whether dataset-like gestures on the Nano are
+  recognised has to be tested on the board.
+
+**Change.** `b1_preprocess` (`b1_learner.c`) scales the movement of each gesture to a fixed intensity before the
+z-score: acc about its mean over the gesture, gyro about zero, gain clamped to 1/8…8. The parameters travel in the
+model blob (**blob version 2**; version 1 blobs give bit-identical results to before: checked on all 4,211
+recordings and the 0.766 protocol run). Same plain CNN, 10,412 params, 102.7 k MACs, same SRAM plan.
+- `python train_base_robust.py --name wide_norm_qat --p-amp 0 --amp-norm` → `models/wide_norm_qat`
+  (base gestures int8, visitors: 0.928; at 25 % intensity 0.920). `--p-amp > 0` without `--amp-norm` is the
+  discarded alternative (amplitude augmentation only): robust base model, but balanced accuracy 0.655 ± 0.037 over
+  5 seeds against 0.734 ± 0.030 without it.
+- C preprocessing against the numpy twin used in training: 100.00 % identical input codes, max 1 level.
+
+**Results, host, 171 KB budget, 7 visitors (balanced / old / taught / twist mirror):**
+| configuration | slots | balanced | old | taught | mirror |
+|---|---|---|---|---|---|
+| before: `wide_qat`, conv3, 4-bit (on the board now) | 749 | 0.766 ± 0.062 | 0.872 | 0.660 | 0.159 |
+| `wide_norm_qat`, conv3, 4-bit | 749 | 0.796 ± 0.072 | 0.898 | 0.695 | 0.096 |
+| `wide_norm_qat`, conv3, 4-bit, 120 steps | 749 | 0.821 ± 0.080 | 0.891 | 0.751 | 0.089 |
+| `wide_norm_qat`, raw replay, 4-bit | 178 | **0.845 ± 0.066** | 0.903 | 0.786 | 0.037 |
+| `pruned67_norm` (4,974 params, 49.7 k MACs), raw, 4-bit | 529 | 0.786 ± 0.072 | 0.894 | 0.678 | 0.068 |
+- Raw 4-bit beats the week-2 default for all 7 visitors (+0.055 to +0.123); conv3 4-bit for 6 of 7 (mean +0.030,
+  inside the visitor spread).
+- Pre-training seed study, conv3 4-bit, 5 seeds each: 0.734 ± 0.030 without and 0.803 ± 0.022 with the
+  normalisation (every seed with it is above every seed without). The seed alone moves the headline by ±0.03.
+- Narrow in full against wide selective at the same budget: `pruned67_norm` trained in full 0.786, `wide_norm_qat`
+  from conv3 0.796 (tie), `wide_norm_qat` in full 0.845. The pruned net cannot be trained selectively (conv3 0.546).
+- Expected cost on the board from the week-2 table (same layer sizes): conv3 about 37 s per gesture, raw or
+  120 steps about 75 s. To be measured.
+
+**To put it on the board (not done):**
+```
+python use_model.py wide_norm_qat            # writes model_blob.h (python use_model.py wide_qat goes back, byte-identical)
+# Arduino IDE: upload b1_gesture.ino
+python device_check.py --model wide_norm_qat                                    # flash, SRAM, timing, agreement
+python device_protocol.py --model wide_norm_qat --visitor C1 --split 0 --bits 4 # and --split 3 --bits 4
+python nano_dataset.py record --person <name> --reps 5                          # labelled Nano recordings (prints your intensity)
+python nano_dataset.py eval --model wide_qat wide_norm_qat                      # what each model answers on them
+python live_demo.py --teach all
+```
+`device_check.py` / `device_protocol.py` inject already-preprocessed inputs, so they do not exercise the new
+preprocessing on the board; the live run and `PROFILE` (preprocessing time) do.
+`nano_dataset.py record` was tested without a board by replaying 14 dataset recordings through the inverse axis
+map as a fake IMU stream: 14/14 found, 14/14 the same answer as on the original recording.
+6DMG is also on GitHub: `olivesgatech/6DMG`, `6DMG_loader/6DMG_mat_061411.rar` → `matR/` (4,211 files used).
+
+## 2026-12-17, on the board: new model checked, live recordings, axis map changed
+- **`wide_norm_qat` on the Nano** (`results/b1_device_check_20261217_140003.json`): blob parses, 150/150 predictions equal
+  to the host, max |Δlogit| 5e-5, accuracy 0.94 both; int8 inference 59.4 ms, preprocessing 1.28–1.30 ms (1.1 ms before
+  the intensity normalisation), free SRAM 15,360 B, same learner plan (749 slots).
+- **Serial on macOS:** the 780-character `X` / `TEACHX` lines lost characters with 64-byte chunks every 2 ms
+  (`ERR unknown f01`). `b1_serial.py` now sends 32 bytes every 4 ms and re-sends a mangled line (up to 5 times).
+- **42 labelled live recordings** (`data/nano/rafay_20261217_142807.npz`, 14 base gestures × 3, median movement 0.80 g =
+  75 % of 6DMG, rotation 34 %, 1.37 s): `wide_qat` 9/42, `wide_norm_qat` 4/42
+  (`results/b1_nano_eval_20261217_144259.md`). So at near-dataset intensity the originals still fail: **intensity was
+  not the main cause**, and the intensity normalisation alone does not fix the live problem.
+- **Cause found: the axis map does not match the hold.** The same recordings scored under all 24 orientations of the
+  kit (`python nano_dataset.py holds`, `results/b1_nano_holds_rafay_20261217.md`): turned 90° left of the calibrated
+  hold, `wide_norm_qat` gets 22/42 (pokes, V, X 17/18; swipes 5/24) and `wide_qat` 18/42; every other orientation
+  ≤ 12/42. The 2026-12-05 attempts agree: 19/36 against 8/36 (`results/b1_nano_holds_match20261205.md`). The hold in
+  these recordings (photo from the session): kit flat, chips up, USB plug toward the wrist, the Nano's antenna end
+  pointing at the screen, as the motion guide says. In board axes the best map means +x forward, +y right, +z up, so
+  the 4-pose calibration of 2026-11-21 must have been done with the kit a quarter turn from this hold.
+- **Change:** `config.h` default map is now `AXIS 2 3 -1 3 2 1` (old hold: send `AXIS 1 3 2 3 1 -2`). Needs an upload.
+  Not yet re-tested live. The swipes are still weak in these recordings (many had several movements and little
+  wrist rotation); `nano_dataset.py record` now prints what the model answers after every recording.
+- New model against old on 42 recordings under the right map: 22 against 18, too few to call a difference.
+
+## 2026-12-17 (afternoon): recorder bug found, recordings re-cut — CORRECTS the numbers of the section above
+- **Bug in `nano_dataset.py record` (mine, fixed):** the IMU stream stayed on while the script waited at a prompt, so
+  each "3.5 s recording" also held everything since the previous one (file spans 6.7–131 s, median 13.5 s). The
+  "longest movement" was often the hand returning, and the printed duration / intensity / "movements seen" were about
+  that, not about the gesture. The numbers above (9/42, 4/42, 22/42, "swipes 5/24", "75 % intensity") came from those
+  contaminated cuts. The stream is now switched on at GO and off after the window; old files are repaired when read
+  (`read_file`: only the last 3.5 s of a recording, segmented again).
+- **Re-cut, 42 recordings of 14:28 (`data/nano/rafay_20261217_142807.npz`), firmware preprocessing on the host:**
+  one movement in 41 of 42 windows, median 0.90 s, movement 1.01 g (95 % of 6DMG), rotation 40 %.
+  | axis map | `wide_qat` | `wide_norm_qat` |
+  |---|---|---|
+  | 2026-11-21 calibration `1 3 2 3 1 -2` (on the board until today) | 10/42 | 8/42 |
+  | `2 3 -1 3 2 1` (new default) | 32/42 | **38/42** (swipes 20/24, pokes V X 18/18) |
+  | best of the other 22 orientations | 16/42 | 22/42 |
+  Files: `results/b1_nano_holds_rafay_20261217.md`, `results/b1_nano_eval_rafay_142807_recut_newaxis.md`.
+  The 4 misses of `wide_norm_qat`: swipe_upleft 3× read as swipe_downleft, swipe_downleft 1× as poke_right.
+- **15 recordings of 15:58 with the new map on the board** (5 swipe types × 3; several were repeated until the then
+  still faulty feedback line said "right", so they are a selected set): 14/15 for both models
+  (`results/b1_nano_eval_rafay_155823_recut.md`).
+- **Conclusion:** the live failure of the 14 originals was the axis map. With the corrected map the recorded live
+  gestures are recognised at 38/42 (new model) and 32/42 (old model); the map was chosen on the same 42 recordings
+  (1 of 24 orientations). Still offline scoring of live recordings: the board's own live run (`live_demo.py`) is next.
+- USB link dropped twice during recording (once not back within a minute); cause not established (cable, reset button,
+  or the board blocking on the unread stream, which the fix above removes).
+
+## 2026-12-17: `wide_norm_qat` protocol on the board (visitor C1, 200 test recordings, lr 0.0003)
+| split, bits | replay slots | train s / gesture | inference ms | balanced, board = host | losses | file |
+|---|---|---|---|---|---|---|
+| conv3, 4-bit | 749 | 35.9–37.3 | 50.6 | 0.821 = 0.821, 200/200 identical predictions | equal to 4 decimals | `results/b1_device_protocol_C1_s3_b4_20261217_164836.json` |
+| raw, 4-bit | 178 | 73.8–76.1 | 37.5 | 0.869 = 0.869, 200/200 identical predictions | equal to 4 decimals | `results/b1_device_protocol_C1_s0_b4_20261217_165648.json` |
+- Same cost as `wide_qat` in the week-2 table (conv3 37.1 s, raw 76.3 s): the intensity normalisation adds no training time.
+- On this one visitor and these 200 recordings `wide_qat` scored 0.847 (conv3, 4-bit) and 0.884 (raw, 8-bit) in week 2,
+  so here the new model is 0.026 lower at conv3; over all 7 visitors on the host it is 0.030 higher (0.796 against
+  0.766). One visitor is not enough to rank the two.
+- The board lay still on the table for the 15 minutes of these runs and the USB link did not drop.
+
+## 2026-12-17 (evening): labelled live run on the board, new model + new axis map
+`python live_demo.py --teach all --all-base`, one person (not in 6DMG), `wide_norm_qat`, `AXIS 2 3 -1 3 2 1`, conv3 4-bit,
+margin 0.25. Run file `results/b1_live_demo_20261217_172238.json` (+ `.log`).
+| phase | today | week 2 run 1: same procedure, no re-teaching (`b1_live_teach_demo_20261205.md`) | week 2 run 3: all 14 originals re-taught on the Nano first (`b1_live_reteach14_demo_20261205.md`) |
+|---|---|---|---|
+| still, 15 s | 3 false triggers | – | – |
+| originals before teaching the new ones | **18/28 (64 %)**, 1 missed, 0 extra | 6/20 (30 %), earlier session that day | 3/14 right after re-teaching |
+| circles right after teaching (4 × 3) | 12/12 | 9/12 | |
+| twist_cw / twist_ccw right after teaching | 0/3 / 3/3 | 2/3 / 3/3 | |
+| new gestures right after teaching, total | 15/18 | 14/18 | 16/18 |
+| originals after all six taught | **8/14 (57 %)** | 0/10 | 4/14 |
+| twists at the end, alternating | 5/6, mirror confusion 0/6 | 1/6, mirror 1/6 | 6/6, 0/6 |
+Week 2 used `wide_qat` with the old axis map, 10 of the 14 originals in run 1, and one try per gesture; today's
+run is `wide_norm_qat` with the new map, a different person, all 14 originals. Run 1 is the like-for-like procedure.
+- Training on the board 35.9–37.5 s per gesture; inference 50.6 ms; label 54.4 ms after the end of the gesture
+  (+250 ms end detection); free SRAM 15,360 B, stack peak 6,648 B.
+- Misses of the originals before teaching: 3 swipes read as the poke in the same direction (hand returned without a
+  pause), 3 pokes read as a swipe (return too slow), swipe_down → swipe_up, swipe_upleft → swipe_up,
+  swipe_downright → v_shape, one X too long (rejected). Second pass 10/14.
+- twist_cw: teaching examples 618 / 1492 / 1450 / 1525 / 1682 ms (uneven), loss 0.85, 0/3 right after teaching; in the
+  forgetting check 4 of the 6 misses were answered "twist_cw". Re-run with even twist examples before the demo.
+- Two earlier runs of the same evening are not results: `..._170344` (board detected nothing: SEG was sent while the
+  board was busy with CFG; `live_demo.py` now sends it afterwards and reads it back) and `..._171405` (10/28: the
+  script gave 1.2 s to return and scored return strokes; now 2.5 s and everything before GO is discarded).
+
+## 2026-12-17 (19:07): twist_cw re-taught on top of the six taught gestures (no reset)
+`python teach_one.py --gesture twist_cw --keep --tests 5 --also twist_ccw swipe_right swipe_left`, same power-on
+session as the live run above (board reported 20 known gestures). File `results/b1_teach_one_20261217_190754.json`.
+- examples 1499 / 1697 / 1425 / 1836 / 1745 ms (even), training 37.4 s, loss 0.692;
+- twist_cw 3/5 (misses: swipe_downleft, swipe_upright); twist_ccw 2/2;
+- swipe_right 0/2 (twist_ccw, not detected), swipe_left 0/2 (not detected, circle_ver_cw): after seven teachings in a
+  row the two swipes tested were lost. Four attempts only; two of the misses were "not detected" (the script discards
+  anything that moves before GO).
+- A separate run from the live demo: its numbers do not replace the 0/3 and 15/18 of that run.
