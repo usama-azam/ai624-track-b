@@ -1,0 +1,225 @@
+{
+ "time": "2026-12-17 17:03:45",
+ "port": "/dev/cu.usbmodem1101",
+ "args": {
+  "port": null,
+  "reps": 2,
+  "teach": "all",
+  "all_base": true,
+  "teach_only": false,
+  "teach_base": false
+ },
+ "still_test": {
+  "seconds": 15,
+  "detections": 0,
+  "lines": []
+ },
+ "base_before": [
+  {
+   "target": "swipe_right",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_left",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_up",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_down",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_upright",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_upleft",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_downright",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_downleft",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "poke_right",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "poke_left",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "poke_up",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "poke_down",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "v_shape",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "x_shape",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_right",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_left",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_up",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_down",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_upright",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_upleft",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_downright",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "swipe_downleft",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "poke_right",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "poke_left",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "poke_up",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "poke_down",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "v_shape",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  },
+  {
+   "target": "x_shape",
+   "missed": true,
+   "extra": 0,
+   "rejected": 0,
+   "idle_triggers": 0
+  }
+ ],
+ "base_before_score": {
+  "n": 28,
+  "missed": 28,
+  "extra_triggers": 0,
+  "idle_triggers": 0,
+  "correct": 0,
+  "acc_of_all": 0.0,
+  "mean_end_to_label_ms": 0.0,
+  "mean_infer_ms": 0.0
+ }
+}

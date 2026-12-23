@@ -83,7 +83,7 @@ def herding_order(feats: np.ndarray, m: int) -> list[int]:
 
 @torch.no_grad()
 def export(model, norm_mean, norm_std, X_calib_norm: np.ndarray, pool_X_norm: np.ndarray, pool_y: np.ndarray,
-           pool_per_class: int, out_dir: Path) -> dict:
+           pool_per_class: int, out_dir: Path, amp_norm: tuple | None = None) -> dict:
     """model must be BN-folded. X are normalised float inputs [N,6,64]."""
     model.eval()
     assert model.folded
@@ -95,9 +95,13 @@ def export(model, norm_mean, norm_std, X_calib_norm: np.ndarray, pool_X_norm: np
 
     b = Blob()
     n_conv = len(model.convs)
-    b.u32(MAGIC_HEAD, 1, n_conv, T, C, model.fc.out_features, N_BASE)
+    # blob version 2 = version 1 + (amp_target, amp_gmax, amp_acc_ref, amp_gyro_ref) after the normalisation
+    # constants: per-gesture intensity normalisation in b1_preprocess (train_base_robust.py --amp-norm)
+    b.u32(MAGIC_HEAD, 2 if amp_norm else 1, n_conv, T, C, model.fc.out_features, N_BASE)
     b.f32(acts[0][0]); b.i32(acts[0][1])
     b.arr(norm_mean, "<f4"); b.arr(norm_std, "<f4")
+    if amp_norm:
+        b.f32(*amp_norm)
     layer_info = []
     for i, conv in enumerate(model.convs):
         w = conv.weight.numpy().astype(np.float64)
@@ -137,7 +141,7 @@ def export(model, norm_mean, norm_std, X_calib_norm: np.ndarray, pool_X_norm: np
     (out_dir / "model_blob.bin").write_bytes(blob)
     meta = dict(blob_bytes=len(blob), n_pool=len(sel_idx), pool_per_class=pool_per_class,
                 input=dict(scale=acts[0][0], zp=acts[0][1]), layers=layer_info, ranges=ranges,
-                config=model.config())
+                config=model.config(), amp_norm=list(amp_norm) if amp_norm else None)
     (out_dir / "export.json").write_text(json.dumps(meta, indent=2))
     return meta
 

@@ -1,0 +1,230 @@
+1797510158.585 OK
+1797510158.799 INFO {"model":"wide_norm_qat","parse":0,"n_conv":4,"C":6,"T":64,"n_base":14,"n_pool":560,"blob":228556,"learner":1,"budget":175104,"split":3,"bits":4,"policy":2,"evict":1,"steps":60,"lr":0.000300,"margin":0.250,"imu_hz":119.00,"axis":[2,3,-1,3,2,1],"seg":[1.20,0.60,25,250,500,200,400,2000],"known":[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}
+1797510158.803 OK
+1797510180.250 CFGDONE us=21525960
+1797510180.256 PLAN {"rc":0,"budget":175104,"params_w":22544,"params_g":22544,"params_v":22544,"acts":6176,"new_raw":3072,"replay":98122,"used":175002,"entry_bytes":131,"capacity":749,"filled":560,"n_trainable":5636,"latent_n":256,"required_min":76880}
+1797510180.566 G pred=13 name=x_shape p=0.161 t_pre_us=1321 t_inf_us=50736 len=195 dur_ms=23117 t_end_detect_ms=250 t_end_to_label_us=54508
+1797510180.570 OK
+1797510180.777 OK
+1797510180.990 INFO {"model":"wide_norm_qat","parse":0,"n_conv":4,"C":6,"T":64,"n_base":14,"n_pool":560,"blob":228556,"learner":1,"budget":175104,"split":3,"bits":4,"policy":2,"evict":1,"steps":60,"lr":0.000300,"margin":0.250,"imu_hz":119.00,"axis":[2,3,-1,3,2,1],"seg":[1.20,0.60,25,250,500,200,400,2000],"known":[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}
+1797510184.620 G pred=11 name=poke_down p=0.255 t_pre_us=1313 t_inf_us=50625 len=200 dur_ms=1623 t_end_detect_ms=250 t_end_to_label_us=54333
+1797510187.420 G pred=3 name=swipe_down p=0.251 t_pre_us=1296 t_inf_us=50652 len=96 dur_ms=766 t_end_detect_ms=250 t_end_to_label_us=54438
+1797510198.331 G pred=2 name=swipe_up p=0.239 t_pre_us=1313 t_inf_us=50655 len=68 dur_ms=535 t_end_detect_ms=250 t_end_to_label_us=54542
+1797510206.113 G pred=3 name=swipe_down p=0.234 t_pre_us=1296 t_inf_us=50651 len=92 dur_ms=733 t_end_detect_ms=250 t_end_to_label_us=54309
+1797510212.944 G pred=1 name=swipe_left p=0.184 t_pre_us=1313 t_inf_us=50627 len=42 dur_ms=321 t_end_detect_ms=250 t_end_to_label_us=54436
+1797510217.714 G pred=8 name=poke_right p=0.387 t_pre_us=1313 t_inf_us=50652 len=117 dur_ms=939 t_end_detect_ms=250 t_end_to_label_us=54337
+1797510221.153 G pred=7 name=swipe_downleft p=0.290 t_pre_us=1320 t_inf_us=50640 len=78 dur_ms=618 t_end_detect_ms=250 t_end_to_label_us=54432
+1797510225.291 G pred=9 name=poke_left p=0.311 t_pre_us=1294 t_inf_us=50646 len=134 dur_ms=1079 t_end_detect_ms=250 t_end_to_label_us=54360
+1797510230.365 G pred=8 name=poke_right p=0.253 t_pre_us=1298 t_inf_us=50621 len=188 dur_ms=1524 t_end_detect_ms=250 t_end_to_label_us=54308
+1797510235.233 G pred=10 name=poke_up p=0.416 t_pre_us=1338 t_inf_us=50624 len=134 dur_ms=1079 t_end_detect_ms=250 t_end_to_label_us=54338
+1797510239.371 G pred=3 name=swipe_down p=0.569 t_pre_us=1341 t_inf_us=50637 len=51 dur_ms=395 t_end_detect_ms=250 t_end_to_label_us=54426
+1797510241.176 G pred=2 name=swipe_up p=0.771 t_pre_us=1320 t_inf_us=50626 len=69 dur_ms=544 t_end_detect_ms=250 t_end_to_label_us=54354
+1797510242.860 G pred=3 name=swipe_down p=0.870 t_pre_us=1312 t_inf_us=50634 len=76 dur_ms=601 t_end_detect_ms=250 t_end_to_label_us=54318
+1797510248.212 G pred=4 name=swipe_upright p=0.638 t_pre_us=1323 t_inf_us=50650 len=101 dur_ms=808 t_end_detect_ms=250 t_end_to_label_us=54332
+1797510250.904 G pred=3 name=swipe_down p=0.747 t_pre_us=1313 t_inf_us=50654 len=75 dur_ms=593 t_end_detect_ms=250 t_end_to_label_us=54326
+1797510255.420 G pred=2 name=swipe_up p=0.262 t_pre_us=1320 t_inf_us=50632 len=90 dur_ms=717 t_end_detect_ms=250 t_end_to_label_us=54500
+1797510258.811 G pred=12 name=v_shape p=0.269 t_pre_us=1325 t_inf_us=50633 len=45 dur_ms=346 t_end_detect_ms=250 t_end_to_label_us=54480
+1797510262.422 G pred=6 name=swipe_downright p=0.300 t_pre_us=1340 t_inf_us=50626 len=82 dur_ms=651 t_end_detect_ms=250 t_end_to_label_us=54377
+1797510265.140 G pred=7 name=swipe_downleft p=0.344 t_pre_us=1292 t_inf_us=50666 len=76 dur_ms=601 t_end_detect_ms=250 t_end_to_label_us=54340
+1797510269.401 G pred=7 name=swipe_downleft p=0.334 t_pre_us=1295 t_inf_us=50633 len=90 dur_ms=717 t_end_detect_ms=250 t_end_to_label_us=54391
+1797510272.758 G pred=8 name=poke_right p=0.165 t_pre_us=1324 t_inf_us=50649 len=112 dur_ms=899 t_end_detect_ms=250 t_end_to_label_us=54325
+1797510278.423 G pred=8 name=poke_right p=0.577 t_pre_us=1295 t_inf_us=50647 len=111 dur_ms=890 t_end_detect_ms=250 t_end_to_label_us=54350
+1797510286.345 G pred=9 name=poke_left p=0.594 t_pre_us=1295 t_inf_us=50642 len=162 dur_ms=1311 t_end_detect_ms=250 t_end_to_label_us=54339
+1797510294.924 G pred=10 name=poke_up p=0.729 t_pre_us=1295 t_inf_us=50626 len=256 dur_ms=2087 t_end_detect_ms=250 t_end_to_label_us=54350
+1797510303.413 G pred=11 name=poke_down p=0.461 t_pre_us=1321 t_inf_us=50644 len=250 dur_ms=2036 t_end_detect_ms=250 t_end_to_label_us=54353
+1797510306.780 G pred=7 name=swipe_downleft p=0.269 t_pre_us=1322 t_inf_us=50646 len=122 dur_ms=980 t_end_detect_ms=250 t_end_to_label_us=54419
+1797510308.581 SEGREJECT len=53 dur_ms=148 (too short)
+1797510311.639 G pred=12 name=v_shape p=0.680 t_pre_us=1314 t_inf_us=50658 len=200 dur_ms=1624 t_end_detect_ms=250 t_end_to_label_us=54549
+1797510316.555 G pred=3 name=swipe_down p=0.551 t_pre_us=1287 t_inf_us=50643 len=145 dur_ms=1170 t_end_detect_ms=250 t_end_to_label_us=54318
+1797510320.695 SEGREJECT len=300 dur_ms=2439 (too long)
+1797510325.191 G pred=7 name=swipe_downleft p=0.229 t_pre_us=1281 t_inf_us=50669 len=77 dur_ms=610 t_end_detect_ms=250 t_end_to_label_us=54298
+1797510328.814 G pred=0 name=swipe_right p=0.833 t_pre_us=1328 t_inf_us=50631 len=57 dur_ms=445 t_end_detect_ms=250 t_end_to_label_us=54313
+1797510330.504 G pred=0 name=swipe_right p=0.749 t_pre_us=1299 t_inf_us=50629 len=59 dur_ms=461 t_end_detect_ms=250 t_end_to_label_us=54444
+1797510331.529 G pred=7 name=swipe_downleft p=0.847 t_pre_us=1292 t_inf_us=50660 len=36 dur_ms=272 t_end_detect_ms=250 t_end_to_label_us=54431
+1797510337.148 G pred=1 name=swipe_left p=0.235 t_pre_us=1310 t_inf_us=50635 len=75 dur_ms=593 t_end_detect_ms=250 t_end_to_label_us=54364
+1797510340.595 G pred=0 name=swipe_right p=0.377 t_pre_us=1296 t_inf_us=50655 len=71 dur_ms=560 t_end_detect_ms=250 t_end_to_label_us=54338
+1797510344.049 G pred=2 name=swipe_up p=0.818 t_pre_us=1296 t_inf_us=50655 len=101 dur_ms=808 t_end_detect_ms=250 t_end_to_label_us=54347
+1797510347.398 G pred=1 name=swipe_left p=0.439 t_pre_us=1296 t_inf_us=50656 len=52 dur_ms=404 t_end_detect_ms=250 t_end_to_label_us=54530
+1797510348.833 G pred=2 name=swipe_up p=0.328 t_pre_us=1294 t_inf_us=50643 len=56 dur_ms=436 t_end_detect_ms=250 t_end_to_label_us=54312
+1797510351.279 G pred=3 name=swipe_down p=0.872 t_pre_us=1310 t_inf_us=50654 len=103 dur_ms=824 t_end_detect_ms=250 t_end_to_label_us=54432
+1797510358.305 G pred=4 name=swipe_upright p=0.511 t_pre_us=1295 t_inf_us=50617 len=91 dur_ms=725 t_end_detect_ms=250 t_end_to_label_us=54326
+1797510361.104 G pred=3 name=swipe_down p=0.650 t_pre_us=1336 t_inf_us=50627 len=87 dur_ms=692 t_end_detect_ms=250 t_end_to_label_us=54423
+1797510365.816 G pred=5 name=swipe_upleft p=0.436 t_pre_us=1295 t_inf_us=50657 len=91 dur_ms=725 t_end_detect_ms=250 t_end_to_label_us=54328
+1797510368.689 G pred=6 name=swipe_downright p=0.530 t_pre_us=1325 t_inf_us=50641 len=75 dur_ms=594 t_end_detect_ms=250 t_end_to_label_us=54314
+1797510373.089 G pred=12 name=v_shape p=0.311 t_pre_us=1314 t_inf_us=50658 len=82 dur_ms=651 t_end_detect_ms=250 t_end_to_label_us=54395
+1797510376.151 G pred=7 name=swipe_downleft p=0.366 t_pre_us=1315 t_inf_us=50646 len=63 dur_ms=494 t_end_detect_ms=250 t_end_to_label_us=54372
+1797510380.239 G pred=7 name=swipe_downleft p=0.626 t_pre_us=1295 t_inf_us=50641 len=63 dur_ms=494 t_end_detect_ms=250 t_end_to_label_us=54394
+1797510383.293 G pred=6 name=swipe_downright p=0.198 t_pre_us=1297 t_inf_us=50669 len=76 dur_ms=601 t_end_detect_ms=250 t_end_to_label_us=54403
+1797510387.037 G pred=0 name=swipe_right p=0.882 t_pre_us=1300 t_inf_us=50661 len=48 dur_ms=371 t_end_detect_ms=250 t_end_to_label_us=54381
+1797510388.267 G pred=1 name=swipe_left p=0.444 t_pre_us=1292 t_inf_us=50649 len=34 dur_ms=255 t_end_detect_ms=250 t_end_to_label_us=54310
+1797510395.041 G pred=9 name=poke_left p=0.697 t_pre_us=1323 t_inf_us=50641 len=170 dur_ms=1377 t_end_detect_ms=250 t_end_to_label_us=54360
+1797510402.273 G pred=2 name=swipe_up p=0.752 t_pre_us=1294 t_inf_us=50656 len=77 dur_ms=610 t_end_detect_ms=250 t_end_to_label_us=54398
+1797510408.176 G pred=2 name=swipe_up p=0.898 t_pre_us=1311 t_inf_us=50657 len=100 dur_ms=799 t_end_detect_ms=250 t_end_to_label_us=54420
+1797510410.499 G pred=11 name=poke_down p=0.474 t_pre_us=1319 t_inf_us=50630 len=194 dur_ms=1575 t_end_detect_ms=250 t_end_to_label_us=54475
+1797510412.711 SEGREJECT len=47 dur_ms=99 (too short)
+1797510416.410 G pred=12 name=v_shape p=0.635 t_pre_us=1281 t_inf_us=50640 len=265 dur_ms=2160 t_end_detect_ms=250 t_end_to_label_us=54289
+1797510420.351 G pred=7 name=swipe_downleft p=0.410 t_pre_us=1327 t_inf_us=50633 len=75 dur_ms=593 t_end_detect_ms=250 t_end_to_label_us=54313
+1797510425.285 G pred=13 name=x_shape p=0.558 t_pre_us=1311 t_inf_us=50625 len=259 dur_ms=2111 t_end_detect_ms=250 t_end_to_label_us=54403
+1797510429.783 G pred=1 name=swipe_left p=0.497 t_pre_us=1311 t_inf_us=50623 len=203 dur_ms=1650 t_end_detect_ms=250 t_end_to_label_us=54303
+1797510768.995 G pred=3 name=swipe_down p=0.316 t_pre_us=1286 t_inf_us=50643 len=54 dur_ms=419 t_end_detect_ms=250 t_end_to_label_us=54300
+1797510777.533 G pred=6 name=swipe_downright p=0.437 t_pre_us=1314 t_inf_us=50655 len=158 dur_ms=1277 t_end_detect_ms=250 t_end_to_label_us=54419
+1797510781.263 TEACHMODE cls=14 name=circle_hor_cw perform 5 times
+1797510787.609 SEGREJECT len=300 dur_ms=2439 (too long)
+1797510794.187 TEACHING cls=14 example=1/5 len=152 dur_ms=1229 rc=1
+1797510796.180 TEACHREADY cls=14 next=2/5
+1797510802.232 TEACHING cls=14 example=2/5 len=165 dur_ms=1335 rc=2
+1797510804.225 TEACHREADY cls=14 next=3/5
+1797510809.834 TEACHING cls=14 example=3/5 len=202 dur_ms=1640 rc=3
+1797510811.827 TEACHREADY cls=14 next=4/5
+1797510818.167 TEACHING cls=14 example=4/5 len=198 dur_ms=1607 rc=4
+1797510820.160 TEACHREADY cls=14 next=5/5
+1797510827.665 TEACHING cls=14 example=5/5 len=164 dur_ms=1326 rc=5
+1797510863.433 TRAINED cls=14 name=circle_hor_cw rc=0 total_ms=35915.0 prefix_ms=9292.7 fwd_bwd_ms=25893.2 update_ms=144.6 insert_ms=185.1 loss=0.2229 buffer=565 cls_entries=5
+1797510863.437 MEM {"tag":"after_train","ram_total":262144,"data_bss":241088,"heap_peak":4672,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1797510900.101 G pred=13 name=x_shape p=0.140 t_pre_us=1312 t_inf_us=50655 len=98 dur_ms=783 t_end_detect_ms=250 t_end_to_label_us=54396
+1797510902.744 G pred=1 name=swipe_left p=0.483 t_pre_us=1287 t_inf_us=50634 len=155 dur_ms=1253 t_end_detect_ms=250 t_end_to_label_us=54454
+1797510911.085 G pred=14 name=circle_hor_cw p=0.619 t_pre_us=1304 t_inf_us=50639 len=178 dur_ms=1443 t_end_detect_ms=250 t_end_to_label_us=54324
+1797510919.417 G pred=14 name=circle_hor_cw p=0.543 t_pre_us=1295 t_inf_us=50652 len=160 dur_ms=1294 t_end_detect_ms=250 t_end_to_label_us=54455
+1797510927.208 G pred=14 name=circle_hor_cw p=0.705 t_pre_us=1318 t_inf_us=50629 len=177 dur_ms=1435 t_end_detect_ms=250 t_end_to_label_us=54343
+1797510941.773 G pred=1 name=swipe_left p=0.248 t_pre_us=1296 t_inf_us=50652 len=206 dur_ms=1673 t_end_detect_ms=250 t_end_to_label_us=54453
+1797510990.595 G pred=6 name=swipe_downright p=0.582 t_pre_us=1283 t_inf_us=50669 len=121 dur_ms=972 t_end_detect_ms=250 t_end_to_label_us=54330
+1797510994.599 TEACHMODE cls=15 name=circle_hor_ccw perform 5 times
+1797510998.622 TEACHING cls=15 example=1/5 len=192 dur_ms=1557 rc=1
+1797511000.615 TEACHREADY cls=15 next=2/5
+1797511003.818 TEACHING cls=15 example=2/5 len=218 dur_ms=1772 rc=2
+1797511005.812 TEACHREADY cls=15 next=3/5
+1797511009.557 TEACHING cls=15 example=3/5 len=212 dur_ms=1723 rc=3
+1797511011.550 TEACHREADY cls=15 next=4/5
+1797511014.672 TEACHING cls=15 example=4/5 len=224 dur_ms=1822 rc=4
+1797511016.665 TEACHREADY cls=15 next=5/5
+1797511020.049 TEACHING cls=15 example=5/5 len=217 dur_ms=1764 rc=5
+1797511056.274 TRAINED cls=15 name=circle_hor_ccw rc=0 total_ms=36382.2 prefix_ms=9292.2 fwd_bwd_ms=26358.4 update_ms=144.3 insert_ms=185.1 loss=0.2693 buffer=570 cls_entries=5
+1797511056.277 MEM {"tag":"after_train","ram_total":262144,"data_bss":241088,"heap_peak":4672,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1797511065.311 G pred=15 name=circle_hor_ccw p=0.143 t_pre_us=1304 t_inf_us=50643 len=90 dur_ms=716 t_end_detect_ms=250 t_end_to_label_us=54474
+1797511101.328 G pred=15 name=circle_hor_ccw p=0.441 t_pre_us=1297 t_inf_us=50654 len=247 dur_ms=2011 t_end_detect_ms=250 t_end_to_label_us=54381
+1797511109.201 G pred=15 name=circle_hor_ccw p=0.692 t_pre_us=1317 t_inf_us=50629 len=219 dur_ms=1779 t_end_detect_ms=250 t_end_to_label_us=54503
+1797511117.279 G pred=15 name=circle_hor_ccw p=0.635 t_pre_us=1336 t_inf_us=50633 len=208 dur_ms=1689 t_end_detect_ms=250 t_end_to_label_us=54359
+1797511126.638 G pred=1 name=swipe_left p=0.286 t_pre_us=1317 t_inf_us=50609 len=118 dur_ms=948 t_end_detect_ms=250 t_end_to_label_us=54332
+1797511132.360 G pred=2 name=swipe_up p=0.842 t_pre_us=1294 t_inf_us=50674 len=97 dur_ms=774 t_end_detect_ms=250 t_end_to_label_us=54364
+1797511137.516 G pred=2 name=swipe_up p=0.173 t_pre_us=1295 t_inf_us=50672 len=161 dur_ms=1302 t_end_detect_ms=250 t_end_to_label_us=54568
+1797511139.439 TEACHMODE cls=16 name=circle_ver_cw perform 5 times
+1797511143.087 TEACHING cls=16 example=1/5 len=220 dur_ms=1788 rc=1
+1797511145.081 TEACHREADY cls=16 next=2/5
+1797511148.547 TEACHING cls=16 example=2/5 len=240 dur_ms=1953 rc=2
+1797511150.540 TEACHREADY cls=16 next=3/5
+1797511154.417 TEACHING cls=16 example=3/5 len=244 dur_ms=1985 rc=3
+1797511156.418 TEACHREADY cls=16 next=4/5
+1797511159.278 TEACHING cls=16 example=4/5 len=226 dur_ms=1837 rc=4
+1797511161.279 TEACHREADY cls=16 next=5/5
+1797511164.376 TEACHING cls=16 example=5/5 len=225 dur_ms=1829 rc=5
+1797511201.076 TRAINED cls=16 name=circle_ver_cw rc=0 total_ms=36823.3 prefix_ms=9293.0 fwd_bwd_ms=26793.6 update_ms=144.5 insert_ms=185.2 loss=0.4367 buffer=575 cls_entries=5
+1797511201.080 MEM {"tag":"after_train","ram_total":262144,"data_bss":241088,"heap_peak":4672,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1797511213.925 G pred=16 name=circle_ver_cw p=0.182 t_pre_us=1314 t_inf_us=50647 len=85 dur_ms=676 t_end_detect_ms=250 t_end_to_label_us=54451
+1797511222.750 G pred=2 name=swipe_up p=0.352 t_pre_us=1320 t_inf_us=50650 len=51 dur_ms=395 t_end_detect_ms=250 t_end_to_label_us=54502
+1797511224.723 SEGREJECT len=52 dur_ms=139 (too short)
+1797511228.235 G pred=16 name=circle_ver_cw p=0.368 t_pre_us=1296 t_inf_us=50654 len=203 dur_ms=1648 t_end_detect_ms=250 t_end_to_label_us=54431
+1797511230.824 G pred=16 name=circle_ver_cw p=0.647 t_pre_us=1337 t_inf_us=50630 len=185 dur_ms=1500 t_end_detect_ms=250 t_end_to_label_us=54519
+1797511235.988 G pred=16 name=circle_ver_cw p=0.578 t_pre_us=1295 t_inf_us=50623 len=180 dur_ms=1459 t_end_detect_ms=250 t_end_to_label_us=54380
+1797511244.009 G pred=16 name=circle_ver_cw p=0.779 t_pre_us=1306 t_inf_us=50646 len=200 dur_ms=1623 t_end_detect_ms=250 t_end_to_label_us=54374
+1797511249.251 G pred=3 name=swipe_down p=0.507 t_pre_us=1295 t_inf_us=50653 len=88 dur_ms=701 t_end_detect_ms=250 t_end_to_label_us=54381
+1797511254.314 G pred=16 name=circle_ver_cw p=0.387 t_pre_us=1312 t_inf_us=50657 len=31 dur_ms=230 t_end_detect_ms=250 t_end_to_label_us=54390
+1797511259.632 G pred=16 name=circle_ver_cw p=0.412 t_pre_us=1317 t_inf_us=50626 len=234 dur_ms=1903 t_end_detect_ms=250 t_end_to_label_us=54429
+1797511261.069 TEACHMODE cls=17 name=circle_ver_ccw perform 5 times
+1797511265.760 TEACHING cls=17 example=1/5 len=183 dur_ms=1483 rc=1
+1797511267.753 TEACHREADY cls=17 next=2/5
+1797511271.416 TEACHING cls=17 example=2/5 len=203 dur_ms=1648 rc=2
+1797511273.409 TEACHREADY cls=17 next=3/5
+1797511277.424 SEGREJECT len=300 dur_ms=2440 (too long)
+1797511282.629 TEACHING cls=17 example=3/5 len=203 dur_ms=1648 rc=3
+1797511284.623 TEACHREADY cls=17 next=4/5
+1797511288.441 TEACHING cls=17 example=4/5 len=230 dur_ms=1871 rc=4
+1797511292.356 TEACHREADY cls=17 next=5/5
+1797511295.633 TEACHING cls=17 example=5/5 len=221 dur_ms=1797 rc=5
+1797511332.653 TRAINED cls=17 name=circle_ver_ccw rc=0 total_ms=37172.8 prefix_ms=9292.1 fwd_bwd_ms=27141.2 update_ms=144.7 insert_ms=185.1 loss=0.4636 buffer=580 cls_entries=5
+1797511332.656 MEM {"tag":"after_train","ram_total":262144,"data_bss":241088,"heap_peak":4672,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1797511340.843 SEGREJECT len=57 dur_ms=181 (too short)
+1797511344.266 SEGREJECT len=300 dur_ms=2439 (too long)
+1797511345.542 G pred=16 name=circle_ver_cw p=0.298 t_pre_us=1311 t_inf_us=50656 len=56 dur_ms=436 t_end_detect_ms=250 t_end_to_label_us=54400
+1797511350.690 G pred=17 name=circle_ver_ccw p=0.411 t_pre_us=1276 t_inf_us=50671 len=259 dur_ms=2110 t_end_detect_ms=250 t_end_to_label_us=54386
+1797511353.736 G pred=17 name=circle_ver_ccw p=0.559 t_pre_us=1279 t_inf_us=50666 len=189 dur_ms=1533 t_end_detect_ms=250 t_end_to_label_us=54426
+1797511361.938 G pred=17 name=circle_ver_ccw p=0.360 t_pre_us=1292 t_inf_us=50649 len=244 dur_ms=1986 t_end_detect_ms=250 t_end_to_label_us=54450
+1797511370.025 G pred=17 name=circle_ver_ccw p=0.320 t_pre_us=1296 t_inf_us=50658 len=255 dur_ms=2076 t_end_detect_ms=250 t_end_to_label_us=54502
+1797511375.795 G pred=16 name=circle_ver_cw p=0.183 t_pre_us=1320 t_inf_us=50631 len=145 dur_ms=1169 t_end_detect_ms=250 t_end_to_label_us=54465
+1797511383.151 G pred=12 name=v_shape p=0.140 t_pre_us=1296 t_inf_us=50671 len=161 dur_ms=1302 t_end_detect_ms=250 t_end_to_label_us=54442
+1797511385.631 G pred=4 name=swipe_upright p=0.235 t_pre_us=1333 t_inf_us=50607 len=188 dur_ms=1525 t_end_detect_ms=250 t_end_to_label_us=54419
+1797511388.918 SEGREJECT len=300 dur_ms=2440 (too long)
+1797511392.477 G pred=16 name=circle_ver_cw p=0.187 t_pre_us=1312 t_inf_us=50629 len=227 dur_ms=1846 t_end_detect_ms=250 t_end_to_label_us=54518
+1797511394.944 TEACHMODE cls=18 name=twist_cw perform 5 times
+1797511394.995 TEACHING cls=18 example=1/5 len=78 dur_ms=618 rc=1
+1797511398.819 TEACHREADY cls=18 next=2/5
+1797511401.768 TEACHING cls=18 example=2/5 len=184 dur_ms=1492 rc=2
+1797511403.762 TEACHREADY cls=18 next=3/5
+1797511406.358 TEACHING cls=18 example=3/5 len=179 dur_ms=1450 rc=3
+1797511408.803 TEACHREADY cls=18 next=4/5
+1797511411.308 TEACHING cls=18 example=4/5 len=188 dur_ms=1525 rc=4
+1797511413.301 TEACHREADY cls=18 next=5/5
+1797511416.234 TEACHING cls=18 example=5/5 len=207 dur_ms=1682 rc=5
+1797511453.251 TRAINED cls=18 name=twist_cw rc=0 total_ms=37186.3 prefix_ms=9293.7 fwd_bwd_ms=27151.1 update_ms=144.4 insert_ms=185.1 loss=0.8501 buffer=585 cls_entries=5
+1797511453.254 MEM {"tag":"after_train","ram_total":262144,"data_bss":241088,"heap_peak":4672,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1797511482.330 SEGREJECT len=300 dur_ms=2440 (too long)
+1797511486.899 G pred=4 name=swipe_upright p=0.193 t_pre_us=1325 t_inf_us=50652 len=212 dur_ms=1723 t_end_detect_ms=250 t_end_to_label_us=54532
+1797511490.060 G pred=1 name=swipe_left p=0.151 t_pre_us=1296 t_inf_us=50658 len=193 dur_ms=1566 t_end_detect_ms=250 t_end_to_label_us=54511
+1797511497.916 G pred=5 name=swipe_upleft p=0.220 t_pre_us=1323 t_inf_us=50634 len=188 dur_ms=1526 t_end_detect_ms=250 t_end_to_label_us=54484
+1797511506.891 G pred=4 name=swipe_upright p=0.305 t_pre_us=1324 t_inf_us=50609 len=242 dur_ms=1972 t_end_detect_ms=250 t_end_to_label_us=54379
+1797511508.910 G pred=18 name=twist_cw p=0.296 t_pre_us=1290 t_inf_us=50674 len=85 dur_ms=676 t_end_detect_ms=250 t_end_to_label_us=54422
+1797511523.909 G pred=5 name=swipe_upleft p=0.279 t_pre_us=1294 t_inf_us=50655 len=214 dur_ms=1740 t_end_detect_ms=250 t_end_to_label_us=54403
+1797511528.014 G pred=18 name=twist_cw p=0.248 t_pre_us=1309 t_inf_us=50635 len=168 dur_ms=1361 t_end_detect_ms=250 t_end_to_label_us=54521
+1797511530.965 TEACHMODE cls=19 name=twist_ccw perform 5 times
+1797511535.227 TEACHING cls=19 example=1/5 len=221 dur_ms=1797 rc=1
+1797511537.220 TEACHREADY cls=19 next=2/5
+1797511541.024 TEACHING cls=19 example=2/5 len=222 dur_ms=1805 rc=2
+1797511543.017 TEACHREADY cls=19 next=3/5
+1797511546.081 TEACHING cls=19 example=3/5 len=204 dur_ms=1658 rc=3
+1797511548.074 TEACHREADY cls=19 next=4/5
+1797511552.386 TEACHING cls=19 example=4/5 len=191 dur_ms=1550 rc=4
+1797511554.380 TEACHREADY cls=19 next=5/5
+1797511557.181 TEACHING cls=19 example=5/5 len=217 dur_ms=1765 rc=5
+1797511594.495 TRAINED cls=19 name=twist_ccw rc=0 total_ms=37493.7 prefix_ms=9293.3 fwd_bwd_ms=27456.7 update_ms=144.4 insert_ms=185.1 loss=0.5925 buffer=590 cls_entries=5
+1797511594.499 MEM {"tag":"after_train","ram_total":262144,"data_bss":241088,"heap_peak":4672,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1797511616.870 G pred=19 name=twist_ccw p=0.450 t_pre_us=1295 t_inf_us=50647 len=236 dur_ms=1922 t_end_detect_ms=250 t_end_to_label_us=54520
+1797511625.063 G pred=19 name=twist_ccw p=0.463 t_pre_us=1295 t_inf_us=50627 len=220 dur_ms=1789 t_end_detect_ms=250 t_end_to_label_us=54431
+1797511633.947 G pred=19 name=twist_ccw p=0.515 t_pre_us=1295 t_inf_us=50657 len=219 dur_ms=1781 t_end_detect_ms=250 t_end_to_label_us=54426
+1797511641.483 G pred=18 name=twist_cw p=0.465 t_pre_us=1293 t_inf_us=50659 len=157 dur_ms=1270 t_end_detect_ms=250 t_end_to_label_us=54516
+1797511680.053 G pred=6 name=swipe_downright p=0.169 t_pre_us=1316 t_inf_us=50632 len=199 dur_ms=1616 t_end_detect_ms=250 t_end_to_label_us=54486
+1797511686.662 G pred=18 name=twist_cw p=0.263 t_pre_us=1335 t_inf_us=50628 len=136 dur_ms=1095 t_end_detect_ms=250 t_end_to_label_us=54516
+1797511693.485 G pred=18 name=twist_cw p=0.230 t_pre_us=1310 t_inf_us=50636 len=66 dur_ms=519 t_end_detect_ms=250 t_end_to_label_us=54501
+1797511696.662 G pred=6 name=swipe_downright p=0.472 t_pre_us=1286 t_inf_us=50659 len=62 dur_ms=486 t_end_detect_ms=250 t_end_to_label_us=54421
+1797511700.989 G pred=2 name=swipe_up p=0.788 t_pre_us=1319 t_inf_us=50646 len=89 dur_ms=708 t_end_detect_ms=250 t_end_to_label_us=54565
+1797511704.224 G pred=3 name=swipe_down p=0.918 t_pre_us=1296 t_inf_us=50647 len=67 dur_ms=527 t_end_detect_ms=250 t_end_to_label_us=54534
+1797511706.309 G pred=2 name=swipe_up p=0.615 t_pre_us=1297 t_inf_us=50658 len=48 dur_ms=371 t_end_detect_ms=250 t_end_to_label_us=54424
+1797511708.082 G pred=3 name=swipe_down p=0.903 t_pre_us=1322 t_inf_us=50630 len=87 dur_ms=691 t_end_detect_ms=250 t_end_to_label_us=54476
+1797511710.275 G pred=2 name=swipe_up p=0.755 t_pre_us=1281 t_inf_us=50647 len=83 dur_ms=659 t_end_detect_ms=250 t_end_to_label_us=54418
+1797511713.320 G pred=4 name=swipe_upright p=0.419 t_pre_us=1297 t_inf_us=50631 len=103 dur_ms=824 t_end_detect_ms=250 t_end_to_label_us=54451
+1797511716.038 G pred=3 name=swipe_down p=0.778 t_pre_us=1310 t_inf_us=50653 len=94 dur_ms=750 t_end_detect_ms=250 t_end_to_label_us=54438
+1797511720.233 G pred=18 name=twist_cw p=0.435 t_pre_us=1293 t_inf_us=50618 len=90 dur_ms=717 t_end_detect_ms=250 t_end_to_label_us=54440
+1797511722.983 G pred=6 name=swipe_downright p=0.552 t_pre_us=1323 t_inf_us=50646 len=91 dur_ms=725 t_end_detect_ms=250 t_end_to_label_us=54559
+1797511725.463 G pred=2 name=swipe_up p=0.606 t_pre_us=1311 t_inf_us=50633 len=45 dur_ms=345 t_end_detect_ms=250 t_end_to_label_us=54515
+1797511727.195 G pred=6 name=swipe_downright p=0.733 t_pre_us=1299 t_inf_us=50673 len=81 dur_ms=643 t_end_detect_ms=250 t_end_to_label_us=54516
+1797511729.823 G pred=18 name=twist_cw p=0.504 t_pre_us=1314 t_inf_us=50644 len=118 dur_ms=948 t_end_detect_ms=250 t_end_to_label_us=54574
+1797511734.953 G pred=7 name=swipe_downleft p=0.467 t_pre_us=1309 t_inf_us=50625 len=73 dur_ms=576 t_end_detect_ms=250 t_end_to_label_us=54440
+1797511738.008 G pred=0 name=swipe_right p=0.659 t_pre_us=1328 t_inf_us=50630 len=83 dur_ms=659 t_end_detect_ms=250 t_end_to_label_us=54439
+1797511742.080 G pred=15 name=circle_hor_ccw p=0.378 t_pre_us=1321 t_inf_us=50633 len=137 dur_ms=1105 t_end_detect_ms=250 t_end_to_label_us=54520
+1797511750.027 G pred=9 name=poke_left p=0.585 t_pre_us=1296 t_inf_us=50650 len=189 dur_ms=1534 t_end_detect_ms=250 t_end_to_label_us=54428
+1797511757.572 G pred=10 name=poke_up p=0.586 t_pre_us=1297 t_inf_us=50657 len=179 dur_ms=1451 t_end_detect_ms=250 t_end_to_label_us=54463
+1797511765.314 G pred=11 name=poke_down p=0.668 t_pre_us=1315 t_inf_us=50644 len=181 dur_ms=1467 t_end_detect_ms=250 t_end_to_label_us=54476
+1797511768.294 G pred=18 name=twist_cw p=0.442 t_pre_us=1292 t_inf_us=50647 len=63 dur_ms=494 t_end_detect_ms=250 t_end_to_label_us=54522
+1797511773.252 G pred=12 name=v_shape p=0.582 t_pre_us=1315 t_inf_us=50628 len=191 dur_ms=1550 t_end_detect_ms=250 t_end_to_label_us=54527
+1797511778.548 G pred=7 name=swipe_downleft p=0.668 t_pre_us=1320 t_inf_us=50627 len=75 dur_ms=593 t_end_detect_ms=250 t_end_to_label_us=54470
+1797511781.438 G pred=18 name=twist_cw p=0.290 t_pre_us=1295 t_inf_us=50665 len=263 dur_ms=2144 t_end_detect_ms=250 t_end_to_label_us=54430
+1797511786.167 G pred=18 name=twist_cw p=0.484 t_pre_us=1309 t_inf_us=50633 len=154 dur_ms=1244 t_end_detect_ms=250 t_end_to_label_us=54453
+1797511807.825 G pred=18 name=twist_cw p=0.344 t_pre_us=1309 t_inf_us=50656 len=118 dur_ms=948 t_end_detect_ms=250 t_end_to_label_us=54529
+1797511811.945 G pred=18 name=twist_cw p=0.373 t_pre_us=1297 t_inf_us=50648 len=130 dur_ms=1046 t_end_detect_ms=250 t_end_to_label_us=54424
+1797511859.145 G pred=18 name=twist_cw p=0.289 t_pre_us=1297 t_inf_us=50656 len=89 dur_ms=709 t_end_detect_ms=250 t_end_to_label_us=54517
+1797511863.931 G pred=7 name=swipe_downleft p=0.214 t_pre_us=1297 t_inf_us=50654 len=189 dur_ms=1532 t_end_detect_ms=250 t_end_to_label_us=54497
+1797511871.887 G pred=19 name=twist_ccw p=0.589 t_pre_us=1293 t_inf_us=50610 len=226 dur_ms=1837 t_end_detect_ms=250 t_end_to_label_us=54412
+1797511879.465 G pred=18 name=twist_cw p=0.181 t_pre_us=1280 t_inf_us=50672 len=190 dur_ms=1542 t_end_detect_ms=250 t_end_to_label_us=54440
+1797511887.617 G pred=19 name=twist_ccw p=0.429 t_pre_us=1294 t_inf_us=50647 len=229 dur_ms=1864 t_end_detect_ms=250 t_end_to_label_us=54449
+1797511895.425 G pred=18 name=twist_cw p=0.397 t_pre_us=1286 t_inf_us=50645 len=197 dur_ms=1600 t_end_detect_ms=250 t_end_to_label_us=54447
+1797511903.668 G pred=19 name=twist_ccw p=0.624 t_pre_us=1280 t_inf_us=50677 len=234 dur_ms=1905 t_end_detect_ms=250 t_end_to_label_us=54432
+1797511904.675 MEM {"tag":"now","ram_total":262144,"data_bss":241088,"heap_peak":4672,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1797511904.681 PLAN {"rc":0,"budget":175104,"params_w":22544,"params_g":22544,"params_v":22544,"acts":6176,"new_raw":3072,"replay":98122,"used":175002,"entry_bytes":131,"capacity":749,"filled":560,"n_trainable":5636,"latent_n":256,"required_min":76880}
