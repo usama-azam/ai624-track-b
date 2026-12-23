@@ -1,0 +1,5 @@
+1797509025.053 OK
+1797509030.059 OK
+1797509051.507 CFGDONE us=21528769
+1797509051.510 PLAN {"rc":0,"budget":175104,"params_w":22544,"params_g":22544,"params_v":22544,"acts":6176,"new_raw":3072,"replay":98122,"used":175002,"entry_bytes":131,"capacity":749,"filled":560,"n_trainable":5636,"latent_n":256,"required_min":76880}
+1797509051.511 OK

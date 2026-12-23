@@ -45,8 +45,16 @@
 // Measured 2026-11-21 with python/calibrate_axes_static.py (4 held poses, results/b1_axis_map_static.json):
 //   board +z = up, -y = front, +x = right; gyro turns 74/99/81 deg on the predicted axes.
 // Run time override:  AXIS ax ay az gx gy gz   (signed 1-based indices)
-#define AXIS_ACC_DEFAULT  { 1, 3, 2 }
-#define AXIS_GYRO_DEFAULT { 3, 1, -2 }
+// 2026-12-17: changed from { 1, 3, 2 } / { 3, 1, -2 } (the 2026-11-21 pose calibration) to the hold actually used
+// in the labelled recordings: kit flat, chips up, USB plug toward the wrist, the Nano's antenna end pointing at the
+// screen (photo of the hold from that session). In board axes: +x forward, +y right, +z up. The 11-21 calibration
+// must have been done with the kit a quarter turn from this.
+// Evidence: 42 labelled recordings scored under all 24 orientations, this one is the clear best
+// (wide_norm_qat 22/42 against 4/42 with the old map; the 2026-12-05 attempts 19/36 against 8/36):
+// results/b1_nano_holds_rafay_20261217.md, b1_nano_holds_match20261205.md (python nano_dataset.py holds).
+// For the old hold send:  AXIS 1 3 2 3 1 -2
+#define AXIS_ACC_DEFAULT  { 2, 3, -1 }
+#define AXIS_GYRO_DEFAULT { 3, 2, 1 }
 // LSM9DS1 gyro zero-rate offset (deg/s, board frame), measured still in the same run; subtracted before mapping.
 // Run time override:  GBIAS gx gy gz
 #define GYRO_BIAS_DPS { 9.78f, 12.78f, 2.61f }

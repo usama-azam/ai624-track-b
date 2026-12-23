@@ -30,3 +30,9 @@ desktop.ini
 !B2_learned_compression/presentation_week1/*.pdf
 !B2_learned_compression/presentation_week2/*.pdf
 !Presentation_1_B2/*.pdf
+
+# Local Python environment (week3_steps/0_setup_python.command)
+.venv/
+
+# Terminal logs of the double-click step scripts (local paths; the result files are in results/)
+week3_steps/logs/

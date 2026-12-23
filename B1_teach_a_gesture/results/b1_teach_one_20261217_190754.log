@@ -1,0 +1,38 @@
+1797516475.269 OK
+1797516475.484 INFO {"model":"wide_norm_qat","parse":0,"n_conv":4,"C":6,"T":64,"n_base":14,"n_pool":560,"blob":228556,"learner":1,"budget":175104,"split":3,"bits":4,"policy":2,"evict":1,"steps":60,"lr":0.000300,"margin":0.250,"imu_hz":119.00,"axis":[2,3,-1,3,2,1],"seg":[1.20,0.60,25,250,500,200,400,2000],"known":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+1797516475.488 OK
+1797516475.994 OK
+1797516476.199 OK
+1797516476.416 INFO {"model":"wide_norm_qat","parse":0,"n_conv":4,"C":6,"T":64,"n_base":14,"n_pool":560,"blob":228556,"learner":1,"budget":175104,"split":3,"bits":4,"policy":2,"evict":1,"steps":60,"lr":0.000300,"margin":0.250,"imu_hz":119.00,"axis":[2,3,-1,3,2,1],"seg":[1.20,0.60,25,250,500,200,400,2000],"known":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+1797516481.457 SEGREJECT len=300 dur_ms=2438 (too long)
+1797516483.001 SEGREJECT len=43 dur_ms=65 (too short)
+1797516486.506 SEGREJECT len=300 dur_ms=2439 (too long)
+1797516489.162 G pred=18 name=twist_cw p=0.265 t_pre_us=1295 t_inf_us=50669 len=65 dur_ms=511 t_end_detect_ms=250 t_end_to_label_us=54446
+1797516490.219 TEACHMODE cls=18 name=twist_cw perform 5 times
+1797516493.733 TEACHING cls=18 example=1/5 len=185 dur_ms=1499 rc=1
+1797516495.725 TEACHREADY cls=18 next=2/5
+1797516498.888 TEACHING cls=18 example=2/5 len=209 dur_ms=1697 rc=2
+1797516500.889 TEACHREADY cls=18 next=3/5
+1797516503.379 TEACHING cls=18 example=3/5 len=176 dur_ms=1425 rc=3
+1797516505.380 TEACHREADY cls=18 next=4/5
+1797516507.812 TEACHING cls=18 example=4/5 len=226 dur_ms=1836 rc=4
+1797516509.813 TEACHREADY cls=18 next=5/5
+1797516512.533 TEACHING cls=18 example=5/5 len=215 dur_ms=1745 rc=5
+1797516549.850 TRAINED cls=18 name=twist_cw rc=0 total_ms=37431.9 prefix_ms=9293.4 fwd_bwd_ms=27393.3 update_ms=144.6 insert_ms=185.3 loss=0.6924 buffer=590 cls_entries=5
+1797516549.855 MEM {"tag":"after_train","ram_total":262144,"data_bss":241088,"heap_peak":4672,"heap_in_use":1144,"main_stack_size":32768,"main_stack_peak":6648,"isr_stack":1024,"free_now":15360}
+1797516555.052 G pred=18 name=twist_cw p=0.407 t_pre_us=1296 t_inf_us=50653 len=126 dur_ms=1012 t_end_detect_ms=250 t_end_to_label_us=54437
+1797516557.621 G pred=18 name=twist_cw p=0.386 t_pre_us=1317 t_inf_us=50646 len=176 dur_ms=1424 t_end_detect_ms=250 t_end_to_label_us=54473
+1797516560.495 G pred=18 name=twist_cw p=0.532 t_pre_us=1297 t_inf_us=50673 len=164 dur_ms=1325 t_end_detect_ms=250 t_end_to_label_us=54443
+1797516564.879 G pred=18 name=twist_cw p=0.532 t_pre_us=1296 t_inf_us=50658 len=209 dur_ms=1696 t_end_detect_ms=250 t_end_to_label_us=54453
+1797516572.998 G pred=7 name=swipe_downleft p=0.324 t_pre_us=1295 t_inf_us=50642 len=217 dur_ms=1761 t_end_detect_ms=250 t_end_to_label_us=54431
+1797516581.224 G pred=18 name=twist_cw p=0.380 t_pre_us=1321 t_inf_us=50644 len=219 dur_ms=1778 t_end_detect_ms=250 t_end_to_label_us=54458
+1797516589.844 G pred=18 name=twist_cw p=0.363 t_pre_us=1289 t_inf_us=50638 len=251 dur_ms=2042 t_end_detect_ms=250 t_end_to_label_us=54423
+1797516597.971 G pred=4 name=swipe_upright p=0.276 t_pre_us=1287 t_inf_us=50646 len=208 dur_ms=1688 t_end_detect_ms=250 t_end_to_label_us=54509
+1797516600.623 G pred=1 name=swipe_left p=0.225 t_pre_us=1324 t_inf_us=50635 len=47 dur_ms=362 t_end_detect_ms=250 t_end_to_label_us=54532
+1797516602.266 G pred=18 name=twist_cw p=0.730 t_pre_us=1286 t_inf_us=50643 len=111 dur_ms=889 t_end_detect_ms=250 t_end_to_label_us=54429
+1797516615.162 G pred=6 name=swipe_downright p=0.633 t_pre_us=1324 t_inf_us=50650 len=108 dur_ms=864 t_end_detect_ms=250 t_end_to_label_us=54481
+1797516624.078 G pred=19 name=twist_ccw p=0.449 t_pre_us=1296 t_inf_us=50650 len=196 dur_ms=1589 t_end_detect_ms=250 t_end_to_label_us=54659
+1797516632.608 G pred=19 name=twist_ccw p=0.576 t_pre_us=1295 t_inf_us=50630 len=248 dur_ms=2019 t_end_detect_ms=250 t_end_to_label_us=54534
+1797516639.693 G pred=19 name=twist_ccw p=0.461 t_pre_us=1295 t_inf_us=50665 len=84 dur_ms=667 t_end_detect_ms=250 t_end_to_label_us=54437
+1797516640.990 G pred=18 name=twist_cw p=0.257 t_pre_us=1297 t_inf_us=50680 len=69 dur_ms=544 t_end_detect_ms=250 t_end_to_label_us=54455
+1797516667.269 G pred=16 name=circle_ver_cw p=0.212 t_pre_us=1335 t_inf_us=50608 len=49 dur_ms=378 t_end_detect_ms=250 t_end_to_label_us=54455
