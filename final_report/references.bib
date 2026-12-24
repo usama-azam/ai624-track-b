@@ -1,0 +1,210 @@
+% References for the AI624 Track B final report.
+% Entries marked "provided" are PDFs the team downloaded (course reading list + extras).
+% Entries marked "added" were not in the downloaded set; check them before submitting.
+
+% ---------------- B1: data, continual learning, on-device training ----------------
+
+@inproceedings{chen2012sixdmg,
+  author    = {Chen, Mingyu and AlRegib, Ghassan and Juang, Biing-Hwang},
+  title     = {{6DMG}: A New {6D} Motion Gesture Database},
+  booktitle = {Proceedings of the 3rd ACM Multimedia Systems Conference (MMSys)},
+  year      = {2012},
+  note      = {Dataset: \url{https://github.com/olivesgatech/6DMG}}
+} % provided
+
+@article{kirkpatrick2017ewc,
+  author  = {Kirkpatrick, James and Pascanu, Razvan and Rabinowitz, Neil and Veness, Joel and
+             Desjardins, Guillaume and Rusu, Andrei A. and Milan, Kieran and Quan, John and
+             Ramalho, Tiago and Grabska-Barwinska, Agnieszka and Hassabis, Demis and
+             Clopath, Claudia and Kumaran, Dharshan and Hadsell, Raia},
+  title   = {Overcoming Catastrophic Forgetting in Neural Networks},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {114},
+  number  = {13},
+  pages   = {3521--3526},
+  year    = {2017}
+} % provided
+
+@inproceedings{rolnick2019experience,
+  author    = {Rolnick, David and Ahuja, Arun and Schwarz, Jonathan and Lillicrap, Timothy P. and
+               Wayne, Greg},
+  title     = {Experience Replay for Continual Learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2019},
+  note      = {arXiv:1811.11682}
+} % provided
+
+@inproceedings{pellegrini2020latent,
+  author    = {Pellegrini, Lorenzo and Graffieti, Gabriele and Lomonaco, Vincenzo and Maltoni, Davide},
+  title     = {Latent Replay for Real-Time Continual Learning},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year      = {2020},
+  note      = {arXiv:1912.01100}
+} % provided
+
+@article{ravaglia2021tinyml,
+  author  = {Ravaglia, Leonardo and Rusci, Manuele and Nadalini, Davide and Capotondi, Alessandro and
+             Conti, Francesco and Benini, Luca},
+  title   = {A {TinyML} Platform for On-Device Continual Learning with Quantized Latent Replays},
+  journal = {IEEE Journal on Emerging and Selected Topics in Circuits and Systems},
+  volume  = {11},
+  number  = {4},
+  year    = {2021},
+  note    = {arXiv:2110.10486}
+} % provided
+
+@inproceedings{cai2020tinytl,
+  author    = {Cai, Han and Gan, Chuang and Zhu, Ligeng and Han, Song},
+  title     = {{TinyTL}: Reduce Activations, Not Trainable Parameters for Efficient On-Device Learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2020},
+  note      = {arXiv:2007.11622}
+} % provided
+
+@inproceedings{lin2022ondevice,
+  author    = {Lin, Ji and Zhu, Ligeng and Chen, Wei-Ming and Wang, Wei-Chen and Gan, Chuang and Han, Song},
+  title     = {On-Device Training Under 256{KB} Memory},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  note      = {arXiv:2206.15472}
+} % provided
+
+@misc{aifes,
+  author       = {{Fraunhofer IMS}},
+  title        = {{AIfES} for {Arduino}},
+  howpublished = {\url{https://github.com/Fraunhofer-IMS/AIfES_for_Arduino}}
+} % cited by the course (software library, not a paper)
+
+@inproceedings{rebuffi2017icarl,
+  author    = {Rebuffi, Sylvestre-Alvise and Kolesnikov, Alexander and Sperl, Georg and Lampert, Christoph H.},
+  title     = {{iCaRL}: Incremental Classifier and Representation Learning},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2017},
+  note      = {arXiv:1611.07725}
+} % added: source of the herding selection we use for the replay buffer
+
+@inproceedings{qi2018imprinting,
+  author    = {Qi, Hang and Brown, Matthew and Lowe, David G.},
+  title     = {Low-Shot Learning with Imprinted Weights},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2018},
+  note      = {arXiv:1712.07136}
+} % added: source of weight imprinting for a new class
+
+@inproceedings{li2017pruning,
+  author    = {Li, Hao and Kadav, Asim and Durdanovic, Igor and Samet, Hanan and Graf, Hans Peter},
+  title     = {Pruning Filters for Efficient {ConvNets}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2017},
+  note      = {arXiv:1608.08710}
+} % added: L1-norm filter pruning, used for the pruned B1 model
+
+% ---------------- Shared: quantisation and MCU kernels ----------------
+
+@inproceedings{jacob2018quantization,
+  author    = {Jacob, Benoit and Kligys, Skirmantas and Chen, Bo and Zhu, Menglong and Tang, Matthew and
+               Howard, Andrew and Adam, Hartwig and Kalenichenko, Dmitry},
+  title     = {Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {2704--2713},
+  year      = {2018}
+} % provided
+
+@article{lai2018cmsisnn,
+  author  = {Lai, Liangzhen and Suda, Naveen and Chandra, Vikas},
+  title   = {{CMSIS-NN}: Efficient Neural Network Kernels for {Arm Cortex-M} {CPUs}},
+  journal = {arXiv preprint arXiv:1801.06601},
+  year    = {2018}
+} % provided
+
+% ---------------- B2: learned compression, decoders, data, metrics ----------------
+
+@inproceedings{balle2017end,
+  author    = {Ball{\'e}, Johannes and Laparra, Valero and Simoncelli, Eero P.},
+  title     = {End-to-End Optimized Image Compression},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2017},
+  note      = {arXiv:1611.01704}
+} % provided
+
+@inproceedings{balle2018hyperprior,
+  author    = {Ball{\'e}, Johannes and Minnen, David and Singh, Saurabh and Hwang, Sung Jin and Johnston, Nick},
+  title     = {Variational Image Compression with a Scale Hyperprior},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018},
+  note      = {arXiv:1802.01436}
+} % added: entropy model we did not implement (future work)
+
+@article{hojjat2024mcucoder,
+  author  = {Hojjat, Ali and Haberer, Janek and Landsiedel, Olaf},
+  title   = {{MCUCoder}: Adaptive Bitrate Learned Video Compression for {IoT} Devices},
+  journal = {arXiv preprint arXiv:2411.19442},
+  year    = {2024}
+} % provided
+
+@inproceedings{rippel2014nested,
+  author    = {Rippel, Oren and Gelbart, Michael A. and Adams, Ryan P.},
+  title     = {Learning Ordered Representations with Nested Dropout},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2014},
+  note      = {arXiv:1402.0915}
+} % added: origin of the "keep the first k units" ordering idea
+
+@article{wallace1992jpeg,
+  author  = {Wallace, Gregory K.},
+  title   = {The {JPEG} Still Picture Compression Standard},
+  journal = {IEEE Transactions on Consumer Electronics},
+  volume  = {38},
+  number  = {1},
+  pages   = {xviii--xxxiv},
+  year    = {1992}
+} % added: the JPEG baseline
+
+@inproceedings{shi2016pixelshuffle,
+  author    = {Shi, Wenzhe and Caballero, Jose and Husz{\'a}r, Ferenc and Totz, Johannes and Aitken, Andrew P.
+               and Bishop, Rob and Rueckert, Daniel and Wang, Zehan},
+  title     = {Real-Time Single Image and Video Super-Resolution Using an Efficient Sub-Pixel Convolutional
+               Neural Network},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {1874--1883},
+  year      = {2016}
+} % provided
+
+@inproceedings{liu2021swin,
+  author    = {Liu, Ze and Lin, Yutong and Cao, Yue and Hu, Han and Wei, Yixuan and Zhang, Zheng and
+               Lin, Stephen and Guo, Baining},
+  title     = {Swin Transformer: Hierarchical Vision Transformer Using Shifted Windows},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {10012--10022},
+  year      = {2021}
+} % provided
+
+@inproceedings{agustsson2017ntire,
+  author    = {Agustsson, Eirikur and Timofte, Radu},
+  title     = {{NTIRE} 2017 Challenge on Single Image Super-Resolution: Dataset and Study},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)},
+  pages     = {126--135},
+  year      = {2017}
+} % provided
+
+@misc{kodak,
+  author       = {{Eastman Kodak Company}},
+  title        = {Kodak Lossless True Color Image Suite},
+  howpublished = {\url{http://r0k.us/graphics/kodak/}}
+} % added: the 24-image test set
+
+@inproceedings{wang2003msssim,
+  author    = {Wang, Zhou and Simoncelli, Eero P. and Bovik, Alan C.},
+  title     = {Multiscale Structural Similarity for Image Quality Assessment},
+  booktitle = {Asilomar Conference on Signals, Systems and Computers},
+  pages     = {1398--1402},
+  year      = {2003}
+} % provided
+
+@inproceedings{zhang2018lpips,
+  author    = {Zhang, Richard and Isola, Phillip and Efros, Alexei A. and Shechtman, Eli and Wang, Oliver},
+  title     = {The Unreasonable Effectiveness of Deep Features as a Perceptual Metric},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {586--595},
+  year      = {2018}
+} % provided

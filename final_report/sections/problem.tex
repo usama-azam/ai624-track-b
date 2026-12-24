@@ -1,0 +1,60 @@
+\section{Problem Formulation}
+\label{sec:problem}
+
+\subsection{B1: class-incremental learning in a fixed memory budget}
+
+Let $\mathcal{C}_0$ be the 14 base gestures and $c_1,\dots,c_6$ the new gestures, taught in this fixed order.
+When gesture $c_t$ is taught, the board receives only its support set $S_t$ of five examples. The network
+$f_\theta$ maps a preprocessed gesture $x\in\mathbb{R}^{6\times64}$ to 20 logits. A split point $s$ divides
+the parameters into a frozen int8 part $\theta_F$ (layers up to $s$, stored in flash) and a trained float32
+part $\theta_T$ (layers after $s$). Old examples are kept in a replay buffer as their activations
+$h_s(x)$ at the split, quantised to $b$ bits.
+
+Every byte the learner uses comes from one static arena of $B=175{,}104$ bytes. For split $s$ and bit width
+$b$ the memory used is
+\begin{equation}
+  M(s,b) \;=\; 12\,P_T(s) \;+\; A(s) \;+\; R_{\mathrm{new}} \;+\; N\,e_s(b) \;\le\; B,
+  \label{eq:budget}
+\end{equation}
+where $P_T(s)$ is the number of trained parameters (each needs a float weight, a gradient and a momentum
+value: 12 bytes), $A(s)$ is the activation memory for the backward pass, $R_{\mathrm{new}}$ holds the five new
+raw examples, $N$ is the number of replay slots and $e_s(b)$ is the size of one stored example. For the split
+after conv3, $P_T=5{,}636$, one stored example is $32\times8$ values, and at 4 bits $e_s=131$ bytes, which
+leaves room for $N=749$ slots. Equation~\eqref{eq:budget} is the trade-off B1 is about. A deeper split trains fewer
+weights and stores smaller examples, so more of them fit, but fewer layers are left to adapt.
+
+After each gesture is taught we measure, on the user's held-out recordings,
+\begin{equation}
+  \mathrm{BA} \;=\; \tfrac{1}{2}\left(\mathrm{acc}_{\mathrm{old}} + \mathrm{acc}_{\mathrm{new}}\right),
+\end{equation}
+where $\mathrm{acc}_{\mathrm{old}}$ is the accuracy on the 14 base gestures and $\mathrm{acc}_{\mathrm{new}}$
+the accuracy on the gestures taught so far. Without the balance, the 14 old gestures would hide the six new
+ones. The headline number is BA after all six gestures, averaged over seven users who were held out of
+pre-training. We also report training time per gesture, inference latency, and the rate at which the two
+twists are confused with each other (the hardest pair, since they differ only in direction).
+
+\subsection{B2: one encode, any bitrate}
+
+The encoder $E$ maps a frame $x$ of $144\times176\times3$ pixels to a latent of $N=16$ channels, each
+$18\times22$ values, quantised to 5-bit codes $q=Q(E(x))$. Sending the first $k$ channels costs
+\begin{equation}
+  R(k) = 248\,k \ \text{bytes}, \qquad
+  \mathrm{bpp}(k) = \frac{8\cdot248\,k}{176\cdot144} \approx 0.078\,k .
+\end{equation}
+The decoder $D$ receives $q_{1:k}$, with the missing channels set to zero. To make one encoder serve every
+$k$, we train with tail drop:
+\begin{equation}
+  \min_{E,D}\; \mathbb{E}_{x}\,\mathbb{E}_{k\sim\mathcal{U}\{1,\dots,N\}}
+  \bigl\| x - D\bigl(\mathrm{pad}(q_{1:k})\bigr)\bigr\|_2^2 .
+\end{equation}
+The loss does not include a rate term. The rate is chosen at run time by picking $k$. With a byte budget
+$\beta$ (bytes per second) and frame rate $f$, the board sends
+\begin{equation}
+  k^\star = \min\!\left(K_{\max},\, \max\!\left(1, \left\lfloor \frac{\beta}{f\cdot 248} \right\rfloor\right)\right)
+\end{equation}
+channels, where $K_{\max}$ is a streaming cap. The constraints are physical: the encoder, its buffers, a
+camera frame and the BLE stack must fit in 256\,KB of SRAM together, and the encode time sets the frame
+rate. We evaluate on the 24 Kodak images at $k=1,3,6,12,16$ with PSNR, MS-SSIM, LPIPS and payload bpp
+(protocol headers excluded), and compare against JPEG at qualities 5--95. The course fixes the
+``strongest encoder that runs inside the full pipeline'' as the main codec, which means the encoder with
+the best quality, as long as it runs.

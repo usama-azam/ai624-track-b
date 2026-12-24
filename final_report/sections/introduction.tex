@@ -1,0 +1,55 @@
+\section{Introduction}
+\label{sec:intro}
+
+Most TinyML systems are trained once on a big computer and then frozen on the device. That works
+until the device meets something its training data did not have: a user with a new gesture, or a
+radio link that is slower today than it was yesterday. This course project asked us to deal with both
+cases on one small board, the Arduino Nano 33 BLE Sense. It has 256\,KB of RAM, and that number
+shaped almost every decision in this report.
+
+\textbf{B1, Teach-a-Gesture.} The board ships with a small int8 CNN that recognises 14 hand gestures
+from its motion sensor. A user then teaches it six more (four circles and two twists), each from five
+examples. Everything after the laptop sends the gesture's name happens on the Nano: cutting the gesture
+out of the sensor stream, preprocessing, training and storing old examples to revise from. The hard part
+is that new learning erases old knowledge. The usual cure, replay of stored old examples, needs memory,
+and so does training. We measured what the inference firmware leaves free, fixed the learning budget at
+175{,}104\,B, and compared every method inside that same budget.
+
+\textbf{B2, adaptive-bitrate image compression.} The board's camera produces a 50.7\,KB frame, and our
+Bluetooth Low Energy (BLE) link delivers 7.9\,KB/s. Following MCUCoder \citep{hojjat2024mcucoder}, a small
+int8 encoder on the Nano turns the frame into 16 channels ordered by importance, and a larger decoder on
+the laptop rebuilds the picture from however many channels arrive. When the budget drops, the board sends
+fewer channels. It never encodes again.
+
+The two projects share one method. Our kernels and the B1 learner are plain C files that we compile
+twice: into the firmware, and into a PC library that Python calls. Large sweeps (hundreds of teaching runs,
+every decoder at every channel count) therefore run on the PC with the board's own arithmetic, and on the
+board we check that the outputs match exactly. They did, in every check we ran.
+
+Our main results and contributions are:
+\begin{itemize}
+  \item A memory-planned on-device learner for B1 that trains the last two layers in float32 on top of
+        frozen int8 layers, with 4-bit latent replay, class-balanced sampling, herding and imprinting.
+        It reaches 0.796 balanced accuracy over seven held-out users (0.118 without replay), trains a
+        gesture in about 37\,s, and its board results equal the PC's to four decimals.
+  \item A diagnosis of why the original gestures failed live: an axis map a quarter turn off. We found it
+        by scoring 42 labelled live recordings under all 24 board orientations. With the corrected map
+        and a base model that normalises gesture intensity, live recognition of the original gestures
+        went from 6/20 to 18/28 before teaching.
+  \item A B2 encoder that fits next to the camera and the BLE stack by computing each convolution a few
+        rows at a time (184\,KB of feature maps reduced to 10.7\,KB of buffers), with int8 kernels that
+        take the encode from 10.6\,s to 2.0\,s with bit-identical output.
+  \item A study of the encoder and decoder trade-off: a bigger decoder helps only up to 1.6\,M weights, and
+        only when enough channels arrive. A Swin transformer decoder did not beat the CNN.
+  \item A full camera-to-laptop pipeline with bitrate control on the real link, two encoders in one
+        firmware, and a link that recovers from drops by itself in 5--20\,s.
+\end{itemize}
+
+Not everything worked, and we report those parts as well. The originals are still recognised only 57--64\%
+of the time live. The pruned B1 network was evaluated on the PC but not timed on the board. B2 has no
+entropy coding, so JPEG beats it above about 0.3 bits per pixel.
+
+Section~\ref{sec:litreview} reviews related work. Section~\ref{sec:overview} describes the hardware and the
+two systems, Section~\ref{sec:problem} states the problems formally, Section~\ref{sec:method} explains how we
+built them, Section~\ref{sec:results} gives the measurements, and Section~\ref{sec:discussion} discusses what
+they mean. The improvement lineage of both projects and the reproduction details are in the appendix.

@@ -39,7 +39,8 @@ Split points for replay: `0` raw input, `1..4` after conv*i*, `5` after GAP (hea
 2. Arduino IDE → **File → Open** → `B1_teach_a_gesture/firmware/b1_gesture/b1_gesture.ino`.
 3. **Tools → Board → Arduino Mbed OS Nano Boards → Arduino Nano 33 BLE**, **Tools → Port** → the Nano's COM port.
 4. Click **Upload** (→). First compile takes a few minutes. Expect
-   `Sketch uses ~355 KB … Global variables use ~164 KB` (96 KB of that is the learning arena).
+   `Sketch uses ~355 KB … Global variables use ~241 KB` (171 KB of that is the learning arena and 32 KB the
+   main-thread stack, which Mbed allocates statically; numbers of 2026-12-17, `results/b1_device_check_20261217_140003.json`).
 5. **Tools → Serial Monitor**, 115200 baud, *Newline*. You should see `B1 Teach-a-Gesture ready`, a `PLAN {...}`
    line (memory plan of the learner) and `MEM {...}`. Type `INFO`, `MEM`, `PROFILE`.
    Close the Serial Monitor before running any Python tool (only one program can own the port).
@@ -52,7 +53,7 @@ python data6dmg.py                       # builds data/processed cache (needs da
 python train_base.py --name wide         # Task 1 baseline (PTQ); add --to-firmware to write model_blob.h
 python train_base.py --name wide_qat --qat-epochs 30 --to-firmware   # QAT model (current firmware default)
 python prune_b1.py --keep 0.67 --name pruned67                        # Task 4b
-python experiments.py --budget 98304     # all host sweeps (~35 min), then results/b1_report.md
+python experiments.py                    # all host sweeps at the fixed 175,104 B budget, then results/b1_report.md
 ```
 With the board connected:
 ```
@@ -204,7 +205,7 @@ run file `b1_live_demo_20261205_203232.json`):
     swipes were not re-taught. Next: `--all-base`, and teach and test at the same pace.
 - **Live run with all 14 originals re-taught and the 2 s teaching pause** (`results/b1_live_reteach14_demo_20261205.md`,
   run file `b1_live_demo_20261205_214054.json`):
-  - new gestures 16/18 right after teaching; twists 6/6 at the end with no mirror confusion;
+  - new gestures 15/18 right after teaching; twists 6/6 at the end with no mirror confusion;
   - teaching examples now 2.9–7.4 s apart, so no return strokes were saved; swipe examples took 0.48–0.87 s;
   - originals still 3/14 right after re-teaching and 4/14 at the end; 6 of the 14 were called twist_ccw, the
     gesture taught last;
@@ -231,8 +232,9 @@ run file `b1_live_demo_20261205_203232.json`):
 - injected visitor recordings over serial instead of live IMU = `device_protocol.py` / `TEACHX`
 - host-marked segmentation: stream raw IMU (`STREAM 1`) and inject (`X`) — report the substitution.
 
-## Week 3 (2026-12-17): intensity normalisation, new base model, Nano recorder — host results, NOT yet on the board
-Nothing in this section was run on the Nano. The firmware still carries `wide_qat` (`model_blob.h` unchanged).
+## Week 3 (2026-12-17): intensity normalisation, new base model, Nano recorder — host results
+This section was written before the board runs and covers host results only. The firmware has carried
+`wide_norm_qat` since later that day (`python use_model.py wide_norm_qat`); the board results are in the sections below.
 Full tables: `results/b1_week3_report.md`; cause analysis: `results/b1_week3_gap.md`; runs: `results/b1_week3_runs.jsonl`.
 
 **What was measured (from data already in the repo, `python week3_gap_b1.py`).**
@@ -355,9 +357,9 @@ margin 0.25. Run file `results/b1_live_demo_20261217_172238.json` (+ `.log`).
 |---|---|---|---|
 | still, 15 s | 3 false triggers | – | – |
 | originals before teaching the new ones | **18/28 (64 %)**, 1 missed, 0 extra | 6/20 (30 %), earlier session that day | 3/14 right after re-teaching |
-| circles right after teaching (4 × 3) | 12/12 | 9/12 | |
-| twist_cw / twist_ccw right after teaching | 0/3 / 3/3 | 2/3 / 3/3 | |
-| new gestures right after teaching, total | 15/18 | 14/18 | 16/18 |
+| circles right after teaching (4 × 3) | 12/12 | 9/12 | 9/12 |
+| twist_cw / twist_ccw right after teaching | 0/3 / 3/3 | 2/3 / 3/3 | 3/3 / 3/3 |
+| new gestures right after teaching, total | 15/18 | 14/18 | 15/18 |
 | originals after all six taught | **8/14 (57 %)** | 0/10 | 4/14 |
 | twists at the end, alternating | 5/6, mirror confusion 0/6 | 1/6, mirror 1/6 | 6/6, 0/6 |
 Week 2 used `wide_qat` with the old axis map, 10 of the 14 originals in run 1, and one try per gesture; today's
