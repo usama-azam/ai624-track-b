@@ -1,0 +1,116 @@
+\section{Methodology}
+\label{sec:method}
+
+\subsection{B1: data, base model and preprocessing}
+
+We use the inertial recordings of the 21 right-handed 6DMG users (4{,}211 recordings). Fourteen users
+pre-train the base model. The other seven (every third user in sorted order) are ``visitors'': each one
+teaches the six new gestures with five of their own examples and is tested on all of their remaining
+recordings. No visitor data is seen in pre-training.
+
+The base network is a deliberately plain 1-D CNN, since the course rules out depthwise blocks, recurrence,
+attention and architecture search: conv\,5/2 with 16 filters, conv\,5/2 with 24, conv\,3/2 with 32,
+conv\,3/1 with 48 (batch norm folded, ReLU), global average pooling and a dense layer with 20 outputs, of
+which 14 are used before teaching. It has 10{,}412 parameters and needs 102.7\,k MACs per gesture. We
+quantise weights per channel (symmetric) and activations per tensor (asymmetric) to int8, and train with
+QAT \citep{jacob2018quantization} for 30 epochs.
+
+Each gesture is resampled to 64 steps and z-scored per channel. In the final week we added intensity
+normalisation: before the z-score, each gesture's movement is scaled to a fixed strength (acceleration
+around its mean, rotation around zero, gain limited to between 1/8 and 8). We added it after measuring that
+our live movements were gentler than the dataset's. The parameters travel inside the model file, the C code
+and its NumPy twin produce identical input codes on all recordings, and the retrained base model is called
+\texttt{wide\_norm\_qat}. Older model files still load and give bit-identical results.
+
+\subsection{B1: the on-device learner}
+
+When a gesture is taught, the learner does the following, all on the board:
+\begin{enumerate}
+  \item It captures five examples with the live segmenter. Examples shorter than 400\,ms are rejected (in
+        an early demo two bumps from picking up the board were saved as ``gestures''), and the board ignores
+        movement for 2\,s after each example and shows GO, so the return stroke is not saved as the next one.
+  \item It initialises the new class's output weights by imprinting \citep{qi2018imprinting}: from the mean
+        feature vector of the five examples.
+  \item It runs 60 SGD steps with momentum 0.9 and learning rate $3\times10^{-4}$. Each step mixes 4 new
+        examples (lightly augmented with time warp, amplitude change and noise) with 12 replayed ones drawn
+        class-balanced, so every known gesture gets an equal share. Layers up to the split run in int8 from
+        flash. Layers after it run forward and backward in float32.
+  \item It stores the new examples' activations in the replay buffer at $b$ bits and, when the buffer is full,
+        chooses what to keep per class by herding \citep{rebuffi2017icarl}, so each class's stored mean
+        stays close to its true mean.
+\end{enumerate}
+The buffer starts with 40 examples of each base gesture (560 in total), taken from a pool stored in flash.
+At boot a planner evaluates Equation~\eqref{eq:budget} for the chosen split and bit width and lays out the
+arena. The planner is the same C function on the PC, so the host and the board always agree on the number of
+slots. The final configuration splits after conv3 with 4-bit storage: 749 slots and 5{,}636 trained weights
+(conv4 and the dense layer).
+
+Two smaller additions came from watching the live demo. Imprinting made a new gesture's bias tie with the
+best old gesture, so the gesture taught last tended to win every unclear input. A start-bias margin of 0.25
+lowers the new bias by a quarter of that gap. And because the base gestures were recorded with a Wii remote,
+the board's axes have to be mapped onto the Wii's. We first calibrated the map from four held poses, then
+later scored 42 labelled live recordings under all 24 possible orientations of the board and took the one that
+stood out (Section~\ref{sec:b1live}).
+
+For the course's further-compression task we pruned the base model: we ranked the filters of each conv layer by
+L1 norm \citep{li2017pruning}, kept about two thirds (widths 11, 16, 21 and 32), and retrained with QAT for 40
+epochs. The pruned model has 4{,}974 parameters and 49.7\,k MACs, about half of the original.
+
+\subsection{B2: encoder, decoder and training}
+
+The encoder and the latent shape were chosen in a search over six designs (Section~\ref{sec:b2explore}). The main
+codec, s222, has four layers: conv\,$5\times5$/2 with 16 filters, conv\,$3\times3$/2 with 24, conv\,$3\times3$/2
+with 32 and a $1\times1$ layer to the 16 latent channels, with ReLU between them. It has 12{,}168 parameters and
+needs 16.0\,M MACs per frame. The fast encoder p8 reads each $8\times8$ pixel block once (conv\,$8\times8$/8 with
+32 filters, then two $1\times1$ layers), with 7{,}760 parameters and 3.04\,M MACs, and produces the same latent
+shape. The decoders are CNNs that upsample with sub-pixel convolution \citep{shi2016pixelshuffle}. We tried four
+sizes, D1 to D4, from 0.07\,M to 4.41\,M weights, and a decoder made of Swin Transformer blocks
+\citep{liu2021swin} with 4.21\,M weights.
+
+We train on random $128\times128$ crops of the 800 DIV2K training images \citep{agustsson2017ntire} with batch 16,
+Adam and a one-cycle learning rate up to $5\times10^{-4}$, on mean squared error with tail drop (each sample keeps
+a uniformly random number of leading channels). Kodak is never used for training. Encoder screening ran 15k steps
+per design with decoder D2; the decoder ablation ran 20k steps; the final s222 + D3 model ran 60k steps. QAT then
+fine-tunes it for 8k steps with simulated int8 weights and activations and a $b$-bit latent; the quantisation
+ranges are calibrated on training crops. We trained on Kaggle T4 GPUs, and the fast encoders on Colab.
+
+\subsection{B2: making the encoder fit and run fast}
+
+\textbf{Memory.} A straightforward encoder keeps whole feature maps: an RGB888 copy of the frame (76\,KB) plus
+intermediate maps (108\,KB) next to the 50.7\,KB camera frame and the BLE stack. That build did not link; the
+linker reported 58{,}992 bytes over. We rewrote the encoder to stream rows: each layer keeps a ring of only as many
+input rows as its kernel needs, and RGB565 pixels are converted on the fly. Buffers fell from 184\,KB to 10.7\,KB.
+
+\textbf{Speed.} A plain C reference kernel took 10.6\,s per frame (39 cycles per MAC). Following CMSIS-NN
+\citep{lai2018cmsisnn}, we arranged patches as rows (im2col) and used \texttt{SMLAD}, which does two 16-bit
+multiply--accumulates per instruction, compiled at \texttt{-O3} with the flash cache on: 3.3\,s. In the final week
+we widened all weights once at boot into 16-bit pairs kept in RAM (24\,KB), so the inner loop never reads flash and
+each widened patch word feeds four output channels. The first layer's 75-value patch did not divide by four, so
+we padded it to 76 with a zero weight; the sums are the same. The encode dropped to 2.0\,s, at 8 cycles per MAC.
+Every kernel change was checked against the reference kernel for bit-identical output.
+
+\subsection{B2: the link}
+
+The board sends each frame as BLE notifications of up to 244 payload bytes, with a sequence number so the laptop
+can detect a gap. ArduinoBLE 2.1.0 reports success but silently drops a notification written too soon after the
+previous one: unpaced, half of them were lost. With 30\,ms pacing, loss fell to 0\% at 7.9\,KB/s. While streaming,
+the board sends at most 12 channels, because channels 13--16 add nothing measurable, and it sends frame $i$ from the
+encoder's per-row hook while it encodes frame $i+1$. Before each capture it now waits for the frame start with
+interrupts enabled, which cut the time the camera blocks the radio from up to 609\,ms to 213\,ms.
+
+Link drops happened about once every 1--5 minutes at the higher frame rate, and afterwards the radio would not
+advertise again until a reset. We made recovery automatic. The viewer sends a heartbeat every 3\,s. If the board
+hears nothing for 8\,s plus its own longest busy time, it drops the link and resets itself, which takes 2--3\,s.
+The viewer rescans, reconnects and sends the encoder, frame rate, budget and stream settings again. A 30\,s hardware
+watchdog covers firmware hangs.
+
+\subsection{Evaluation protocol}
+
+B1 numbers on recorded data come from the firmware learner compiled for the PC, run through the full teaching
+sequence for all seven visitors. On the board we injected one visitor's (C1) recordings over USB and compared
+predictions and losses with the PC. The live test uses the board's own IMU and a person not in 6DMG: 15\,s of
+holding still, the original gestures twice each, teaching the six new gestures, testing them, re-testing the
+originals, and alternating twists at the end. B2 quality numbers use the firmware's int8 encoder (through the PC
+library, bit-identical to the board) and the PyTorch decoders on Kodak. Device numbers come from the board's own
+\texttt{MEM} and \texttt{PROFILE} commands (free RAM, heap and stack peaks, cycle counter), and frame rates and
+stage times from logged live sessions over BLE.

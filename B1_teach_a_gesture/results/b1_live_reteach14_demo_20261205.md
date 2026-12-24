@@ -9,13 +9,16 @@ Third live run of the day, same board, person and learner. Changes since the sec
 Run: `python live_demo.py --teach-only --teach-base --all-base --teach all` → `b1_live_demo_20261205_214054.json`
 + `.log`. Every original-gesture test is one try per gesture.
 
+Correction (2026-12-24): the new gestures were 15/18 right after teaching (circles 9/12, twists 6/6), recounted
+from `b1_live_demo_20261205_214054.json`. Earlier versions of this file said 16/18.
+
 ## 1. The three runs side by side
 
 | | run 1: no re-teach | run 2: 10 re-taught | run 3: 14 re-taught + pause |
 |---|---|---|---|
 | originals right after re-teaching | – (30 % before teaching, Wii-trained) | 4/10 | 3/14 |
 | originals at the end, after the six new gestures | 0/10 | 3/10 | 4/14 |
-| new gestures right after teaching each | 14/18 | 15/18 | **16/18** |
+| new gestures right after teaching each | 14/18 | 15/18 | 15/18 |
 | twists at the end, correct | 1/6 | 4/6 | **6/6** |
 | twist mirror confusion | 1/6 | 2/6 | **0/6** |
 | time between teaching examples | not measured | often 1–2 s (return strokes captured) | **2.9–7.4 s** (median 4.1 s) |
@@ -33,10 +36,10 @@ Run: `python live_demo.py --teach-only --teach-base --all-base --teach all` → 
   - swipe examples took 0.48–0.87 s, except one of 1.41 s for swipe_left and one of 1.44 s for swipe_down;
   - in run 2 the swipe examples spread over 0.41–1.63 s;
   - twist_cw took 0.64–0.73 s.
-- **The new gestures are the best so far:**
-  - 16/18 right after teaching;
+- **The new gestures did as well as in run 2, and the twists better:**
+  - 15/18 right after teaching;
   - twists 6/6 at the end, with no mirror confusion.
-  - Both misses were circles: one circle_hor_cw called poke_left, and two circle_ver_ccw called swipe_left and
+  - All three misses were circles: one circle_hor_cw called poke_left, and two circle_ver_ccw called swipe_left and
     poke_down.
 - **The rules still caught two bad segments:** a 395 ms movement while teaching v_shape (the 400 ms rule) and a
   2.4 s one while teaching x_shape.
@@ -60,7 +63,7 @@ swipe_right, swipe_left, poke_left and poke_up.
 
 ## 4. What to say about it
 - **Live on-device learning works for new gestures:**
-  - 16/18 right after teaching, twists 6/6 with no mirror confusion;
+  - 15/18 right after teaching, twists 6/6 with no mirror confusion;
   - about 37 s of board training per gesture, inside the 175,104 B budget;
   - the board's predictions match the PC exactly.
 - **The teaching protocol matters as much as the learner.** The 400 ms minimum and the 2 s pause gave consistent

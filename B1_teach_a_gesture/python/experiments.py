@@ -1,7 +1,7 @@
 """All B1 host sweeps (Tasks 2-4) through the firmware learner, at a FIXED learning budget.
 
-    python experiments.py --budget 98304              # all groups
-    python experiments.py --budget 98304 --only t3 t4
+    python experiments.py                             # all groups at the default budget, 175,104 B
+    python experiments.py --only t3 t4                # some groups (--budget N for another budget)
     python experiments.py --report                    # tables + plots from results/b1_runs.jsonl
 
 Groups

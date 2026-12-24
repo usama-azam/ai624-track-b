@@ -1,3 +1,6 @@
+// SRAM accounting for the MEM command (see mem_stats.h): static RAM from linker symbols, heap high-water mark
+// from mallinfo(), and the main-thread stack peak, found by painting the stack with a pattern at boot and later
+// looking for the deepest overwritten word. The same file is used by the B1 and B2 sketches.
 #include "mem_stats.h"
 #include <mbed.h>
 #include <malloc.h>

@@ -1,0 +1,414 @@
+\section{Results}
+\label{sec:results}
+
+Unless stated otherwise, B1 numbers are means over the seven visitors at the fixed 175{,}104\,B budget
+(with the standard deviation across visitors), and B2 numbers are on the 24 Kodak images with the firmware's
+int8 encoder. Result files for every number are listed in the project READMEs.
+
+\subsection{B1: forgetting and the memory wall}
+
+Training on the new gestures alone destroys the old ones (Figure~\ref{fig:b1curves}). Training every layer
+on each new gesture's five examples takes balanced accuracy from 0.77 after the first gesture to 0.12 after
+the sixth, and the base gestures fall to 5\%. Training only the last layer forgets more slowly but still ends
+at 0.49. With replay the curves stay flat after the second gesture, and the base gestures stay at 0.87--0.91
+the whole way.
+
+The obvious fix, replay with the whole network trained, runs into memory. Training all 10{,}412 weights needs
+140\,KB of the 171\,KB budget, 125\,KB of it for weights, gradients and momentum. In float32 that leaves room
+for 22 stored examples; in int8, 90. This is why we split the network.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/b1_w2_curves.png}
+  \caption{B1 accuracy after each taught gesture, mean of seven visitors, Week 2 base model
+           (\texttt{wide\_qat}), 175{,}104\,B budget. Without replay (blue) the base gestures are forgotten.
+           With replay every configuration keeps them near 0.87--0.91.}
+  \label{fig:b1curves}
+\end{figure}
+
+\subsection{B1: split point and replay precision}
+
+Table~\ref{tab:b1split} is the main B1 sweep, every row in the same budget. A deeper split stores more
+examples, but the frozen layers cannot adapt to the new gestures, and taught accuracy drops (0.79 at the input,
+0.50 after conv4 with the final model). Halving the bits per stored example doubles the slots; 8 to 4 bits costs
+nothing, and 4 to 2 bits costs about 2 points, mostly on the taught gestures. The final model's best number is
+raw replay at 4 bits (0.845). We deploy conv3 at 4 bits (0.796), because it trains in half the time on the board
+(Table~\ref{tab:b1cost}) and keeps four times as many old examples. The gap between the two is smaller
+than the spread between visitors.
+
+\begin{table}[t]
+  \caption{B1 split point and replay bit width at the same 175{,}104\,B budget. Balanced accuracy over seven
+           visitors (mean $\pm$ std), with old / taught accuracy. Before = Week 2 base model; after = with
+           intensity normalisation. Deployed configuration in bold.}
+  \label{tab:b1split}
+  \centering
+  \small
+  \begin{tabular}{lrcccc}
+    \toprule
+    Split, bits & Slots & Before: balanced & old / taught & After: balanced & old / taught \\
+    \midrule
+    raw input, 8-bit & 90   & $0.771\pm0.080$ & 0.87 / 0.67 & $0.834\pm0.071$ & 0.90 / 0.77 \\
+    raw input, 4-bit & 178  & $0.762\pm0.085$ & 0.88 / 0.65 & $0.845\pm0.066$ & 0.90 / 0.79 \\
+    conv1, 4-bit     & 163  & $0.750\pm0.083$ & 0.87 / 0.63 & $0.818\pm0.078$ & 0.90 / 0.74 \\
+    conv2, 4-bit     & 352  & $0.712\pm0.052$ & 0.87 / 0.55 & $0.799\pm0.091$ & 0.89 / 0.71 \\
+    conv3, 8-bit     & 382  & $0.765\pm0.062$ & 0.87 / 0.66 & $0.796\pm0.072$ & 0.89 / 0.70 \\
+    \textbf{conv3, 4-bit} & \textbf{749} & $0.766\pm0.062$ & 0.87 / 0.66 & $\mathbf{0.796\pm0.072}$ & 0.90 / 0.69 \\
+    conv3, 2-bit     & 1465 & $0.754\pm0.058$ & 0.89 / 0.61 & $0.776\pm0.064$ & 0.91 / 0.64 \\
+    conv4, 4-bit     & 795  & $0.710\pm0.065$ & 0.89 / 0.53 & $0.709\pm0.049$ & 0.91 / 0.50 \\
+    GAP (head only), 8-bit & 3247 & $0.711\pm0.064$ & 0.89 / 0.53 & $0.710\pm0.049$ & 0.91 / 0.51 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:b1recipe} varies the learner's recipe around the deployed setting. Class-balanced drawing beats a
+uniform draw by about 3 points, because the buffer is mostly old gestures and the new ones have only five
+examples each. Herding and random buffer selection are within 0.005 of each other; we kept herding because it is
+deterministic, which makes the board-versus-PC comparison exact. More steps help (120 steps: 0.821) but double
+the training time.
+
+\begin{table}[t]
+  \caption{B1 learner recipe around the deployed setting (\texttt{wide\_norm\_qat}, conv3, 4-bit, 60 steps,
+           $\mathrm{lr}=3\times10^{-4}$, 4 new + 12 replayed per step, class-balanced draw, herding).}
+  \label{tab:b1recipe}
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Change & Balanced & Old & Taught & Twist mirror \\
+    \midrule
+    deployed setting                 & $0.796\pm0.072$ & 0.898 & 0.695 & 0.096 \\
+    uniform replay draw              & $0.765\pm0.064$ & 0.906 & 0.624 & 0.096 \\
+    random buffer selection          & $0.801\pm0.072$ & 0.893 & 0.708 & 0.095 \\
+    no augmentation                  & $0.797\pm0.071$ & 0.896 & 0.698 & 0.096 \\
+    8 new + 8 replayed per step      & $0.785\pm0.087$ & 0.842 & 0.727 & 0.096 \\
+    30 steps                         & $0.740\pm0.055$ & 0.907 & 0.574 & 0.108 \\
+    120 steps                        & $0.821\pm0.080$ & 0.891 & 0.751 & 0.089 \\
+    $\mathrm{lr}=10^{-3}$            & $0.811\pm0.083$ & 0.895 & 0.727 & 0.137 \\
+    $\mathrm{lr}=10^{-4}$            & $0.695\pm0.051$ & 0.914 & 0.475 & 0.089 \\
+    start-bias margin 0.25           & $0.792\pm0.072$ & 0.900 & 0.685 & 0.092 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{B1: intensity normalisation and further compression}
+
+Intensity normalisation raised the learner from 0.766 to 0.796, and on base gestures performed at a quarter of the
+dataset's strength from 0.58 to 0.92. One model is not much evidence when the pre-training seed alone moves the
+result by about $\pm0.03$, so we pre-trained five seeds of each: $0.734\pm0.030$ without the normalisation and
+$0.803\pm0.022$ with it. Every seed with it scored above every seed without it. We kept it.
+
+The pruned network (4{,}974 parameters, 49.7\,k MACs, 52\% fewer of both) keeps base accuracy at 0.927. Because
+it has fewer weights to train, it can train in full and still store 529 raw examples at 4 bits, where the wide
+network stores 178. This answers the course's question of a narrow network trained in full against a wide one
+trained selectively, in the same memory: 0.786 for the narrow one against 0.796 for the wide one from conv3, a tie
+within the visitor spread. The wide network trained in full is best (0.845) but slowest. The pruned network does
+not work trained selectively (0.546 from conv3): probably because its 21 frozen conv3 channels are too few to describe
+the new gestures. We
+measured the pruned model on the PC only. Its board latency was not measured, so we can state its benefit in
+MACs (half) but not in milliseconds.
+
+\subsection{B1: on the board}
+
+Table~\ref{tab:b1dev} collects the board measurements of the deployed system, and Table~\ref{tab:b1cost} the cost
+of each learner configuration on the board. Every board run matched the PC: the same losses to four decimals and
+the same predictions on all 200 test recordings. A label appears 54.4\,ms after the end of a gesture is detected;
+detecting the end itself takes 250\,ms of stillness. Of the 37\,s per taught gesture, roughly 9.5\,s is the frozen
+int8 part and 27\,s the float forward and backward passes.
+
+\begin{table}[t]
+  \caption{B1 on the board (Nano 33 BLE Sense, 64\,MHz), deployed model \texttt{wide\_norm\_qat}, conv3, 4-bit.}
+  \label{tab:b1dev}
+  \centering
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    Measurement & Value \\
+    \midrule
+    Free SRAM with the learner compiled out & 191{,}488\,B $\Rightarrow$ budget 175{,}104\,B (16\,KB margin) \\
+    Free SRAM with the learner on / stack peak & 15{,}360\,B / 6.6\,KB \\
+    Flash / static RAM & 355\,KB / 241{,}008\,B \\
+    Learner plan (board = PC) & weights, gradients, momentum 22{,}544\,B each; 749 slots $\times$ 131\,B \\
+    int8 inference, base model & 59.4\,ms (conv1 10.4, conv2 16.5, conv3 10.8, conv4 21.3\,ms), $\approx$37 cycles/MAC \\
+    Inference after teaching (int8 prefix + float conv4/head) & 50.6\,ms \\
+    Preprocessing (resample, intensity, z-score, quantise) & 1.28\,ms \\
+    Latency, end of gesture detected $\rightarrow$ label & 54.4\,ms (+250\,ms of stillness to detect the end) \\
+    Training per taught gesture & 35.9--37.3\,s (60 steps $\times$ 16 samples) \\
+    Board vs PC, 150 recordings & 150/150 identical predictions, max $|\Delta\text{logit}|=5\times10^{-5}$ \\
+    Board vs PC, full protocol, visitor C1 & balanced 0.821 = 0.821, 200/200 predictions, losses equal \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \caption{B1 cost of each learner configuration on the board (Week 2 base model, visitor C1, 200 test
+           recordings). Board and PC agreed on every prediction in every run.}
+  \label{tab:b1cost}
+  \centering
+  \small
+  \begin{tabular}{lrrrrc}
+    \toprule
+    Split, bits & Slots & Trained params & Train s / gesture & Inference ms & Balanced (board = PC) \\
+    \midrule
+    raw input, 8-bit & 90   & 10{,}412 & 76.3 & 37.5 & 0.884 \\
+    conv3, 8-bit     & 382  & 5{,}636  & 36.6 & 51.4 & 0.862 \\
+    conv3, 4-bit     & 749  & 5{,}636  & 37.1 & 51.4 & 0.847 \\
+    conv3, 2-bit     & 1465 & 5{,}636  & 37.1 & 51.4 & 0.817 \\
+    GAP, 8-bit       & 3247 & 980      & 16.4 & 59.2 & 0.776 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{B1: live tests with the board's own sensor}
+\label{sec:b1live}
+
+On recorded visitors the base gestures stayed near 0.9, but in our first live demo only 6 of 20 were recognised
+before teaching and none after. We first blamed intensity: our live movements on 5 December were about a quarter
+of the dataset's (0.24\,g against 1.06\,g), and the old model scored 0.58 on recordings scaled to that strength.
+That led to the intensity normalisation above. But when we recorded 42 new labelled gestures at close to the
+dataset's strength, the originals still failed. (We also found and fixed a bug in our own recorder that had mixed
+earlier movements into each recording; the numbers below use the corrected cuts.) Scoring the 42 recordings under
+all 24 orientations of the board gave a clear answer, shown in Table~\ref{tab:axis}: the calibrated map was a
+quarter turn off. The four-pose calibration in Week 1 must have been done with the kit turned 90 degrees from the way
+it is held in use.
+
+\begin{table}[h]
+  \caption{The same 42 labelled live recordings (14 base gestures $\times$ 3), scored offline with the board's
+           preprocessing under different axis maps.}
+  \label{tab:axis}
+  \centering
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+    Axis map & Week 2 model & Final model \\
+    \midrule
+    calibrated in Week 1, \texttt{AXIS 1 3 2 3 1 -2} & 10/42 & 8/42 \\
+    corrected, \texttt{AXIS 2 3 -1 3 2 1}            & 32/42 & \textbf{38/42} \\
+    best of the other 22 orientations               & 16/42 & 22/42 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:live} compares the live runs. The final run used the corrected map, the new model and a person
+not in 6DMG. Week 2 run~1 is the same procedure with the old model and map. In run~3 we had first re-taught all
+14 originals on the Nano, which barely helped them (3/14) and was not needed after the axis fix.
+
+\begin{table}[h]
+  \caption{Live runs on the board's IMU, one person per run, conv3 4-bit learner, 5 examples per taught gesture.}
+  \label{tab:live}
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Phase & Week 2, run 1 & Week 2, run 3 (originals re-taught) & Final \\
+    \midrule
+    Originals before teaching the new gestures & 6/20 & 3/14 & \textbf{18/28} (64\%) \\
+    Circles right after teaching               & 9/12 & 9/12 & 12/12 \\
+    New gestures right after teaching          & 14/18 & 15/18 & 15/18 \\
+    Originals after all six were taught        & 0/10 & 4/14 & \textbf{8/14} (57\%) \\
+    Twists at the end, mirror confusions       & 1/6, 1 & 6/6, 0 & 5/6, 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Two things in the final run were weak. Twist clockwise scored 0/3 right after teaching; its five examples had
+very different lengths (618 to 1{,}682\,ms). Taught again with even examples later, it scored 3/5. And the original
+swipes were often read as the poke in the same direction when the hand came back without a pause.
+
+\subsection{B2: encoder search}
+\label{sec:b2explore}
+
+Table~\ref{tab:b2enc} compares six encoders, all trained the same way with decoder D2. Our MCUCoder-style baseline
+gives 20.2\,dB with one channel and 24.5\,dB with all twelve. s222, with three stride-2 layers and 16 channels,
+has the best quality from six channels up and the fewest MACs of the designs without depthwise layers. Two results surprised
+us. The depthwise version needs 40\% fewer MACs but is slower on the board, because depthwise convolution cannot
+use our SIMD kernel and runs at 22 cycles per MAC. And many small channels lose to fewer large ones: 48 channels at
+1/16 resolution are 1.6\,dB worse at full payload and 0.9\,dB worse at the same 744 bytes. GDN \citep{balle2017end}
+added about 0.1\,dB but has no simple int8 form.
+
+\begin{table}[t]
+  \caption{B2 encoder search (decoder D2, 15k steps, Kodak PSNR in dB). Encode time on the board with the
+           im2col + SMLAD kernel, int8.}
+  \label{tab:b2enc}
+  \centering
+  \small
+  \begin{tabular}{llrcccc}
+    \toprule
+    Encoder & Latent & MACs & $k=1$ & $k=3$ & all channels & Encode on board \\
+    \midrule
+    MCUCoder-style baseline & 12 @ 1/8   & 18.1\,M & 20.15 & 23.73 & 24.52 & 3.58\,s \\
+    baseline, 16 channels   & 16 @ 1/8   & 18.4\,M & 20.21 & 23.70 & 24.41 & 3.60\,s \\
+    \textbf{s222}           & 16 @ 1/8   & 16.0\,M & 20.21 & 24.04 & \textbf{25.06} & \textbf{2.65\,s} \\
+    s222, depthwise         & 16 @ 1/8   & 9.7\,M  & 20.17 & 24.32 & 24.88 & 3.35\,s \\
+    many small channels     & 48 @ 1/16  & 18.1\,M & 19.21 & 21.78 & 23.47 & 3.46\,s \\
+    GDN nonlinearity        & 12 @ 1/8   & 19.8\,M & 20.24 & 23.74 & 24.63 & not int8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{B2: how much can the decoder do?}
+
+With the encoder fixed to s222, we trained four CNN decoders of growing size (Table~\ref{tab:b2dec},
+Figure~\ref{fig:b2dec}). Going from D1 to D3 adds 2.4\,dB with all 16 channels but only 0.2\,dB with one. D4,
+almost three times larger than D3, is slightly worse. The Swin decoder, trained on the same frozen latent, is
+0.3\,dB below D3 with 2.7 times the weights (it trained for 30k steps against D3's 60k, which may explain part of
+the gap). Our reading is that the encoder sets the ceiling: no decoder recovers what the latent does not carry,
+and one 248-byte channel simply holds too little.
+
+\begin{table}[t]
+  \caption{B2 decoder capacity (encoder s222, 5-bit latent, 20k steps) and the alternative decoder (60k / 30k
+           steps on the same frozen latent). Kodak PSNR in dB, bpp in brackets.}
+  \label{tab:b2dec}
+  \centering
+  \small
+  \begin{tabular}{lrccccc}
+    \toprule
+    Decoder & Weights & $k=1$ (0.08) & $k=3$ (0.23) & $k=6$ (0.47) & $k=16$ (1.25) & LPIPS $k=16$ \\
+    \midrule
+    D1 & 0.07\,M & 20.17 & 23.60 & 24.20 & 24.23 & 0.531 \\
+    D2 & 0.31\,M & 20.25 & 24.60 & 25.64 & 25.67 & 0.470 \\
+    D3 & 1.57\,M & 20.34 & 24.86 & 26.31 & 26.66 & 0.396 \\
+    D4 & 4.41\,M & 20.22 & 24.80 & 26.15 & 26.43 & 0.403 \\
+    \midrule
+    D3, final (60k steps)        & 1.57\,M & 19.64 & 25.15 & 26.77 & 27.97 & 0.322 \\
+    Swin transformer (30k steps) & 4.21\,M & 19.69 & 24.96 & 26.49 & 27.68 & 0.337 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figs/b2_decoders_psnr.png}
+  \caption{B2 rate--distortion on Kodak for decoders D1--D4 with the s222 encoder (each dot is one more channel)
+           and JPEG. Decoders only separate once enough channels arrive; JPEG overtakes all of them above about
+           0.3 bpp.}
+  \label{fig:b2dec}
+\end{figure}
+
+\subsection{B2: quantisation-aware training}
+
+Plain int8 conversion of the final model lost 0.4\,dB at full rate. Eight thousand steps of QAT recovered nearly all of
+it: 27.89\,dB against 27.97\,dB for the float model (Table~\ref{tab:b2qat}). We compared 4-, 5- and 6-bit latents.
+Six bits gives 0.16\,dB more for 20\% more bytes; four bits saves 20\% and loses 0.6\,dB. At equal bitrate, 5 bits is
+best between 0.5 and 1.0\,bpp, the range the live link uses most, so we deploy 5 bits. The board's int8 encoder gives
+exactly the QAT model's quality.
+
+\begin{table}[t]
+  \caption{B2 QAT of the final s222 + D3 model. Left: before (int8 conversion) and after QAT, 5-bit latent, Kodak.
+           Right: latent bit width, PSNR with all 16 channels.}
+  \label{tab:b2qat}
+  \centering
+  \small
+  \begin{tabular}{rcccc}
+    \toprule
+    $k$ & Before & After & MS-SSIM after & Float \\
+    \midrule
+    1  & 19.55 & 19.58 & 0.778 & 19.64 \\
+    3  & 24.86 & 25.06 & 0.895 & 25.15 \\
+    6  & 26.38 & 26.67 & 0.932 & 26.76 \\
+    12 & 27.57 & 27.90 & 0.952 & 27.97 \\
+    16 & 27.56 & 27.89 & 0.952 & 27.97 \\
+    \bottomrule
+  \end{tabular}
+  \hspace{1.5em}
+  \begin{tabular}{rccc}
+    \toprule
+    Bits & bpp ($k=16$) & Before & After \\
+    \midrule
+    4 & 1.00 & 26.73 & 27.28 \\
+    \textbf{5} & 1.25 & 27.57 & \textbf{27.90} \\
+    6 & 1.50 & 27.78 & 28.05 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{B2: the final codec and the fast encoder}
+
+In the final week we looked for a faster encoder with the same latent, so that payload, protocol and decoders
+would not change. Short 15k-step screening runs suggested p8 was 0.7--1\,dB better than p4, but the same s222 recipe
+gave 25.06\,dB on one GPU and 24.59\,dB on another, so we trained every candidate to the end before choosing.
+After full training the lead mostly vanished (Table~\ref{tab:b2fast}). The fast encoders match s222 from three to six
+channels and lose 0.4--0.5\,dB at full rate. s222 remains the main codec, because the course asks for the
+strongest encoder that runs in the full pipeline and both do. p8 is a fast mode in the same firmware.
+
+\begin{table}[t]
+  \caption{B2 deployable models (D3 decoder, 60k steps + 5-bit QAT), Kodak PSNR in dB, int8 as on the board.}
+  \label{tab:b2fast}
+  \centering
+  \small
+  \begin{tabular}{lrccccc}
+    \toprule
+    Encoder & MACs & $k=1$ & $k=3$ & $k=6$ & $k=12$ & LPIPS $k=12$ \\
+    \midrule
+    \textbf{s222 (main codec)} & 16.0\,M & 19.58 & 25.06 & 26.67 & \textbf{27.90} & 0.322 \\
+    p8 (fast mode)             & 3.04\,M & 20.03 & 24.95 & 26.65 & 27.43 & 0.332 \\
+    p4                         & 3.65\,M & 19.18 & 24.97 & 26.70 & 27.50 & 0.343 \\
+    s222, thin first layer     & 7.05\,M & 19.73 & 24.93 & 26.61 & 27.17 & 0.367 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Against JPEG, the learned codec wins only at the lowest rates. With three channels (0.234\,bpp) it gives 25.06\,dB
+against 23.85\,dB for JPEG at quality 5 (0.221\,bpp). From about 0.3\,bpp JPEG is better (26.67\,dB at 0.327\,bpp
+against our 25.73\,dB at 0.31\,bpp), and the gap grows quickly: at 0.9\,bpp JPEG reaches 32.2\,dB and we stop near
+28\,dB. Our codec sends fixed 5-bit codes with no entropy coding, so this is expected. What we gain is that the board
+encodes once and changes the rate by sending fewer channels.
+
+\subsection{B2: on the board and over the link}
+
+\begin{table}[t]
+  \caption{B2 final firmware (both encoders in one build) against the end of Week 2.}
+  \label{tab:b2dev}
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Metric & s222 (main) & p8 (fast) & Week 2 (s222) \\
+    \midrule
+    Parameters / MACs per frame          & 12{,}168 / 16.0\,M & 7{,}760 / 3.04\,M & 12{,}168 / 16.0\,M \\
+    Encode, bench / live with BLE        & 2.00 / 1.94\,s & 0.38 / 0.37\,s & 2.51 / 3.07\,s \\
+    Cycles per MAC                       & 8.0 & 8.1 & 10.0 \\
+    Ring buffers / widened weights       & \multicolumn{2}{c}{10{,}736\,B / 24{,}192\,B (shared)} & 10{,}736\,B / -- \\
+    Peak RAM of 262{,}144\,B             & 213{,}400\,B & 214{,}560\,B & 188{,}800\,B \\
+    Free RAM at run time                 & \multicolumn{2}{c}{52{,}224\,B} & 76{,}800\,B \\
+    Flash                                & \multicolumn{2}{c}{381\,KB} & 367\,KB \\
+    Board vs PC, 3 live frames           & 6{,}336/6{,}336 & 6{,}336/6{,}336 & 6{,}336/6{,}336 \\
+    Live frame rate, $k=12$              & 0.42\,fps & 1.25\,fps & 0.27\,fps ($k=16$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:b2dev} gives the device numbers. The widened weights cost 24\,KB of RAM and bought a 25--30\% faster
+encode with identical output. The live frame rate rose from 0.27 to 0.42\,fps for s222 and to 1.25\,fps for p8,
+through three changes that leave the codec's output untouched: the 12-channel cap (channels 13--16 added 0.00\,dB and
+took 25\% of the bytes), sending one frame while encoding the next, and the new kernel. Measured stage by stage
+in a live session, an s222 frame takes 437\,ms to capture, 1{,}938\,ms to encode, 445\,ms to send and 57\,ms to decode on
+the laptop. Encoding still sets s222's rate. For p8 (348, 368, 430 and 57\,ms) sending does, since twelve channels at
+30\,ms pacing take longer than its encode.
+
+\begin{table}[t]
+  \caption{B2 bitrate control on the real BLE link (s222, five frames per budget, every frame complete). Quality is
+           the Kodak PSNR of the deployed model at that $k$.}
+  \label{tab:b2rate}
+  \centering
+  \small
+  \begin{tabular}{rrrrr}
+    \toprule
+    Budget (B/s) & $k$ sent & Bytes per frame & bpp & PSNR (dB) \\
+    \midrule
+    4{,}000 & 16 & 3{,}968 & 1.25 & 27.89 \\
+    3{,}000 & 12 & 2{,}976 & 0.94 & 27.90 \\
+    2{,}000 & 8  & 1{,}984 & 0.63 & 27.32 \\
+    1{,}500 & 6  & 1{,}488 & 0.47 & 26.67 \\
+    1{,}000 & 4  & 992     & 0.31 & 25.73 \\
+    500     & 2  & 496     & 0.16 & 23.45 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:b2rate} shows bitrate control on the real link: each budget sent the largest prefix that fit, and
+every frame arrived complete. We ran the three course demonstrations live from the camera in one logged session
+of 216 frames: lowering and raising the budget, showing every $k$ of one frame, and decoding one frame with all
+four decoders. At one or two channels the picture has rough shapes in wrong colours; colours are right from three,
+and nothing visible changes after about eleven. In that session one link drop (a 21\,s gap) recovered with nobody
+touching anything. A 300\,s run at full speed gave 171 frames and one drop, also recovered, and 24 random
+start, stop and budget cycles gave 52 frames with none incomplete.
