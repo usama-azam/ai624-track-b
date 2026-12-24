@@ -1,0 +1,65 @@
+\section{Detailed Project Overview}
+\label{sec:overview}
+
+\subsection{Hardware and software}
+
+Both projects run on the original Arduino Nano 33 BLE Sense (with the LSM9DS1 IMU), mounted on the
+Harvard TinyML shield with an OV7675 camera. Table~\ref{tab:hw} lists what matters for this work. SRAM is
+the binding limit. Flash holds the program and the frozen int8 weights but cannot be written at run time,
+so everything that changes while the board learns or encodes has to live in the 256\,KB of SRAM, next to
+the Mbed OS, the USB stack and, for B2, the BLE stack and a camera frame.
+
+\begin{table}[h]
+  \caption{The board and the tools we used. Exact versions and build settings are in
+           Appendix~\ref{app:repro}.}
+  \label{tab:hw}
+  \centering
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    Item & Value \\
+    \midrule
+    MCU & nRF52840, Arm Cortex-M4F at 64\,MHz, FPU, DSP (SIMD) instructions \\
+    Memory & 256\,KB SRAM, 1\,MB flash \\
+    Sensors used & LSM9DS1 accelerometer + gyroscope (B1); OV7675 camera, QCIF $176\times144$ RGB565 (B2) \\
+    Radio & Bluetooth Low Energy, ATT MTU 247; 7.9\,KB/s measured payload, 0\% loss (B2) \\
+    Firmware & Arduino Mbed OS Nano core 4.6.0, ArduinoBLE 2.1.0, our own C99 kernels \\
+    Host & Windows 11 laptop, Python 3.12, PyTorch; B2 training on Kaggle and Colab GPUs \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{One C source for the board and the PC}
+
+Our int8 inference kernels, the float training kernels and the B1 learner live in \texttt{common/nanoml}
+and the project folders as plain C99. A small script copies them into each Arduino sketch, and the same
+files are compiled with \texttt{zig cc} into a Windows DLL that Python drives through \texttt{ctypes}. We
+turned off floating-point contraction (\texttt{fp-contract=off}) on both sides, so the float training
+steps round the same way on the PC and on the board. This let us run every B1 sweep and every B2 quality
+measurement on the PC with the device's own arithmetic, and then confirm on the board: 150/150 and
+200/200 identical B1 predictions with training losses equal to four decimals, and 6{,}336/6{,}336
+identical B2 latent codes for live camera frames.
+
+\subsection{B1: the gesture system}
+
+The IMU is read continuously. The firmware computes a motion energy from the gyroscope and the
+accelerometer, starts a gesture when it stays above a threshold for 25\,ms and ends it after 250\,ms of
+stillness. Each gesture is resampled to 64 time steps of 6 channels (acceleration and rotation), normalised
+and quantised, and passed through an int8 1-D CNN with 10{,}412 parameters. The board sends the label and
+confidence to the laptop over USB serial.
+
+To teach, the laptop sends \texttt{TEACH <gesture>}. The board then waits for five clean repetitions,
+pausing 2\,s after each one, and trains on them together with stored old examples. The laptop only shows
+prompts and logs results. The gestures come from 6DMG \citep{chen2012sixdmg}: 14 base gestures (eight swipes,
+four pokes, V and X) are learned before deployment, and the six new ones (four circles, twist clockwise and
+twist anticlockwise) are taught on the board in a fixed order.
+
+\subsection{B2: the compression system}
+
+The camera captures a $176\times144$ RGB565 frame (50{,}688\,B). The encoder reads it a few rows at a time
+and produces a latent of 16 channels, each $18\times22$ values quantised to 5 bits, so one channel is
+248\,B. The board sends the first $k$ channels over BLE, where $k$ is the largest number that fits the
+current byte budget and frame rate. The laptop reassembles the frame, fills the missing channels with zeros
+and decodes it with a CNN of 1.57\,M weights. A viewer shows the result live and lets us change the budget,
+show all $k$ for one frame, or compare decoders. The firmware holds two encoders: s222, the main codec, and
+p8, a faster one; a single command switches between them, and each frame header says which one made it.

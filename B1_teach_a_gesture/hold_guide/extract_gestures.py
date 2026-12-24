@@ -1,5 +1,14 @@
+"""Build gestures.json for the B1 motion guide page (index.html in this folder).
+
+For each of the 20 6DMG gestures it picks one typical recording from the 14 pre-training users (the trial whose
+resampled position, rotation and acceleration are closest to the per-gesture median) and stores its position,
+orientation quaternions, acceleration and rotation rate, so the page can animate how the gesture is performed.
+
+    python extract_gestures.py        # needs data/raw/Motion Gesture/mat/matR (see PROJECT_HISTORY.md section 7)
+"""
 import glob, os, re, json, numpy as np, scipy.io as sio
-D = r"C:/Users/Usama Azam/Desktop/AI_Edge_B_Track_Project/data/raw/Motion Gesture/mat/matR"
+from pathlib import Path
+D = str(Path(__file__).resolve().parents[2] / "data" / "raw" / "Motion Gesture" / "mat" / "matR")
 NAMES = ["swipe_right","swipe_left","swipe_up","swipe_down","swipe_upright","swipe_upleft","swipe_downright","swipe_downleft",
          "poke_right","poke_left","poke_up","poke_down","v_shape","x_shape","circle_hor_cw","circle_hor_ccw","circle_ver_cw",
          "circle_ver_ccw","twist_cw","twist_ccw"]
