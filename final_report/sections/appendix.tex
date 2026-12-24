@@ -1,0 +1,98 @@
+\section{Improvement lineage}
+\label{app:lineage}
+
+Each change below was applied on top of the last accepted configuration and measured with the full metric set.
+Discarded changes stay in the list. B1 numbers are balanced accuracy over seven visitors at 175{,}104\,B unless
+stated; B2 numbers are Kodak PSNR.
+
+\begin{table}[p]
+  \caption{B1 lineage.}
+  \label{tab:lineage1}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl@{}}
+    \toprule
+    \# & Change & Why (measurement that motivated it) & Effect & Status \\
+    \midrule
+    1 & int8 PTQ baseline, plain 1-D CNN & starting point & base gestures 90.1\%, 58.7\,ms on board & baseline \\
+    2 & learning budget fixed at 175{,}104\,B & free SRAM measured with learner off: 191{,}488\,B & same budget for every row below & kept \\
+    3 & teach without replay & show forgetting & 0.118 (all layers), 0.486 (head only) & discarded \\
+    4 & raw replay, float32 storage & replay is the standard cure & 0.758, but only 22 slots: full training needs 140\,KB & superseded \\
+    5 & latent replay at conv3, float32 & fewer trained weights, smaller examples & 95 slots, 0.684 & superseded \\
+    6 & quantised replay (int8, 4-bit) & 4$\times$ more slots for the same bytes & raw: 0.772 / 0.773 & kept (bits) \\
+    7 & QAT base model + conv3 4-bit split & raw training takes 76\,s on board & 0.766, 749 slots, 37\,s per gesture & kept \\
+    8 & 2-bit replay & even more slots & 0.754 (final model 0.776 vs 0.796) & discarded \\
+    9 & class-balanced replay draw & new gestures have 5 examples only & +3 points over uniform & kept \\
+    10 & herding vs random buffer & determinism for board = PC checks & equal within 0.005 & kept (herding) \\
+    11 & segmentation in ms; teach minimum 400\,ms; 2\,s pause & demo: gestures split at turn-around; bumps saved as examples & no junk examples in later runs & kept \\
+    12 & re-teach the originals on the Nano & originals 0/10 live & 3--4/14 live & discarded \\
+    13 & start-bias margin 0.25 & last-taught gesture won 6/14 live originals & steals 2.6\% $\rightarrow$ 0.4\%, mirror 0.159 $\rightarrow$ 0.074 & kept \\
+    14 & amplitude augmentation only & live movements gentler than dataset & 0.655 vs 0.734 (5 seeds) & discarded \\
+    15 & intensity normalisation (\texttt{wide\_norm\_qat}) & same & 0.766 $\rightarrow$ 0.796; seeds 0.734 $\rightarrow$ 0.803 & kept \\
+    16 & corrected axis map & 42 live recordings scored under 24 orientations & 8/42 $\rightarrow$ 38/42; live originals 6/20 $\rightarrow$ 18/28 & kept \\
+    17 & L1 channel pruning + QAT & course compression task & 4{,}974 params, 49.7\,k MACs; 0.786 trained in full & host only \\
+    18 & 120 steps / raw replay with final model & accuracy & 0.821 / 0.845, but 2$\times$ training time & not deployed \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[p]
+  \caption{B2 lineage.}
+  \label{tab:lineage2}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl@{}}
+    \toprule
+    \# & Change & Why (measurement that motivated it) & Effect & Status \\
+    \midrule
+    1 & MCUCoder-style baseline, 12 channels & starting point & 20.2\,dB ($k=1$) to 24.5\,dB ($k=12$) & baseline \\
+    2 & row-streamed convolution, RGB565 on the fly & whole-map build 58{,}992\,B over RAM & buffers 184\,KB $\rightarrow$ 10.7\,KB & kept \\
+    3 & im2col + SMLAD kernel, \texttt{-O3}, flash cache & reference kernel 10.6\,s per frame & 3.3\,s, bit-identical & kept \\
+    4 & encoder s222 & encoder search & best from $k=6$, 16.0\,M MACs, 2.65\,s & kept \\
+    5 & depthwise s222 / 48 small channels / GDN & encoder search & slower / $-1.6$\,dB / not int8 & discarded \\
+    6 & decoder D3 (D1--D4 compared) & decoder-capacity question & +2.4\,dB D1 $\rightarrow$ D3 at $k=16$; D4 no better & kept (D3) \\
+    7 & Swin transformer decoder & different architecture & $-0.29$\,dB, 2.7$\times$ weights & discarded \\
+    8 & BLE pacing 30\,ms & unpaced writes lost 50\% silently & 0\% loss, 7.9\,KB/s & kept \\
+    9 & QAT, 5-bit latent & int8 conversion lost 0.4\,dB & 27.56 $\rightarrow$ 27.89\,dB (float 27.97) & kept \\
+    10 & expanded-weight kernel, padded first layer & encode 2.5--2.9\,s & 2.0\,s, bit-identical, +24\,KB RAM & kept \\
+    11 & kernel code in RAM & hoped for faster fetch & 2.8\,s, two crashes & discarded \\
+    12 & fast encoders p4, p8, thin s222 & s222 first two layers = 2.6\,s of 3.0\,s & p8 0.38\,s, $-0.46$\,dB at $k=12$ & p8 kept as fast mode \\
+    13 & 12-channel streaming cap & channels 13--16 add 0.00\,dB & $-25\%$ bytes per frame & kept \\
+    14 & overlapped sending & p8 frame = capture + encode + send & p8 0.78 $\rightarrow$ $\approx$1.0\,fps & kept \\
+    15 & heartbeat, host-silence watchdog, self-reset, 30\,s WDT & board stuck after viewer crash; drops every 1--5\,min & every drop recovered in 5--20\,s & kept \\
+    16 & camera waits for frame start with IRQs on & camera blocked radio up to 609\,ms & 213\,ms & kept \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Reproducibility}
+\label{app:repro}
+
+\textbf{Code.} \url{https://github.com/usama-azam/ai624-track-b}. The top-level \texttt{README.md} gives setup, build
+and run steps and the command behind every table in this report; \texttt{B1\_teach\_a\_gesture/README\_B1.md},
+\texttt{B2\_learned\_compression/README\_B2.md} and \texttt{DEMO\_B2.md} give the details, each result with its date and
+result file. The datasets are not in the repository (6DMG, DIV2K, Kodak); the README says where to get them.
+
+\textbf{Hardware.} Arduino Nano 33 BLE Sense, original revision (LSM9DS1 IMU), Harvard TinyML shield, OV7675 camera.
+Host: Windows 11 laptop with built-in Bluetooth.
+
+\textbf{Versions.} Arduino IDE 2 with its bundled \texttt{arduino-cli} 1.4; board core Arduino Mbed OS Nano Boards 4.6.0
+(FQBN \texttt{arduino:mbed\_nano:nano33ble}); ArduinoBLE 2.1.0 (required: our link fix uses its internals);
+Harvard\_TinyMLx 1.2.4-Alpha; Arduino\_LSM9DS1 1.1.1. Python 3.12 with PyTorch 2.15 (2.12 or newer), torchvision 0.29,
+NumPy, SciPy, bleak 3.1, pyserial 3.5, pygame 2.6, ziglang 0.17.1, lpips 0.1.4, pytorch-msssim 1.0.0. B2 training ran
+on Kaggle (T4 GPU) and Google Colab.
+
+\textbf{Build flags.} Firmware: the core's default \texttt{-Os}; the B2 encoder file adds \texttt{O3}; the B1 learner,
+the shared kernels and the B2 encoder are compiled with \texttt{fp-contract=off} (set by \texttt{\#pragma GCC optimize}
+in each file). Host library: \texttt{zig cc -shared -O2 -std=c99 -ffp-contract=off} on the same source files.
+
+\textbf{Settings.} B1: model \texttt{wide\_norm\_qat} (int8, per-channel symmetric weights, per-tensor asymmetric
+activations, QAT 30 epochs), learning arena 175{,}104\,B, \texttt{CFG split=3 bits=4 policy=2 evict=1 steps=60
+lr=0.0003 bnew=4 brep=12 aug=1 imprint=1 seed=1234}, \texttt{margin=0.25} in live runs, segmentation
+\texttt{SEG 1.2 0.6 25 250 500 200 400 2000}, axis map \texttt{AXIS 2 3 -1 3 2 1}, IMU configured at 119\,Hz (about
+99\,Hz delivered). B2: encoders \texttt{qat\_s222\_D3\_b5} (\texttt{ENC 0}) and \texttt{qat\_p8\_D3\_b5}
+(\texttt{ENC 1}), int8 weights and activations, 16 channels at 5 bits, streaming build (\texttt{B2\_STREAMING 1}),
+12-channel cap, overlapped sending, widened-weight kernel on, BLE MTU 247 with 30\,ms notification pacing; training on
+$128\times128$ DIV2K crops, batch 16, Adam, one-cycle learning rate up to $5\times10^{-4}$, 60k steps plus 8k QAT steps.

@@ -1,0 +1,14 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Both systems run end to end on a board with 256\,KB of RAM. In B1 the Nano learns a new gesture from five examples
+in about 37 seconds, inside a budget we measured on the device, and does not forget the old ones: balanced accuracy
+over seven held-out users is 0.80 with latent replay against 0.12 without it, and the board reproduces the PC's
+numbers exactly. In B2 the Nano encodes camera frames once and serves any bitrate from 248 bytes per frame, at
+27.9\,dB with twelve channels, over a Bluetooth link that now recovers from drops by itself.
+
+The numbers we are proudest of are not the accuracies. They are the exact agreements between board and PC, because
+they let every PC experiment count as a board result. The one we are least happy with is live recognition of the
+original gestures. It went from 30\% to 64\% once we found the axis error, and getting it closer to the 90\% we see
+on recorded data is the clearest next step. Code, result files and step-by-step guides are in the project
+repository (Appendix~\ref{app:repro}).

@@ -1,3 +1,18 @@
+/*
+ * B2 encoder kernels (API in b2_enc.h). The same file runs on the Nano and in the PC library (python/b2c.py).
+ * conv_rows() picks one of three kernels per layer:
+ *   conv_rows_wexp : ordinary (non-grouped) conv layers when b2_prepare_weights() found RAM for the widened
+ *                    weights. Weights are widened once at boot into 16-bit pairs, the patch is padded to a
+ *                    multiple of 4 (first layer 5x5x3 = 75 -> 76, zero weight), and each widened patch word
+ *                    feeds four output channels through SMLAD. The inner loop never reads flash.
+ *   conv_rows_fast : im2col + SMLAD on the int8 weights in flash; used for grouped / depthwise layers and when
+ *                    there are no widened weights.
+ *   nm_qconv2d_rows: the plain reference kernel from common/nanoml (fallback; also the bit-exactness reference).
+ * b2_encode() pulls rows through the per-layer ring buffers, so only k rows of each feature map exist at a time.
+ * Off the Cortex-M4 the SMLAD / SXTB16 helpers are plain C with identical results, and both builds use
+ * fp-contract=off, so board and PC produce bit-identical latent codes. This file is compiled at O3 (the core
+ * default is -Os); speeds and the kernel history are in README_B2.md.
+ */
 #if defined(__clang__)
 #pragma clang fp contract(off)
 #elif defined(__GNUC__)

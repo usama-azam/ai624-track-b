@@ -1,0 +1,69 @@
+% AI624 (LUMS, Fall 2026) Track B final report, NeurIPS 2026 style.
+% Build: pdflatex report && bibtex report && pdflatex report && pdflatex report
+% (or upload report_for_overleaf.zip to Overleaf). neurips_2026.sty is the unmodified official file.
+
+\documentclass{article}
+
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[preprint]{neurips_2026}   % preprint: shows author names, footer "Preprint."
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+
+\title{Learning and Compressing on a 256\,KB Microcontroller:\\
+On-Device Gesture Learning and Adaptive-Bitrate Image Compression\\
+on the Arduino Nano 33 BLE Sense}
+
+\author{%
+  Usama Azam, Alber Abbas, Osama Atiq, Rafay Dil \\
+  AI624 AI on Edge Devices, Track B, Fall 2026 \\
+  Lahore University of Management Sciences (LUMS)
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The Arduino Nano 33 BLE Sense has a 64\,MHz Cortex-M4F, 1\,MB of flash and 256\,KB of RAM. We built
+two learning systems that run on it. In B1, the board learns a new hand gesture from five examples
+and keeps the 14 gestures it was pre-trained on. Capture, segmentation, training and replay all run
+on the board, inside a learning budget of 175{,}104 bytes that we measured on the device. Latent
+replay after the third convolution, with old examples stored at 4 bits, keeps 749 of them in that
+budget. Over seven held-out users, balanced accuracy goes from 0.12 without replay to 0.80 with it,
+and teaching one gesture takes about 37\,s on the board. When the original gestures failed in live
+tests, the model was not the problem: the IMU axis map was a quarter turn off. With the corrected map,
+38 of 42 live recordings were recognised instead of 8. In B2, an int8 encoder on the board turns a
+$176\times144$ camera frame into 16 ordered channels of 248 bytes each and sends as many as the
+Bluetooth link allows; a laptop decodes them. Changing the bitrate never needs a new encode. The main
+codec reaches 27.9\,dB PSNR on Kodak with 12 channels and encodes a frame in 2.0\,s; a fast encoder does
+it in 0.38\,s for 0.46\,dB less. In both projects the same C source runs on the board and on the PC,
+and we checked that the two give identical outputs.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/literature_review}
+\input{sections/overview}
+\input{sections/problem}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

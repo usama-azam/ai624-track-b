@@ -32,7 +32,7 @@ code + final report on 2026-12-24. All code, results, slides and reports up to n
 **B1 – what is left for the final week** (from the Week 3 plan slide):
 1. **Close the sensor gap (most important).** The 14 original gestures reach only 3–4 / 14 live, because the
    frozen conv1–3 layers were trained on 6DMG Wii-remote data, not on the Nano's IMU. Teaching new gestures
-   works (16/18 live, twists 6/6). Plan:
+   works (15/18 live, twists 6/6). Plan:
    - Record our own Nano dataset. The firmware already streams raw IMU samples: serial command `STREAM 1`
      prints `I <micros> ax ay az gx gy gz` (board frame, before the axis map). A recording script
      (e.g. `python/record_dataset.py` on top of `b1_serial.py`) still has to be written: prompt a gesture,
@@ -307,7 +307,7 @@ The board can carry only one firmware at a time (B1 or B2); upload the one you n
    Teaching pause added: after each teaching example the board ignores movement for 2 s, so the return to the
    start is not saved as an example (`SEG_TEACH_GAP_MS`).
    Live run with all 14 originals re-taught, 2026-12-05 (`B1_teach_a_gesture/results/b1_live_reteach14_demo_20261205.md`):
-   - new gestures 16/18; twists 6/6 with 0/6 mirror confusion; teaching examples 2.9–7.4 s apart;
+   - new gestures 15/18; twists 6/6 with 0/6 mirror confusion; teaching examples 2.9–7.4 s apart;
    - originals still 3/14 → 4/14; the last-taught gesture (twist_ccw) took 6 of the 14 answers.
    For the report: live teaching of new gestures works; the originals stay limited by the Wii-trained conv1–3.
    Start-bias margin added (`margin=0.25`, C default 0): a new gesture's bias starts below the best old gesture
@@ -350,7 +350,12 @@ themselves. Without `data/`, everything that runs on the board (firmware, device
 
 ---
 
-## 9. Week 3 addendum (2026-12-17): B1 host work, not yet on the board
+## 9. Week 3 addendum (2026-12-17): B1 host work
+
+Written before that day's board runs. Later on 2026-12-17 the board runs showed that the axis map *was* the main
+cause of the live failure (a quarter turn off), which reverses the conclusion in the first bullet below. The
+firmware now carries `wide_norm_qat` and `AXIS 2 3 -1 3 2 1`; see `B1_teach_a_gesture/README_B1.md`, sections from
+"2026-12-17, on the board".
 
 Details and commands: `B1_teach_a_gesture/README_B1.md`, last section. Reports: `B1_teach_a_gesture/results/b1_week3_gap.md`,
 `b1_week3_report.md`.

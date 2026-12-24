@@ -1,0 +1,131 @@
+% Literature Review for the AI624 Track B final report.
+% Citations are in ../references.bib (natbib, numeric).
+
+\section{Literature Review}
+\label{sec:litreview}
+
+Our two projects draw on four lines of work: integer inference on microcontrollers, continual
+learning, training under tight memory limits, and learned image compression. For each one we say what
+we took from it and where our board forced us to do something different.
+
+\subsection{Integer inference on microcontrollers}
+
+\citet{jacob2018quantization} introduced the affine int8 scheme that most TinyML tools now use.
+Each tensor is stored as 8-bit integers with a scale and a zero point, so inference needs only
+integer arithmetic, and rounding is simulated during training (quantisation-aware training, QAT)
+so that little accuracy is lost when the model is quantised. Both of our deployed models use this
+scheme and both were trained with QAT. \citet{lai2018cmsisnn} showed how to make such kernels fast
+on Arm Cortex-M CPUs. They widen 8-bit data to 16 bits so that the dual multiply--accumulate
+instruction \texttt{SMLAD} performs two MACs at once, and they rewrite convolutions as matrix
+products over image patches (im2col). They report 4.6$\times$ higher throughput and
+4.9$\times$ better energy efficiency than baseline kernels. Our kernels use the same two ideas,
+but we wrote them ourselves instead of linking the CMSIS-NN library, because the same C source
+must also build as a PC library and give bit-identical results there.
+
+\subsection{Catastrophic forgetting and replay}
+
+A network trained only on new classes overwrites the weights that encoded the old ones. This is
+called catastrophic forgetting. \citet{kirkpatrick2017ewc} reduce it with elastic weight
+consolidation (EWC), which slows down learning on the weights that mattered for earlier tasks.
+EWC keeps an importance value and an anchor copy for every trained weight, so inside a fixed memory
+budget it competes with the trained weights themselves. Replay is the simpler alternative: stored
+old examples are mixed into each training step. \citet{rolnick2019experience} showed that replay
+(their CLEAR method) greatly reduces forgetting, needs no knowledge of task boundaries, and is much
+less complicated than regularisation methods. For adding classes one at a time, iCaRL
+\citep{rebuffi2017icarl} keeps a few stored examples per class, chosen by \emph{herding} so that
+their mean stays close to the class mean. Weight imprinting \citep{qi2018imprinting} starts a new
+class's output weights from the mean feature vector of its few examples. B1 uses all three ideas:
+replay in every training step, herding to choose what the buffer keeps, and imprinting to start
+each new gesture.
+
+\subsection{Latent replay and on-device training in small memory}
+
+Raw replay is costly on a device, because every stored example must also pass through the whole
+network at each step. \citet{pellegrini2020latent} proposed \emph{latent replay}: the layers below
+a chosen split layer are frozen (or slowed down) and old examples are stored as that layer's
+activations, so only the layers above the split are trained and the stored activations stay
+valid. They showed that the split point trades memory and computation against accuracy, and they
+ran the method in real time on a smartphone. \citet{ravaglia2021tinyml} brought latent replay to an
+ultra-low-power platform, a 10-core parallel RISC-V processor with floating-point units (PULP,
+prototype ``VEGA''). They quantised the frozen layers and the stored latents, found 8-bit latents
+almost lossless ($-0.26$\% with 3{,}000 stored latents) and 7-bit latents to cost up to 5\%, and
+measured their system as on average 65$\times$ faster than a low-power STM32L4 microcontroller.
+Their memory budget, however, is up to 64\,MB.
+
+Two further works study how much memory training needs. TinyTL \citep{cai2020tinytl} observes that
+for large image CNNs the main cost is the stored activations, not the parameters, so it freezes the
+weights and learns only the biases and small ``lite residual'' modules. \citet{lin2022ondevice}
+train convolutional networks inside 256\,KB of SRAM and 1\,MB of flash, the same class of memory as
+our board. They train in int8 with \emph{quantisation-aware scaling} of the gradients, update only a
+sparse set of layers and channels chosen offline, and use a compile-time training engine that drops
+the unused parts of the backward pass. Both works target transfer learning to a new task, where
+forgetting the old classes is not measured. AIfES \citep{aifes} is an existing library for training
+small networks directly on Arduino boards.
+
+B1 sits between these works. Like \citet{lin2022ondevice} it trains on a 256\,KB microcontroller,
+but it must learn new classes from five examples each without forgetting the old ones, so a replay
+memory has to fit in the same RAM. Like \citet{ravaglia2021tinyml} it uses quantised latent replay,
+but on a single Cortex-M4 with a fixed, measured budget of 175{,}104\,B (171\,KB) instead of
+megabytes. This pushed us to store latents at 4 bits and to compare split points at equal memory.
+We expected TinyTL's observation to hold for us too, and it did not. In our small 1-D CNN the
+activations are small, and the trained weights with their gradients and momentum take 125\,KB of the 140\,KB needed to
+train the whole network. In our setting, therefore, the cost of each trained weight is what limits
+the replay memory. We wrote our own C trainer instead of using AIfES so that exactly the same source
+runs on the PC and on the board.
+
+\subsection{Gesture data}
+
+6DMG \citep{chen2012sixdmg} contains 5{,}600 samples of 20 motion gestures recorded by 28
+participants (21 right-handed and 7 left-handed). Each sample has position and orientation from an
+optical tracker, and acceleration and angular speed from the inertial sensors of a Wii Remote Plus,
+sampled at about 100\,Hz. We use the inertial channels of the 21 right-handed users, since they
+match the accelerometer and gyroscope of the Nano 33 BLE Sense. The Wii Remote is held differently
+from our board, so the sensor axes must be mapped from one device to the other; this mapping turned
+out to matter a great deal in the live tests (Section~\ref{sec:results}).
+
+\subsection{Learned image compression}
+
+\citet{balle2017end} set out the standard design of a learned image codec: a convolutional analysis
+transform (the encoder), a uniform quantiser, and a synthesis transform (the decoder), trained end to
+end for rate--distortion. Additive uniform noise stands in for rounding during training, and
+generalised divisive normalisation (GDN) is used as the nonlinearity. The quantised latent is then
+entropy coded, and a later scale hyperprior \citep{balle2018hyperprior} improves the entropy model
+further. Such codecs beat JPEG \citep{wallace1992jpeg} and JPEG~2000, but their encoders have
+millions of parameters and are designed for GPUs or phones. We tried GDN in our encoder; it gained
+about 0.1\,dB but has no simple int8 form, so we kept ReLU.
+
+\subsection{Compression on microcontrollers and adaptive bitrate}
+
+B2 grew out of MCUCoder \citep{hojjat2024mcucoder}. It pairs a very small int8 encoder
+(10.5\,K parameters, about 350\,KB of RAM on nRF5340 and STM32F7 microcontrollers) with a large
+decoder on the receiver. During training a random number of trailing latent channels is dropped
+(stochastic dropout), so the channels become sorted by importance, and the sender transmits only as
+many leading channels as the bandwidth allows, without encoding again. On video, MCUCoder reports
+about 55\% lower bitrate than Motion-JPEG at equal MS-SSIM. The idea of ordering units by dropping a
+random tail goes back to nested dropout \citep{rippel2014nested}. B2 uses this ``tail-drop''
+training directly. Our setting is tighter in memory: the nRF52840 has 256\,KB of RAM in total, shared
+with the camera frame and the Bluetooth stack, which is less than MCUCoder's encoder footprint
+alone. We therefore had to compute each convolution a few rows at a time (Section~\ref{sec:method}).
+We also study a question MCUCoder leaves open: how far a larger decoder can make up for a small
+encoder.
+
+\subsection{Decoders, training data and quality metrics}
+
+Our CNN decoders upsample with the sub-pixel convolution (PixelShuffle) of
+\citet{shi2016pixelshuffle}, which computes features at low resolution and rearranges channels
+into pixels at the end. As an alternative architecture we tested a decoder built from Swin
+Transformer blocks \citep{liu2021swin}, which apply self-attention inside shifted local windows.
+We train on the 800 training images of DIV2K \citep{agustsson2017ntire} and test on the 24 Kodak
+images \citep{kodak}, a standard test set for image compression. Besides PSNR we report MS-SSIM
+\citep{wang2003msssim}, which compares image structure at several scales, and LPIPS
+\citep{zhang2018lpips}, a distance between deep-network features that agrees with human judgement
+better than PSNR or SSIM.
+
+\subsection{Where our work fits}
+
+The on-device learning methods above either use far more memory than our board
+\citep{pellegrini2020latent,ravaglia2021tinyml} or adapt to a new task without measuring
+forgetting \citep{cai2020tinytl,lin2022ondevice}, and MCUCoder's encoder needs more RAM than the
+nRF52840 has. We started from the other end: we measured how much of the 256\,KB is actually left for learning
+(B1) and for compression next to a running camera and radio (B2), and made every design choice
+inside that number.

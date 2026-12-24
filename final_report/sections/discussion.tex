@@ -1,0 +1,61 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the two projects taught us}
+
+\textbf{Memory decides the design.} In B1, Equation~\eqref{eq:budget} is the whole story. Each trained weight costs
+12 bytes, about a tenth of a stored 4-bit example, so every layer we train is paid for in examples we cannot
+remember. TinyTL \citep{cai2020tinytl} found activations to be the main cost for large image CNNs; in our small
+1-D CNN they were minor, and the weights with their gradients and momentum took 125 of the 140\,KB needed to train
+the whole network. In B2 the same limit appeared as feature maps: the first build did not even link, and
+streaming the convolution row by row was the change that made B2 possible at all.
+
+\textbf{Memory access sets the speed more than MAC count does.} The depthwise encoder needed 40\% fewer MACs and
+ran slower. Widening the weights once into RAM made s222 25--30\% faster without changing a single operation.
+Running the kernel from RAM, which we expected to help, made it slower (2.8\,s), because code and data then compete
+for the same bus while flash has its own path and cache. On a Cortex-M4 we now count memory traffic first.
+
+\textbf{When live results disagree with recorded ones, check the sensor before the model.} We spent a good part of
+the final week on intensity, because the first live measurements pointed there. The normalisation was a real
+improvement on recorded data (five seeds each way, no overlap), so we kept it. But it was not why the originals
+failed live. A quarter-turn error in the axis map was, and an exhaustive search over the 24 orientations found it
+in minutes. We also found a bug in our own recorder on the way. We would check the sensor setup first next time.
+
+\textbf{Train to the end before choosing.} In B2 a short screening run made p8 look 0.7--1\,dB better than p4; after
+full training the difference was gone, and run-to-run spread on different GPUs was 0.47\,dB. In B1 the pre-training
+seed alone moves the headline by about $\pm0.03$. Differences smaller than these are ties, and we have reported
+them as ties.
+
+\textbf{Running the same C code on the PC paid off.} It let us run hundreds of teaching runs and every decoder at
+every $k$ on a laptop, and then confirm a few on the board with exact agreement. The price was writing our own
+kernels and learner instead of using CMSIS-NN or AIfES, and keeping floating-point contraction off on both sides.
+We think it was worth it: without it, we could not have compared nine split and bit-width settings in the same
+budget, and every number in Table~\ref{tab:b1split} would have taken hours of board time.
+
+\subsection{Negative results}
+
+Several ideas did not work, and they shaped the final systems as much as the ones that did. Storing replay at 2 bits
+doubled the slots but cost about 2 points. Uniform replay sampling lost 3 points to class-balanced sampling.
+Re-teaching the 14 originals on the Nano did not rescue them before the axis fix. Amplitude augmentation alone helped
+the base model on gentle movements but made the learner worse (0.655 against 0.734). In B2, the depthwise encoder was slower, GDN could
+not be quantised, many small channels lost to few large ones, a decoder bigger than D3 did not help, the Swin decoder
+was 0.3\,dB worse, and code in RAM was slower and twice crashed the board.
+
+\subsection{Limitations}
+
+The biggest gap is in B1's live accuracy on the original gestures: 64\% before teaching and 57\% after, against about
+90\% on recorded data. The base model learned from a Wii remote, and people move differently (speed, return strokes,
+pauses). Each live run used one person, and the seven-visitor protocol has a spread of about $\pm0.07$, so small
+differences between configurations should be read as ties. A gesture taught from uneven examples can fail, as twist
+clockwise did. We measured the pruned model only on the PC; its board latency is still unknown. In B2, the codec tops
+out near 28\,dB because it has no entropy coding, channels 13--16 are capped rather than made useful, about one encode
+in six runs 25\% faster for a reason below the software level that we could not find, and the frame rate is bounded by
+the camera's 1 and 5\,fps modes and the 30\,ms pacing that BLE needs for zero loss. The hardware watchdog was built but
+never triggered on purpose.
+
+\subsection{What we would do next}
+
+For B1, fine-tune the frozen layers on a few minutes of labelled Nano recordings to close the Wii-to-Nano gap, and time
+the pruned model on the board, where half the MACs should mean a shorter inference and more room for replay. For B2,
+entropy-code the latent with a small learned prior \citep{balle2018hyperprior} to get past the 28\,dB ceiling, and change
+the tail-drop sampling so that the last channels learn to carry detail.
